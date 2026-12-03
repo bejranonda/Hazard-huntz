@@ -706,6 +706,13 @@ What to do next, as task cards. Each card says who can do it, why it matters, th
 - **Not done then:** #104 (English choice sheets at 125 %, "go-bag" in the lessons, the gas lesson's carousel "why"): done in v1.18.2 ([N41](#n41-what-visitor-audit-6-left-v1182)).
 - **Done when:** the checks pass, it is live, and row 98 (the print pack from LINE, heat today at the phone's largest text) is filled ([L6](#l6-real-phone-test-matrix)).
 
+### N46. April for heat, and the sweating line (v1.19.1)
+
+- **Who:** Owner's decisions ("Decisions for you: Continue as you suggested", 3 Dec 2026, on the v1.19.0 report) · **Status:** Done (3 Dec 2026, v1.19.1) · **Issues:** F237 (#106), F238 (#90's sweating note)
+- **What:** April's start screen leads with heat (`months: [4]`) and house fire becomes year-round (`months: []`), like the power cut; the heat guide's line 9 no longer makes "no sweating" the test for heatstroke ("ตัวร้อนจัด สับสน หรือซึม รีบโทร 1669"), with the DMS added to its sources; an "UPDATE:" post drafted for the owner; the expired featured topic (`health`, until 15 Nov) cleared, as rule 63 asks.
+- **How it was checked:** the build clean; `npm test` 57 (the recommend test: 10 Apr 2027 is heat's, no day is fire's); smoke on three dates (10 Apr 2027 now expects heat, its topic and the tiles heat today and water); the re-rendered checklist picture and carousel card looked at; the docs link check.
+- **Done when:** the checks pass, it is live, and the owner has posted the "UPDATE:" note ([the draft](04-launch-kit.md#update-posts-waiting-for-the-owner)).
+
 ### N45. A game mode for extreme heat (v1.19.0)
 
 - **Who:** AI-ready ("Continue as you suggested, continue yourself to finish", 13 Nov 2026; P7, suggested on 13 Nov) · **Status:** Done (14 Nov 2026, v1.19.0) · **Issues:** #105, #106, F233–F236
@@ -817,7 +824,7 @@ What to do next, as task cards. Each card says who can do it, why it matters, th
 
 - **Who:** AI-ready (research and build) + Owner (review) · **Status:** The guides are done (v1.9.0): อากาศร้อนจัด (`heat`, 10 ✅) and พายุ ลมแรง ฟ้าผ่า (`storm`, 9 ✅, 1 ⚠️), with the pages `/heat` and `/storm` ([N17](#n17-tools-first-and-a-guide-for-every-hazard), [KNOWLEDGE §29.3](KNOWLEDGE.md#293-the-four-new-guides-and-their-sources)). The game modes are Todo. **The heat game mode is done (14 Nov 2026, v1.19.0, [N45](#n45-a-game-mode-for-extreme-heat-v1190)):** 10 lessons from the guide's sources, the warm-glare threat, never the season's choice until the owner decides ([KNOWN_ISSUES #106](KNOWN_ISSUES.md#106-the-heat-mode-is-never-the-start-screens-choice)). A storm mode is Todo.
 - **A game mode now starts from its guide:** its lessons can only teach what the guide's sources back. Two candidates below were researched for v1.9.0 and **left out**: unplugging in lightning (ปภ. says unplug, the US NWS says don't) and tying down roof sheets (no source found); don't add them as lessons without a source that settles it ([KNOWLEDGE §29.4](KNOWLEDGE.md#294-what-was-left-out-and-why)).
-- **Season:** March–May was the idea; heat shipped with `months: []` because the first mode in the registry whose months include the month leads, so `[3, 4, 5]` would change nothing (#106). Code `h` is heat's; a storm mode needs a new letter.
+- **Season:** March–May was the idea; heat shipped with `months: []` because the first mode in the registry whose months include the month leads, so `[3, 4, 5]` would change nothing (#106). Since v1.19.1 heat has April and fire none ([N46](#n46-april-for-heat-and-the-sweating-line-v1191)). Code `h` is heat's; a storm mode needs a new letter.
 - **Why:** heat illness and summer storms (พายุฤดูร้อน: wind, hail, lightning) hit in the same dry months as fire, and DDPM and the DOH publish advice every year.
 - **Candidate lessons** (each needs its own source): water for elders and children, never leave a child or pet in a parked car (v1.9.0 found no Thai source for pets), tie down loose roof sheets and signs (no source found in v1.9.0), stay away from big trees and billboards in a storm, unplug in lightning (sources disagree), call 1669 for heatstroke.
 - **Sources to try:** DDPM summer-storm advice (via PRD or news), DOH heat advice, TMD warnings (1182), WHO heat-health guidance (international). Since v1.9.0, 21 of them are in `sources.json` with notes (`ddpm-storm6`, `ddc-heatstroke-2568`, `who-heat` and others).

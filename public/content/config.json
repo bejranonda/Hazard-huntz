@@ -55,9 +55,7 @@
       "threat": "smoke",
       "prop": "firehat",
       "emoji": "🔥",
-      "months": [
-        4
-      ],
+      "months": [],
       "topic": "fire"
     },
     {
@@ -77,7 +75,9 @@
       "threat": "haze",
       "prop": "sunhat",
       "emoji": "🌡️",
-      "months": [],
+      "months": [
+        4
+      ],
       "topic": "heat"
     }
   ],
@@ -92,8 +92,8 @@
     "fire",
     "heat"
   ],
-  "featuredTopic": "health",
-  "featuredTopicUntil": "2026-11-15",
+  "featuredTopic": null,
+  "featuredTopicUntil": null,
   "hazards": {
     "flood": {
       "slug": "flood",
@@ -615,7 +615,7 @@
     "บ้านรอดไหม"
   ],
   "siteUrl": "https://baanrodmai.autobahn.bot",
-  "version": "1.19.0",
+  "version": "1.19.1",
   "houseVersion": 1,
   "round": {
     "targetsMin": 5,

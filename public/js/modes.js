@@ -3,7 +3,7 @@
 // links, routes) working in Node tests before any content is loaded.
 //
 //   id       mode id used everywhere (items.json "mode", strings "<base><Mode>")
-//   hazard   flood | dust | fire | outage  (groups modes; one page per hazard)
+//   hazard   flood | dust | fire | outage | heat  (groups modes; one page per hazard)
 //   code     one letter for challenge links /c/<code><score>; never reuse one
 //   threat   water (rises from the floor) | smoke (falls from the ceiling) |
 //            haze (thickens over the room) | dark (the room darkens through a
@@ -19,9 +19,9 @@ const DEFAULTS = [
   { id: 'prepare', hazard: 'flood', code: 'p', threat: 'water', prop: 'hood', emoji: '🏠', months: [5, 6, 7, 8, 9, 10, 11], bonus: true },
   { id: 'return', hazard: 'flood', code: 'r', threat: null, prop: 'torch', emoji: '⚡', icon: '🧹', months: [] },
   { id: 'dust', hazard: 'dust', code: 'd', threat: 'haze', prop: 'mask', emoji: '😷', months: [12, 1, 2, 3], topic: 'air', link: 'https://air4thai.pcd.go.th/webV3/' },
-  { id: 'fire', hazard: 'fire', code: 'f', threat: 'smoke', prop: 'firehat', emoji: '🔥', months: [4], topic: 'fire' },
+  { id: 'fire', hazard: 'fire', code: 'f', threat: 'smoke', prop: 'firehat', emoji: '🔥', months: [], topic: 'fire' },
   { id: 'stock', hazard: 'outage', code: 's', threat: 'dark', prop: 'torch', emoji: '🔦', months: [], topic: 'food' },
-  { id: 'heat', hazard: 'heat', code: 'h', threat: 'haze', prop: 'sunhat', emoji: '🌡️', months: [], topic: 'heat' },
+  { id: 'heat', hazard: 'heat', code: 'h', threat: 'haze', prop: 'sunhat', emoji: '🌡️', months: [4], topic: 'heat' },
 ];
 
 let MODES = DEFAULTS;

@@ -4,6 +4,25 @@ This project uses [semantic versioning](https://semver.org/). Each release is ta
 
 ## [Unreleased]
 
+## [1.19.1] — 2026-12-03
+
+**The owner's decisions on v1.19.0: April for heat, and the heatstroke line.** ([ROADMAP N46](docs/ROADMAP.md#n46-april-for-heat-and-the-sweating-line-v1191), [KNOWN_ISSUES F237–F238](docs/KNOWN_ISSUES.md#in-v1191-3-dec-2026))
+
+### Changed
+
+- **April's start screen leads with extreme heat** (`heat` `months: [4]`): the big card ร้อนจัด, the featured topic 🌡️ and the season tiles heat today and water. **House fire is year-round** (`months: []`), like the power cut: one tap away on the start screen, at `/?mode=fire` and `/fire`. No house, challenge link or lesson changes.
+- **The heat guide's line 9** no longer makes "no sweating" the test for heatstroke: "ตัวร้อนจัด สับสน หรือซึม รีบโทร 1669" / "Very hot, confused or drowsy? Call 1669 at once" (was "ตัวร้อนจัด เหงื่อไม่ออก สับสน รีบโทร 1669"), because the DMS says early heatstroke can still come with sweat; `dms-heatstroke-2566` added to its sources. This corrects published advice: **an "UPDATE:" post is due** ([the draft](docs/04-launch-kit.md#update-posts-waiting-for-the-owner)). The checklist picture and the carousel's checklist card re-rendered.
+- **The featured topic** (`health`, which ended on 15 Nov 2026) is cleared, so the build's warning is gone and each season's mode brings its own topic.
+
+### Tests
+
+- `npm test` 57: 10 Apr 2027 recommends heat, and no day of the year recommends fire.
+- `npm run smoke` 241 on 5 Dec 2026 and 10 Apr 2027 (the April run now derives heat as the season's mode, its topic and the tiles heat today and water), and 239 on 18 Oct 2026, all passing: with the featured topic cleared, flood preparation's day has no featured topic, so three checks become the one "no featured topic" check.
+
+### Docs
+
+- KNOWN_ISSUES F237 (#106), F238 (#90's note); ROADMAP N46, P7; KNOWLEDGE §22.2, §50, §51; GUIDELINES §10; the launch kit (fire and heat posting, the calendar, the "UPDATE:" drafts); test checklist row 104; 02-game-design; HANDOFF, README, AGENTS.
+
 ## [1.19.0] — 2026-11-14
 
 **A game mode for extreme heat.** The sixth mode, ร้อนจัด / Extreme heat, teaches only what the heat guide's sources already back; no other lesson, advice, number or source changed, and every older mode's daily house and challenge link is the same. ([ROADMAP N45](docs/ROADMAP.md#n45-a-game-mode-for-extreme-heat-v1190), [P7](docs/ROADMAP.md#p7-heat-and-summer-storms), [KNOWN_ISSUES #105–#106, F233–F236](docs/KNOWN_ISSUES.md#105-the-heat-lessons-rest-on-news-reports-quoting-the-agencies))

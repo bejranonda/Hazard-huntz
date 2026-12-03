@@ -839,10 +839,11 @@
       {
         "icon": "🆘",
         "phase": "after",
-        "th": "ตัวร้อนจัด เหงื่อไม่ออก สับสน รีบโทร 1669",
-        "en": "Very hot, not sweating, confused? Call 1669 at once",
+        "th": "ตัวร้อนจัด สับสน หรือซึม รีบโทร 1669",
+        "en": "Very hot, confused or drowsy? Call 1669 at once",
         "sources": [
           "doh-heatstroke-2566",
+          "dms-heatstroke-2566",
           "ddc-heatstroke-2568",
           "doh-elders-water-2565",
           "readygov-heat"

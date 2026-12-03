@@ -116,7 +116,7 @@
 
 ## Mode 6: ร้อนจัด (Extreme heat, v1.19.0)
 
-**The story:** "วันร้อนจัด บ้านเราดูแลกันพร้อมไหม?" (A scorching day: is everyone at home looked after?). Built from the heat guide (v1.9.0): every lesson teaches a line its sources already back ([KNOWLEDGE §50](KNOWLEDGE.md#50-a-game-mode-for-extreme-heat-v1190)). Never the season's default ([KNOWN_ISSUES #106](KNOWN_ISSUES.md#106-the-heat-mode-is-never-the-start-screens-choice)); played from its card, `/?mode=heat`, `/heat`, the heat guide's ▶ or a post.
+**The story:** "วันร้อนจัด บ้านเราดูแลกันพร้อมไหม?" (A scorching day: is everyone at home looked after?). Built from the heat guide (v1.9.0): every lesson teaches a line its sources already back ([KNOWLEDGE §50](KNOWLEDGE.md#50-a-game-mode-for-extreme-heat-v1190)). The season's choice in April since v1.19.1 ([KNOWN_ISSUES #106](KNOWN_ISSUES.md#106-the-heat-mode-is-never-the-start-screens-choice)); otherwise played from its card, `/?mode=heat`, `/heat`, the heat guide's ▶ or a post.
 
 | Element | Rule |
 |---|---|
@@ -287,7 +287,7 @@
 - **What is recommended** comes from one pure function, `recommend()` in `modes.js` (v1.6.0; [KNOWLEDGE §25.2](KNOWLEDGE.md#252-what-the-start-screen-recommends)), in this order:
   1. a `?mode=` link (`/?mode=dust`): that mode, with its own topic featured
   2. a live rain warning from a forecast app (`forecastStatusUrl`, not set): Prepare. The hand-set switch `rainWarningActive` was removed in v1.14.0: whether rain is coming where the reader lives is ภัยรอบบ้าน's to say, and the start screen links it.
-  3. the mode in season (`modes[].months`, Bangkok month): ก่อนน้ำมา May–November (counted since v1.14.0), dust December–March, fire April. The power cut, heat (v1.19.0) and หลังน้ำลด have no months, so they are never picked here: the app never tells the whole country "the water has gone".
+  3. the mode in season (`modes[].months`, Bangkok month): ก่อนน้ำมา May–November (counted since v1.14.0), dust December–March, heat April (since v1.19.1; fire until then). The power cut, house fire (since v1.19.1) and หลังน้ำลด have no months, so they are never picked here: the app never tells the whole country "the water has gone".
   4. otherwise Return (no month is left without a mode today)
 - **`?mode=` links** are for posts and campaigns. Only the six mode ids count (`prepare`, `return`, `dust`, `fire`, `stock`, `heat`, any letter case); a guide with no game (`/?mode=quake`) is ignored, a friend's challenge link wins over it, and it never starts a round by itself. Visitors from abroad get `/en/?mode=…`.
 - **The forecast app** can answer through `forecastStatusUrl` with `{ "rainWarning": true|false }` within 1.5 s; if the call fails, the season decides.

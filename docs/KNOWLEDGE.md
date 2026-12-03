@@ -811,9 +811,10 @@ The review and the IFRC document were read through their summaries; the numbers 
 | Months | Hazard | Mode | `months` |
 |---|---|---|---|
 | December–March | PM2.5 dust and smoke (Bangkok Dec–Feb, the North Feb–Apr) | `dust` | 12, 1, 2, 3 |
-| April (dry season, all year in practice) | House fire | `fire` | 4 |
+| April (the hottest month; since v1.19.1, the owner's choice) | Extreme heat | `heat` (v1.19.0) | 4 |
 | May–November | Flood | `prepare` (since v1.14.0 by its own months) / `return` (only from a link) | 5–11 / — |
-| March–May | Heat, summer storms | not built (P7) | — |
+| March–May | Summer storms | not built (P7) | — |
+| Any time (since v1.19.1; April until then) | House fire | `fire` | none: never the default |
 | Any time, 26 Dec anniversary | Earthquake, tsunami | not built (P8) | — |
 | Any time (v1.7.0) | Power cuts, home stock | `stock` | none: never the default (§27) |
 
@@ -2915,8 +2916,18 @@ Records: [KNOWN_ISSUES #105, #106, F233–F236](KNOWN_ISSUES.md#105-the-heat-les
 - **Decoys:** a plant (front), the clock and books (living), the rice bin and the dishes (kitchen). A house has 5–7 lessons and 3–4 decoys; over two years each lesson comes up on 369–547 of 730 days.
 - **Wrong answers** follow rule 75: wrong answers in seven lessons were lengthened with a real person's reason so the right one didn't stand out by length (`h-stroke` and `h-index` in English were at 0.63 and 0.67 of the right answer's length, `h-index` in Thai at 0.73). Now the right answer is the longest in 6 of the 20 heat sets, never by more than its wrong answers' 0.78; across the game it is the longest in 20 of 93 sets in Thai and 21 in English.
 - **Fitting the phone:** lengthening wrong answers (rule 75) made four English sheets scroll at 320 × 568; the contexts and names were shortened instead of the answers (F235), and `h-stroke`'s English right answer reworded with every action kept. All 20 heat sheets fit at 100 % and 125 % text; since CI's run found one more line of wrap on its Chromium (F236), every English heat sheet keeps 31–102 px of room at both sizes, from shorter contexts ("Parked in the sun for a quick errand", "Back from a sunny afternoon, and drowsy too").
-- **The heatstroke sign** (rule 115): `h-stroke`'s scenario no longer names sweating, its tip is "ตัวร้อนจัด สับสน หรือซึม" and its "why" adds the DMS's "ช่วงแรกยังมีเหงื่อออกได้" (`dms-heatstroke-2566`, the line heat today already shows). The guide's line 9 still reads "ตัวร้อนจัด เหงื่อไม่ออก สับสน รีบโทร 1669": changing it is the reviewer's call ([#90](KNOWN_ISSUES.md#90-heat-today-rests-on-news-reports-quoting-the-agencies)) and would need an "UPDATE:" post.
+- **The heatstroke sign** (rule 115): `h-stroke`'s scenario no longer names sweating, its tip is "ตัวร้อนจัด สับสน หรือซึม" and its "why" adds the DMS's "ช่วงแรกยังมีเหงื่อออกได้" (`dms-heatstroke-2566`, the line heat today already shows). The guide's line 9 read "ตัวร้อนจัด เหงื่อไม่ออก สับสน รีบโทร 1669" until v1.19.1, when the owner's go-ahead changed it to match (§51, [#90](KNOWN_ISSUES.md#90-heat-today-rests-on-news-reports-quoting-the-agencies)).
 - **The checklist** stays the guide's: 10 lines in three phases, no sprites, so `/checklist/heat`, its picture and the print pack's page are unchanged (the print pack's QR code now points at `/heat#cl-heat`, as every mode's does). `/heat` lists the checklist, then "▶ เล่นโหมดร้อนจัด", then the 10 lessons.
 - **Pictures:** `og/h0–h10.png` and `og/en/h0–h10.png` with the existing `heat` card theme, the challenge pages `/c/h0–h10` and `/en/c/h0–h10`, and `share/carousel/heat/01–11.jpg` (8 lessons: `h-car`, `h-water`, `h-noon`, `h-clothes`, `h-beer`, `h-fan`, `h-index`, `h-stroke`) with `carousel.json → coverHeatTitle`, `coverHeatSub`, `captionHeat`.
 - **Six modes on the start screen:** the big card and five small ones in two rows, 3 + 2 (`renderModes()` and the static `--cols: 3`).
-- **Never the season's choice:** `recommend()` takes the first mode in registry order whose months include the month, so heat leads only through a link (`/?mode=heat`) or the owner's alert; [#106](KNOWN_ISSUES.md#106-the-heat-mode-is-never-the-start-screens-choice) gives the two ways to make it April's.
+- **The season's choice in April since v1.19.1** (fire's months emptied, heat's `[4]`, on the owner's go-ahead). Before that, `recommend()` took the first mode in registry order whose months include the month, so heat led only through a link (`/?mode=heat`) or the owner's alert; [#106](KNOWN_ISSUES.md#106-the-heat-mode-is-never-the-start-screens-choice) gives the two ways to make it April's.
+
+## 51. April for heat, and the sweating line (v1.19.1)
+
+Records: [KNOWN_ISSUES F237–F238](KNOWN_ISSUES.md#in-v1191-3-dec-2026), [ROADMAP N46](ROADMAP.md#n46-april-for-heat-and-the-sweating-line-v1191), [the UPDATE draft](04-launch-kit.md#update-posts-waiting-for-the-owner).
+
+- **The season now:** dust December–March, heat April, flood preparation May–November (`config.json → modes[].months`; `modes.js` mirrors it). Fire, the power cut and หลังน้ำลด have no months. In April the start screen's big card is ร้อนจัด, the featured topic 🌡️ `heat`, and the hub's two season tiles heat today (`/hot`) and water (`/water`), from `hub.season.heat`. No house, challenge link or lesson changed: houses are per mode and per day, not per season.
+- **Fire after April:** reachable by its card, `/?mode=fire`, `/fire`, the fire guide's ▶, and the featured-topic switch after a fire in the news (the launch kit). The posting calendar lists fire as "any time, and after a fire in the news".
+- **The heat guide's line 9:** "ตัวร้อนจัด สับสน หรือซึม รีบโทร 1669" / "Very hot, confused or drowsy? Call 1669 at once". Sources: `doh-heatstroke-2566` (confusion or dazedness), `dms-heatstroke-2566` (drowsiness, confusion; early on a person can still sweat), `ddc-heatstroke-2568`, `doh-elders-water-2565` (drowsy confusion: call 1669), `readygov-heat`. The lesson `h-stroke` (v1.19.0) and heat today (`kit.json → hot`, v1.13.0) already said the same; ภัยรอบบ้าน copies `hot`, not the guide, so nothing is handed back.
+- **Housekeeping:** `featuredTopic: "health"` had ended on 15 Nov 2026 and the build warned; it is `null` again, so each season's mode brings its own topic.
+

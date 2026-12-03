@@ -304,7 +304,9 @@ test('the start screen recommends a mode, a topic and says why', () => {
   assert.deepEqual(r('20261018'), { mode: 'prepare', topic: 'health', why: 'season' });
   assert.deepEqual(r('20261116'), { mode: 'prepare', topic: null, why: 'season' });
   assert.deepEqual(r('20261201'), { mode: 'dust', topic: 'air', why: 'season' });
-  assert.deepEqual(r('20270410'), { mode: 'fire', topic: 'fire', why: 'season' });
+  // Since v1.19.1 April is heat's (the owner's choice, KNOWN_ISSUES #106); fire is year-round, like the power cut.
+  assert.deepEqual(r('20270410'), { mode: 'heat', topic: 'heat', why: 'season' });
+  for (const day of days) assert.notEqual(r(day).mode, 'fire', day);
   assert.deepEqual(r('20270615'), { mode: 'prepare', topic: null, why: 'season' });
   // The app never recommends "after the flood" to the whole country by itself: only a link opens it.
   for (const day of days) assert.notEqual(r(day).mode, 'return', day);

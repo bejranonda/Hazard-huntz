@@ -161,9 +161,9 @@ Links for dust posts:
 > อ่านครบทุกข้อ 👉 https://baanrodmai.autobahn.bot/pm25
 > ลองเล่นโหมดฝุ่น 👉 https://baanrodmai.autobahn.bot/?mode=dust
 
-### Fire season (v1.5.0, April, or after a fire in the news)
+### Fire season (v1.5.0, the dry months, or after a fire in the news)
 
-From April the start screen recommends ไฟไหม้ by itself. After a fire in the news, set `featuredTopic: "fire"` with `featuredTopicUntil` a week or two ahead. Keep posts about prevention and escape; never use photos of a real fire or its victims. Link `/fire` (`/en/fire`) to read, with its own preview, and `/?mode=fire` to play, as for dust.
+Until v1.19.1 the start screen recommended ไฟไหม้ in April; since then April is heat's and fire is year-round, like the power cut, so posts and the topic switch are how people find it. After a fire in the news, set `featuredTopic: "fire"` with `featuredTopicUntil` a week or two ahead. Keep posts about prevention and escape; never use photos of a real fire or its victims. Link `/fire` (`/en/fire`) to read, with its own preview, and `/?mode=fire` to play, as for dust.
 
 > ไฟไหม้เริ่มจากเรื่องเล็กๆ ในบ้าน 🔥
 >
@@ -215,7 +215,7 @@ Rules for these posts: no photos of real blackouts, storms or damage; no blame o
 
 ### Extreme heat (v1.19.0, March–May or a heat warning)
 
-The heat mode (ร้อนจัด) is never the start screen's choice by itself ([KNOWN_ISSUES #106](KNOWN_ISSUES.md#106-the-heat-mode-is-never-the-start-screens-choice)), so posts and the alert are how people find it. Good moments: the first heat-index warning of the year from the TMD or the DOH, a long weekend outdoors in April, or school holidays.
+Since v1.19.1 the start screen recommends the heat mode (ร้อนจัด) by itself in April ([KNOWN_ISSUES #106](KNOWN_ISSUES.md#106-the-heat-mode-is-never-the-start-screens-choice)); in March and May posts and the alert are how people find it. Good moments: the first heat-index warning of the year from the TMD or the DOH, a long weekend outdoors in April, or school holidays.
 
 - **To read,** link `/heat` (`/en/heat`): the 10-line checklist, ▶ play, and the 10 lessons with their sources. With an announced level, link heat today (`/hot`) first.
 - **To play,** link `/?mode=heat`; it opens with heat today and water as the two season tiles.
@@ -574,6 +574,20 @@ Give every partner the same **ready-to-forward kit**:
   4. Post a short note starting **"UPDATE:"**. Never edit silently.
 - **Keep links to official help visible:** 1784 · 1669 · 1555 · 1130 · 1129. Mental health: 1323.
 
+### "UPDATE:" posts waiting for the owner
+
+Published advice was corrected; each needs a short post on every channel where the app was shared ([GUIDELINES §2.4](GUIDELINES.md#24-changing-advice-that-is-already-public)). Post after the release is live, in your own words if you prefer; these drafts say what changed and why.
+
+**The heat guide's heatstroke line (v1.19.1, [F238](KNOWN_ISSUES.md#in-v1191-3-dec-2026)):**
+
+> UPDATE: เราปรับข้อ 9 ในคู่มือ "อากาศร้อนจัด" จาก "ตัวร้อนจัด เหงื่อไม่ออก สับสน รีบโทร 1669" เป็น "ตัวร้อนจัด สับสน หรือซึม รีบโทร 1669" เพราะกรมการแพทย์ระบุว่าช่วงแรกของฮีทสโตรก ผู้ป่วยยังมีเหงื่อออกได้ อย่ารอให้เหงื่อหยุดก่อนค่อยโทร
+> อ่านฉบับปรับแล้ว 👉 https://baanrodmai.autobahn.bot/heat
+
+> UPDATE: line 9 of our extreme-heat guide used to say "Very hot, not sweating, confused? Call 1669". It now says "Very hot, confused or drowsy? Call 1669 at once": the Department of Medical Services says that early in heatstroke a person can still sweat, so don't wait for the sweating to stop.
+> 👉 https://baanrodmai.autobahn.bot/en/heat
+
+**The cold-medicine lesson (v1.11.0, [F128](KNOWN_ISSUES.md#in-v1110-20-oct-2026)) and the under-2 mask line (v1.11.1, [F129](KNOWN_ISSUES.md#in-v1111-20-oct-2026)):** still due since October; HANDOFF's owner list has them. One post can carry all three.
+
 ## 5. Relaunch every rainy season
 
 The game is evergreen: content is in JSON, dates are generic and the daily house changes itself. Run this loop each year:
@@ -599,10 +613,10 @@ The months are when past seasons hit, from the audience research's sources ([07-
 | **December–February** | Bangkok (S41) | Dust today, then which mask for whom | `/pm25`, `/air`, `/mask` | 1669 for an emergency |
 | **February–April** | The North (S42) | Dust and smoke | `/pm25`, `/air`, `/mask` | 1669 for an emergency |
 | **March–May**, peak April | Everywhere, the Northeast most (S43) | Heat: the level announced and the signs of heatstroke | `/heat`, `/hot` | 1669 |
-| **April** | Everywhere (the app's calendar) | House fire | `/fire` | 199 |
 | **May** | Everywhere, before the rains | Get the house ready; the supplies check and the plan | `/flood`, `/kit`, `/plan` | 1784 |
 | **August–September** | The North and Northeast (S33) | Water off the hills and landslides | `/landslide`, `/flood` | 1784 |
 | **September–October** | The Central region and Bangkok's edges (S31) | Before the water, then after it | `/flood` | 1784, 1130 MEA (Bangkok, Nonthaburi, Samut Prakan) |
+| **Any time**, and after a fire in the news | Everywhere | House fire (the app's April until v1.19.1) | `/fire` | 199 |
 | **Any time** | Everywhere | A power cut, the supplies check, the family plan, the print pack | `/ready`, `/kit`, `/plan`, `/print` | 1129 or 1130 for a power cut |
 
 - **One region, one guide:** in November a southern page gets `/flood` while a Bangkok page gets `/pm25` from December; don't post the plain `/` to the South in December, which recommends dust.

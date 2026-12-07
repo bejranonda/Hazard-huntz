@@ -41,7 +41,8 @@
       "s-candle",
       "s-generator"
     ],
-    "heat": ["h-car", "h-water", "h-noon", "h-clothes", "h-beer", "h-fan", "h-index", "h-stroke"]
+    "heat": ["h-car", "h-water", "h-noon", "h-clothes", "h-beer", "h-fan", "h-index", "h-stroke"],
+    "storm": ["w-warn", "w-window", "w-loose", "w-tree", "w-play", "w-roof", "w-tv", "w-wire"]
   },
   "th": {
     "swipe": "ปัดดูทีละข้อ →",
@@ -71,6 +72,9 @@
     "coverHeatTitle": "อากาศร้อนจัด: {n} เรื่องที่บ้านเราต้องดูแลกัน",
     "coverHeatSub": "รู้ทันฮีทสโตรก ดูแลผู้สูงวัยและเด็ก จากคำแนะนำของหน่วยงาน",
     "captionHeat": "วันร้อนจัด ดูแลคนในบ้านให้ปลอดภัย 🌡️\n{n} เรื่องที่ควรรู้ ตั้งแต่น้ำดื่มของผู้สูงวัย เด็กในรถ จนถึงอาการฮีทสโตรกที่ต้องรีบโทร 1669 สรุปจากคำแนะนำของหน่วยงาน ปัดดูทีละรูป แล้วส่งต่อให้คนที่บ้าน\n\nอ่านครบทุกข้อ พร้อมที่มา: {url}\nลองเล่นเกม 60 วิ ฟรี: {play}\n\n#บ้านรอดไหม #อากาศร้อน #ฮีทสโตรก",
+    "coverStormTitle": "พายุ ลมแรง ฟ้าผ่า: {n} เรื่องที่บ้านเราต้องเตรียม",
+    "coverStormSub": "เตรียมบ้านก่อนพายุ รู้ว่าต้องหลบที่ไหน จากคำแนะนำของหน่วยงาน",
+    "captionStorm": "พายุเข้า ลมแรง ฟ้าผ่า บ้านเราพร้อมไหม? ⛈️\n{n} เรื่องที่ควรรู้ ตั้งแต่เก็บของหน้าบ้าน ปิดหน้าต่าง ไม่หลบใต้ต้นไม้ใหญ่ จนถึงสายไฟขาดต้องแจ้งใคร สรุปจากคำแนะนำของหน่วยงาน ปัดดูทีละรูป แล้วส่งต่อให้คนที่บ้าน\n\nอ่านครบทุกข้อ พร้อมที่มา: {url}\nลองเล่นเกม 60 วิ ฟรี: {play}\n\n#บ้านรอดไหม #พายุฤดูร้อน #ฟ้าผ่า",
     "guidesTitle": "รูป \"ต้องทำอะไร\" ทุกภัย (โพสต์ได้ทันทีเมื่อมีข่าว)",
     "guidesIntro": "ภัยไหนกำลังเป็นข่าว กดค้างที่รูปของเรื่องนั้นเพื่อบันทึก แล้วคัดลอกข้อความไปโพสต์ ลิงก์ในข้อความเปิดเรื่องนั้นในแอปได้เลย ถ้าจะให้ขึ้นบนหน้าแรกด้วย ตั้ง alert ใน config.json",
     "toolsTitle": "รูปเครื่องมือ (โพสต์คู่กับลิงก์)",
@@ -106,6 +110,9 @@
     "coverHeatTitle": "Extreme heat: {n} ways to look after each other",
     "coverHeatSub": "Know heatstroke, look after elders and children, from agency guidance",
     "captionHeat": "A scorching day: keep everyone at home safe 🌡️\n{n} things to know, from water for older people and children in cars to the heatstroke signs that mean calling 1669, from agency guidance. Swipe through, then pass it on.\n\nEvery lesson with its source: {url}\nPlay the free 60-second game: {play}\n\n#BaanRodMai #ExtremeHeat",
+    "coverStormTitle": "Storms and lightning: {n} things to get ready",
+    "coverStormSub": "Ready the house before a storm and know where to shelter, from agency guidance",
+    "captionStorm": "Wind, rain and lightning: is the house ready? ⛈️\n{n} things to know, from putting away the yard and shutting the windows to never sheltering under a big tree and who to call about a fallen line, from agency guidance. Swipe through, then pass it on.\n\nEvery lesson with its source: {url}\nPlay the free 60-second game: {play}\n\n#BaanRodMai #Thunderstorm",
     "guidesTitle": "\"What to do\" pictures for every hazard (post at once when one is in the news)",
     "guidesIntro": "Whatever is in the news: press and hold its picture to save it, then copy the text to post. The link opens that guide in the app. To put it on the start screen too, set alert in config.json.",
     "toolsTitle": "Tool pictures (post with the link)",

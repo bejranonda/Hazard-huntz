@@ -104,6 +104,7 @@ The planned fixes are scheduled as task cards in [ROADMAP.md](ROADMAP.md) (L-car
 | 104 | [Leftovers of visitor audit 6](#104-leftovers-of-visitor-audit-6) | Mostly closed in v1.18.2 ([F223–F225](#in-v1182-11-nov-2026)); left: choice sheets at 150 % text on a 320 px phone, two cosmetic wraps | Low |
 | 105 | [The heat lessons rest on news reports quoting the agencies](#105-the-heat-lessons-rest-on-news-reports-quoting-the-agencies) | Owner (part of L10's review) | **Medium (review before the hot season's posts)** |
 | 106 | [The heat mode is never the start screen's choice](#106-the-heat-mode-is-never-the-start-screens-choice) | Fixed in v1.19.1 ([F237](#in-v1191-3-dec-2026)): April is heat's, fire year-round | — |
+| 107 | [The storm lessons rest on news reports quoting the agencies](#107-the-storm-lessons-rest-on-news-reports-quoting-the-agencies) | Owner (part of L10's review) | **Medium (review before the storm season's posts)** |
 
 Fixed issues are listed [at the end](#fixed); #67, #70 and #72 were fixed in v1.9.2 ([F85, F86, F89](#in-v192-19-oct-2026)). v1.10.0 fixed one bug found in its own testing, never live ([F92](#in-v1100-19-oct-2026)). v1.10.1 fixed two that the owner reported from the live v1.10.0: the fridge tool was hard to understand, and its times read a minute off ([F93, F94](#in-v1101-19-oct-2026)), and one found while checking them: nine buttons left one alone on a wider screen ([F95](#in-v1101-19-oct-2026)). v1.11.0 fixed 30 findings of visitor audit 3, an older relative in LINE and a parent preparing at the weekend, among them the only blocker of both audits, the fridge tool telling people to throw away cold medicine such as insulin ([F96–F125](#in-v1110-20-oct-2026)), and two of its own found before release ([F126, F127](#in-v1110-20-oct-2026)), and one found while documenting it: the game's cold-medicine lesson still told players to discard cold medicine after a day, as the tool had ([F128](#in-v1110-20-oct-2026)); what the audit left is [#83](#83-leftovers-of-visitor-audit-3). v1.11.1 fixed one found by the mask research: dust today told the parents of a baby to put a mask on it ([F129](#in-v1111-20-oct-2026)). v1.13.0 fixed one found by its own visitor walk, live since v1.8.0: the English tools said "1 people" ([F130](#in-v1130-21-oct-2026)). v1.13.1 fixed 33 findings of visitor audit 4, an older relative in LINE and an English reader checking consistency, among them four majors: the emergency card's English names ran under the gecko, the tank dropped decimals ("1.5" became 15 litres), installing from `/en/` gave a Thai app, and the privacy text promised no cookies while the host sets one ([F131–F163](#in-v1131-21-oct-2026), [#93](#93-cloudflares-bot-detection-sets-a-cookie)); what it left is [#94](#94-leftovers-of-visitor-audit-4). v1.14.0 fitted the app to the owner's other two apps and fixed six things found on the way: a start screen that said rain was coming from a hand-set switch, a season that told the whole country the water had gone, FloodWatch as the only route to "now", an expired alert, `/uv` 404 and no "during" on `/flood` ([F164–F169](#in-v1140-2-nov-2026)); what it left is #98–#101. (#85 was used for F128 while v1.11.0 was documented, so the next open issue is #86.)
 
@@ -405,6 +406,19 @@ The heat mode has `months: []`, like the power cut, so the season never puts it 
 
 - **The ready way to feature it:** when the TMD or the DOH announces extreme heat, set `config.json → alert` to `{ "guide": "heat", "until": …, "source": …, "by": … }`: the card leads with the heat guide, which now offers the game.
 - **To make it the season's choice in April:** give fire's April to heat (fire then has no months, like the power cut) or put heat before fire in the registry with `[4]`. Either moves the start screen's big card and its two season tiles (hot and water) in April; the smoke test's 10 Apr 2027 run would then expect heat. It is the owner's call which hazard April leads with.
+
+### 107. The storm lessons rest on news reports quoting the agencies
+
+**Status:** Owner (part of [ROADMAP L10](ROADMAP.md#l10-thai-review-of-the-dust-fire-and-power-cut-lessons)) · **Severity:** Medium: review before the storm season's posts
+
+The storm mode's 10 lessons (v1.20.0) teach only what the storm guide's sources back (v1.9.0, [#60](#60-the-four-new-guides-rest-on-news-reports-quoting-the-agencies)), read word for word on 18 Oct 2026 through news reports quoting DDPM, the TMD, the DDC, MEA and PEA; no agency page could be read by a tool. All 10 are `verified`:
+
+- **DDPM** (`ddpm-storm6`, `ddpm-storm-home`, `ddpm-storm-2561`): follow the warnings (`w-warn`), close doors and windows and keep away from glass (`w-window`), store what the wind can blow away (`w-loose`), trim weak branches (`w-tree`), keep off rooftops and balconies and away from conductors in lightning (`w-roof`), stop using electronics (`w-tv`), charge the phone or keep a power bank (`w-charge`).
+- **The TMD and the DDC** (`tmd-storm-2566`, `tmd-warn`, `ddc-rainy-lightning`): no shelter under big trees, billboards or poles, a sturdy building or a car with the windows shut (`w-play`, `w-car`).
+- **PEA and MEA** (`pea-storm-2569`, `pea-1348`, `mea-storm-2565`, `mea-1130`): keep away from a fallen line, at least 3–5 metres, and report it on 1129 or 1130 (`w-wire`); gusts can snap branches (`w-tree`).
+- **International, as cross-checks:** Ready.gov and the US NWS. Two wrong answers' feedback rests on the NWS alone (`w-car`: open shelters give no protection; `w-window`: stay away from exterior windows, beside DDPM's hail line).
+- **Left out because the sources disagree or none was found:** unplugging during lightning (DDPM: unplug; the NWS: don't), mobile phones during a storm (the TMD: avoid; the NWS: fine indoors), running water and plumbing (US only), tying down roof sheets (no source), and the 30 minutes after the last thunder (no Thai source). `w-tv` teaches "stop using anything plugged in", which both sides support.
+- **What would close it:** a person opens DDPM's, the TMD's and PEA's own pages and confirms the lines.
 
 ## Platform limits
 
@@ -1168,6 +1182,16 @@ Visitor audit 4 (21 Oct 2026) found, and a headless check confirmed, that the fi
 ---
 
 ## Fixed
+
+### In v1.20.0 (8 Dec 2026)
+
+Found in the mode's own testing; never live.
+
+| # | Problem | Fix |
+|---|---|---|
+| F239 | **English storm sheets didn't fit, or barely:** `w-tv` overflowed by 19 px at 320 × 568 and 100 % text, and five sheets had 0–7 px of room at 125 %, under the line rule 111 asks for since F236 | Shorter English names and contexts for six lessons; every English storm sheet keeps 34–102 px at both sizes (measured as the sheet's tallest height minus its content). No answer changed |
+| F240 | **A decoy would have contradicted a lesson:** the potted-plant decoy every other mode puts out front ("leave it") is exactly what `w-loose` tells people to put away before a storm | The storm mode has no decoy out front; its five are indoors (the clock, books, a tied rubbish bag, the rice bin, the dishes). The branch lesson's words now match its picture ("ยื่นมาชิดบ้าน", reaching over the house, not over the roof). LESSONS B27 |
+| F241 | **`/en/storm`'s first line fell below the first screen** at 320 × 460 (483 px against 460), caught by the smoke check: a game mode's page adds the checklist's heading above the list, and the storm page already had the longest English H1 and four helplines | A shorter English H1 ("Storms and lightning: getting the house ready", was "Storms, strong wind and lightning: readying the house and staying safe") and guide title ("Storms and lightning: 10 steps", was "Storms, wind and lightning: 10 steps"); the first line is at 422 px, a line of margin. The Thai page was at 388 px and is unchanged |
 
 ### In v1.19.1 (3 Dec 2026)
 

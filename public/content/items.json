@@ -1319,6 +1319,146 @@
       "tip": {"th": "เหงื่อออกมากหรือเป็นตะคริว พักในที่ร่ม จิบน้ำหรือเกลือแร่", "en": "Sweating hard or cramping? Rest in the shade; sip water or electrolytes."},
       "why": {"th": "กรมควบคุมโรคแนะให้ดื่มน้ำสะอาดบ่อยๆ ดื่มเกลือแร่ถ้าเหงื่อออกมาก และเลี่ยงอยู่กลางแดดจัดนานๆ เอกสารของกรมอนามัยระบุว่าตะคริวจากความร้อนให้ดื่มน้ำสะอาดหรือเกลือแร่ ส่วนเพลียแดดให้พักในที่เย็นและคลายเสื้อผ้า", "en": "The Department of Disease Control says drink clean water often, an electrolyte drink if you sweat a lot, and avoid long spells in strong sun. The Department of Health's material says heat cramps call for clean water or an electrolyte drink, and heat exhaustion for rest in a cool place with loosened clothing."},
       "sources": ["ddc-heatstroke-2568", "doh-heat-illness-2569"], "verify": "verified", "topic": "heat"
+    },
+    {
+      "id": "w-warn", "mode": "storm", "room": "kitchen",
+      "sprite": "radio", "doneAnim": "none", "size": [58, 44], "slots": ["counter", "high"],
+      "name": {"th":"ไม่มีใครฟังประกาศเตือนพายุ", "en":"Nobody's heard the storm warning"},
+      "context": {"th":"ฟ้าเริ่มมืดครึ้ม ลมแรงขึ้น แต่ในบ้านยังไม่มีใครดูข่าวพยากรณ์อากาศ", "en":"Dark sky, rising wind, and no one's checked"},
+      "choices": [
+        { "kind": "check", "correct": true, "label": {"th":"เปิดฟังประกาศเตือนภัยของกรมอุตุฯ แล้วทำตามคำแนะนำ", "en":"Check the Met Department's warning and do what it says"} },
+        { "kind": "leave", "label": {"th":"ไม่ต้องหรอก ฝนแค่ตกแป๊บเดียว เดี๋ยวก็หยุดแล้ว", "en":"No need; it's only a passing shower, it'll stop soon"}, "feedback": {"th":"ปภ. แนะให้ติดตามพยากรณ์อากาศสม่ำเสมอ และเมื่อมีประกาศเตือนภัยให้ทำตามอย่างเคร่งครัด", "en":"DDPM says follow the forecast regularly and, when a warning is issued, follow its advice strictly."} },
+        { "kind": "place", "label": {"th":"ดูท้องฟ้าเอาเองก็รู้ ไม่ต้องรอฟังประกาศให้เสียเวลา", "en":"Just watch the sky; no need to wait for any warning"}, "feedback": {"th":"กรมอุตุนิยมวิทยาขอให้ประชาชนติดตามประกาศจากกรมฯ อย่างต่อเนื่อง", "en":"The Thai Meteorological Department asks everyone to keep following its announcements."} }
+      ],
+      "tip": {"th":"ฟ้าเริ่มครึ้ม เช็กประกาศเตือนภัยของกรมอุตุฯ แล้วทำตาม", "en":"Storm brewing? Check the Met Department's warning and follow it."},
+      "why": {"th":"ปภ. แนะให้ติดตามพยากรณ์อากาศอย่างสม่ำเสมอ หากมีประกาศแจ้งเตือนภัยให้ปฏิบัติตามคำแนะนำอย่างเคร่งครัด กรมอุตุนิยมวิทยาขอให้ประชาชนติดตามประกาศจากกรมฯ ดูได้ที่เว็บกรมอุตุฯ หรือสายด่วน 1182", "en":"DDPM says follow the weather forecast regularly and, when a warning is issued, follow its advice strictly. The Thai Meteorological Department asks everyone to keep following its announcements, on its website or its 1182 hotline."},
+      "sources": ["ddpm-storm6", "tmd-storm-2566", "tmd-warn", "readygov-storm"], "verify": "verified", "topic": "storm"
+    },
+    {
+      "id": "w-window", "mode": "storm", "room": "living",
+      "sprite": "winopen", "doneSprite": "winclosed", "doneAnim": "none", "size": [104, 172], "slots": ["window"],
+      "name": {"th":"หน้าต่างเปิดอ้า ลมเริ่มแรง", "en":"Windows wide open in the wind"},
+      "context": {"th":"พายุกำลังมา ลมพัดแรงขึ้นเรื่อยๆ แต่หน้าต่างห้องนั่งเล่นยังเปิดอยู่", "en":"A storm's on its way, and they're still open"},
+      "choices": [
+        { "kind": "seal", "correct": true, "label": {"th":"ปิดประตูหน้าต่างให้มิดชิด แล้วอยู่ในบ้าน", "en":"Shut the doors and windows tight and stay indoors"} },
+        { "kind": "leave", "label": {"th":"เปิดไว้ให้ลมผ่าน บ้านจะได้ไม่พังเพราะแรงลม", "en":"Leave them open so the wind passes through and the house won't break"}, "feedback": {"th":"ปภ. แนะว่าเมื่อลมแรง ให้ปิดประตูหน้าต่างให้มิดชิด", "en":"DDPM says close doors and windows tightly against strong wind."} },
+        { "kind": "place", "label": {"th":"ไปยืนดูพายุที่ริมหน้าต่างกระจกกันดีกว่า", "en":"Stand at the glass window and watch the storm"}, "feedback": {"th":"ปภ. แนะให้อยู่ห่างหน้าต่างกระจกเพราะอาจมีลูกเห็บ กรมอุตุฯ สหรัฐฯ ก็แนะให้อยู่ห่างประตูหน้าต่าง", "en":"DDPM says keep away from glass windows in case of hail, and the US NWS says stay away from exterior windows and doors."} }
+      ],
+      "tip": {"th":"ลมแรง ปิดประตูหน้าต่างให้มิดชิด และอยู่ห่างหน้าต่างกระจก", "en":"Strong wind? Shut doors and windows tight and keep away from the glass."},
+      "why": {"th":"ปภ. แนะให้ทำบ้านให้แข็งแรง โดยเฉพาะประตู หน้าต่าง และหลังคา เมื่อลมแรงให้ปิดประตูหน้าต่างให้มิดชิด และอยู่ห่างหน้าต่างกระจกหรือช่องแสงเพราะอาจมีลูกเห็บ กรมควบคุมโรคแนะให้หลบในอาคารที่แข็งแรง", "en":"DDPM says make the house sturdy, especially doors, windows and roof; against strong wind, close doors and windows tightly, and keep away from glass windows and skylights in case of hail. The DDC says shelter in a sturdy building."},
+      "sources": ["ddpm-storm6", "ddpm-storm-2561", "ddc-rainy-lightning", "nws-lightning-indoors"], "verify": "verified", "topic": "storm"
+    },
+    {
+      "id": "w-loose", "mode": "storm", "room": "front",
+      "sprite": "yardstuff", "doneAnim": "none", "size": [64, 50], "slots": ["floor-big", "floor"],
+      "name": {"th":"ของวางเกะกะหน้าบ้าน", "en":"Things lying about in the yard"},
+      "context": {"th":"เก้าอี้พลาสติก ถังน้ำ กระถางเล็กๆ วางอยู่หน้าบ้าน ลมเริ่มกระโชกแรง", "en":"Plastic chairs, a bucket and small pots in the yard, and the gusts are picking up"},
+      "choices": [
+        { "kind": "pack", "correct": true, "label": {"th":"เก็บของที่ลมพัดปลิวได้เข้าที่ให้มิดชิด", "en":"Put away anything the wind could blow about"} },
+        { "kind": "leave", "label": {"th":"ไว้ก่อน รอพายุผ่านไปแล้วค่อยออกมาเก็บ", "en":"Leave it; tidy up once the storm has passed"}, "feedback": {"th":"ปภ. แนะให้จัดเก็บสิ่งของที่ปลิวลมได้ให้มิดชิดก่อน เพื่อไม่ให้ปลิวมาโดนคน", "en":"DDPM says store things the wind can blow away securely beforehand, so they can't hit anyone."} },
+        { "kind": "place", "label": {"th":"กองรวมไว้ข้างประตูหน้าบ้าน จะได้หยิบง่าย", "en":"Pile them by the front door so they're easy to grab"}, "feedback": {"th":"ปภ. แนะให้เก็บของที่ปลิวลมได้ไว้ในที่มิดชิด ไม่ใช่กองไว้ข้างนอก", "en":"DDPM says store things the wind can blow away securely, not in a pile outside."} }
+      ],
+      "tip": {"th":"ก่อนพายุมา เก็บของที่ลมพัดปลิวได้ให้มิดชิด", "en":"Before the storm, put away anything the wind could blow about."},
+      "why": {"th":"ปภ. แนะให้จัดเก็บสิ่งของที่ปลิวลมได้ให้มิดชิดก่อนพายุมา เพื่อไม่ให้ปลิวมาโดนคน", "en":"DDPM says store anything the wind can blow away securely before the storm, so it can't hit anyone."},
+      "sources": ["ddpm-storm-home", "ddpm-storm-2561"], "verify": "verified", "topic": "storm"
+    },
+    {
+      "id": "w-tree", "mode": "storm", "room": "front",
+      "sprite": "branch", "doneAnim": "none", "size": [72, 44], "slots": ["upper"],
+      "name": {"th":"กิ่งไม้ใหญ่ผุ ยื่นมาชิดบ้าน", "en":"A rotten branch over the house"},
+      "context": {"th":"ต้นไม้ใหญ่ข้างบ้านมีกิ่งผุยื่นมาชิดตัวบ้าน และหน้าพายุก็ใกล้เข้ามาแล้ว", "en":"A big tree has a rotten branch reaching over the house, and storm season is near"},
+      "choices": [
+        { "kind": "clear", "correct": true, "label": {"th":"ตัดแต่งกิ่งที่ไม่แข็งแรงออกก่อนหน้าพายุ", "en":"Trim the weak branch before storm season"} },
+        { "kind": "leave", "label": {"th":"ปล่อยไว้ กิ่งใหญ่แบบนี้ให้ร่มเงาบ้านดี", "en":"Leave it; a big branch like that shades the house"}, "feedback": {"th":"ปภ. แนะให้สำรวจต้นไม้ใหญ่ใกล้บ้าน และตัดแต่งกิ่งที่ไม่แข็งแรงก่อนหน้าพายุ", "en":"DDPM says survey big trees near the house and trim weak branches before the storms."} },
+        { "kind": "place", "label": {"th":"รอให้ลมแรงๆ ทำให้หักลงมาเอง จะได้ไม่ต้องตัด", "en":"Wait for a strong wind to snap it off; saves cutting it"}, "feedback": {"th":"กฟน. เตือนว่าลมกระโชกแรงทำให้กิ่งไม้หักลงมาได้ ปภ. แนะให้ตัดกิ่งที่เสี่ยงหักโค่นไว้ก่อน", "en":"MEA warns gusts can snap branches, and DDPM says cut branches at risk of snapping beforehand."} }
+      ],
+      "tip": {"th":"ก่อนหน้าพายุ ตัดแต่งกิ่งไม้ใหญ่ใกล้บ้านที่ไม่แข็งแรง", "en":"Before storm season, trim weak branches on big trees near the house."},
+      "why": {"th":"ปภ. แนะให้สำรวจต้นไม้ใหญ่ใกล้บ้าน ตัดแต่งกิ่งไม้ที่ไม่แข็งแรง และค้ำยันต้นที่เสี่ยงโค่น กฟน. เตือนว่าลมกระโชกแรงทำให้กิ่งไม้หักลงมาได้ และขอให้ดูแลต้นไม้รอบบ้านไม่ให้กิ่งพาดสายไฟ", "en":"DDPM says survey big trees near the house, trim weak branches and prop up trees at risk of falling. MEA warns that gusts can snap branches, and asks people to keep the trees around their home clear of power lines."},
+      "sources": ["ddpm-storm-home", "ddpm-storm6", "mea-storm-2565", "readygov-storm"], "verify": "verified", "topic": "storm"
+    },
+    {
+      "id": "w-play", "mode": "storm", "room": "front",
+      "sprite": "ball", "doneAnim": "none", "size": [40, 40], "slots": ["floor"],
+      "name": {"th":"ฟ้าร้อง เด็กๆ ยังเตะบอลกลางสนาม", "en":"Thunder, and the kids are still playing football"},
+      "context": {"th":"ฟ้าเริ่มร้องครืนๆ แต่เด็กๆ ยังเล่นบอลกันอยู่ในสนามโล่งหน้าบ้าน", "en":"Thunder's rumbling, but the kids are still playing in the open field"},
+      "choices": [
+        { "kind": "home", "correct": true, "label": {"th":"เรียกเข้าบ้านทันที หลบในอาคารที่แข็งแรง", "en":"Call them indoors at once, into a sturdy building"} },
+        { "kind": "place", "label": {"th":"ให้ไปหลบฝนใต้ต้นไม้ใหญ่ข้างสนามก่อน ใกล้กว่า", "en":"Let them shelter under the big tree by the field"}, "feedback": {"th":"กรมอุตุฯ และกรมควบคุมโรคเตือนว่าอย่าหลบใต้ต้นไม้ใหญ่ตอนพายุฝนฟ้าคะนอง", "en":"The TMD and the DDC say don't shelter under big trees in a thunderstorm."} },
+        { "kind": "leave", "label": {"th":"เล่นต่อได้ ฝนยังไม่ตกลงมาเลยสักเม็ด", "en":"They can keep playing; it isn't even raining yet"}, "feedback": {"th":"Ready.gov แนะว่าได้ยินฟ้าร้องเมื่อไรให้เข้าอาคารทันที กรมควบคุมโรคแนะให้เลี่ยงที่โล่ง เช่น สนาม", "en":"Ready.gov says when thunder roars, go indoors; the DDC says avoid open ground such as fields."} }
+      ],
+      "tip": {"th":"ได้ยินฟ้าร้อง เข้าบ้านทันที ไม่หลบใต้ต้นไม้ใหญ่", "en":"Hear thunder? Go indoors at once; never shelter under a big tree."},
+      "why": {"th":"กรมควบคุมโรคแนะให้หลบในอาคารที่แข็งแรง หลีกเลี่ยงพื้นที่โล่งแจ้ง เช่น สนาม และไม่หลบใต้ต้นไม้ใหญ่ ป้ายโฆษณา หรือเสาไฟฟ้า กรมอุตุนิยมวิทยาก็เตือนให้เลี่ยงที่โล่งแจ้งและใต้ต้นไม้ใหญ่เช่นเดียวกัน", "en":"The DDC says shelter in a sturdy building, avoid open ground such as fields, and never shelter under big trees, billboards or power poles; the Thai Meteorological Department also warns against open ground and big trees."},
+      "sources": ["ddc-rainy-lightning", "tmd-storm-2566", "ddpm-storm6", "readygov-storm", "nws-lightning-outdoors"], "verify": "verified", "topic": "storm"
+    },
+    {
+      "id": "w-roof", "mode": "storm", "room": "living",
+      "sprite": "laundry", "doneAnim": "none", "size": [74, 58], "slots": ["floor-big"],
+      "name": {"th":"ยายจะขึ้นไปเก็บผ้าบนดาดฟ้า", "en":"Grandma's off to the roof for the washing"},
+      "context": {"th":"ฟ้าแลบฟ้าร้องเป็นระยะ ยายห่วงผ้าที่ตากไว้ จะรีบขึ้นไปเก็บบนดาดฟ้า", "en":"Lightning keeps flashing, and Grandma wants to fetch the washing from the roof"},
+      "choices": [
+        { "kind": "leave", "correct": true, "label": {"th":"ปล่อยผ้าไว้ก่อน รอพายุผ่านไปค่อยขึ้นไปเก็บ", "en":"Leave the washing; fetch it once the storm has passed"} },
+        { "kind": "move", "label": {"th":"รีบขึ้นไปเก็บตอนนี้เลย ก่อนผ้าจะเปียกหมด", "en":"Dash up now and grab it, before it all gets soaked"}, "feedback": {"th":"ปภ. และกรมควบคุมโรคเตือนว่าช่วงฟ้าคะนองอย่าอยู่บนดาดฟ้าหรือที่โล่ง", "en":"DDPM and the DDC say keep off rooftops and open ground during a thunderstorm."} },
+        { "kind": "gear", "label": {"th":"ขึ้นไปเก็บได้ กางร่มไปด้วยจะได้ไม่เปียก", "en":"Go up with an umbrella so she doesn't get soaked"}, "feedback": {"th":"ปภ. เตือนว่าช่วงฟ้าคะนองอย่าอยู่บนดาดฟ้า หรือใกล้วัตถุที่เป็นสื่อนำไฟฟ้า", "en":"DDPM says during lightning keep off rooftops and away from anything that conducts electricity."} }
+      ],
+      "tip": {"th":"ฟ้าคะนอง อย่าขึ้นดาดฟ้า ระเบียง หรือออกไปที่โล่ง", "en":"Lightning about? Keep off rooftops, balconies and open ground."},
+      "why": {"th":"ปภ. แนะว่าช่วงฟ้าคะนองอย่าอยู่บนดาดฟ้า ระเบียง ที่โล่ง หรือใกล้วัตถุที่เป็นสื่อนำไฟฟ้า กรมควบคุมโรคแนะให้หลีกเลี่ยงพื้นที่โล่งแจ้ง เช่น ไร่ นา สนาม ดาดฟ้า และหลบในอาคารที่แข็งแรง", "en":"DDPM says during lightning keep off rooftops, balconies and open ground, and away from anything that conducts electricity. The DDC says avoid open ground such as fields and rooftops, and shelter in a sturdy building."},
+      "sources": ["ddpm-storm6", "ddpm-storm-2561", "ddc-rainy-lightning", "nws-lightning-indoors"], "verify": "verified", "topic": "storm"
+    },
+    {
+      "id": "w-tv", "mode": "storm", "room": "living",
+      "sprite": "tv", "doneAnim": "none", "size": [84, 62], "slots": ["tv"],
+      "name": {"th":"ฟ้าผ่าเปรี้ยง ลูกยังเล่นเกมกับทีวี", "en":"Lightning, and the TV game goes on"},
+      "context": {"th":"ฟ้าคะนองหนักอยู่ข้างนอก ลูกยังนั่งเล่นเกมที่ต่อกับทีวีเสียบปลั๊กอยู่", "en":"Thunder outside, and the kids won't stop"},
+      "choices": [
+        { "kind": "off", "correct": true, "label": {"th":"หยุดใช้เครื่องใช้ไฟฟ้าที่เสียบปลั๊กไว้ จนกว่าพายุจะผ่านไป", "en":"Stop using anything plugged into the mains until the storm passes"} },
+        { "kind": "leave", "label": {"th":"เล่นต่อได้ อยู่ในบ้านแล้ว ฟ้าผ่าเข้ามาไม่ถึงหรอก", "en":"Carry on; you're indoors, so lightning can't reach you here"}, "feedback": {"th":"ปภ. แนะให้งดใช้อุปกรณ์อิเล็กทรอนิกส์ช่วงฟ้าคะนอง Ready.gov ก็แนะให้เลี่ยงใช้เครื่องที่เสียบปลั๊กอยู่", "en":"DDPM says stop using electronics during lightning, and Ready.gov says avoid anything connected to an outlet."} },
+        { "kind": "place", "label": {"th":"เปลี่ยนไปเล่นมือถือที่เสียบสายชาร์จอยู่แทนก็ได้นะ", "en":"Switch to the phone that's plugged in on charge instead"}, "feedback": {"th":"มือถือที่เสียบชาร์จก็ต่อกับปลั๊กไฟอยู่ Ready.gov แนะให้เลี่ยงใช้ช่วงฟ้าคะนอง", "en":"A phone on charge is connected to an outlet too; Ready.gov says avoid using such devices in a thunderstorm."} }
+      ],
+      "tip": {"th":"ฟ้าคะนอง งดใช้เครื่องใช้ไฟฟ้าที่เสียบปลั๊กไว้", "en":"Lightning about? Don't use anything plugged into the mains."},
+      "why": {"th":"ปภ. แนะให้งดใช้อุปกรณ์อิเล็กทรอนิกส์ช่วงฟ้าคะนอง Ready.gov แนะให้เลี่ยงใช้เครื่องใช้ไฟฟ้าที่เสียบปลั๊กอยู่ และกรมอุตุฯ สหรัฐฯ แนะไม่ให้จับเครื่องใช้ไฟฟ้า เช่น คอมพิวเตอร์ ทีวี หรือสายไฟ", "en":"DDPM says stop using electronics during lightning, Ready.gov says avoid using devices connected to an outlet, and the US National Weather Service says don't touch electrical equipment such as computers, TVs or cords."},
+      "sources": ["ddpm-storm6", "readygov-storm", "nws-lightning-indoors"], "verify": "verified", "topic": "storm"
+    },
+    {
+      "id": "w-wire", "mode": "storm", "room": "front",
+      "sprite": "wire", "doneAnim": "none", "size": [98, 112], "slots": ["pole"],
+      "name": {"th":"หลังพายุ สายไฟขาดห้อยหน้าบ้าน", "en":"After the storm, a power line is down"},
+      "context": {"th":"พายุเพิ่งผ่านไป มีสายไฟขาดห้อยลงมาจากเสาหน้าบ้าน", "en":"A broken line hangs from the pole out front"},
+      "choices": [
+        { "kind": "call", "correct": true, "label": {"th":"อยู่ห่างๆ แล้วโทรแจ้งการไฟฟ้า 1130 หรือ 1129", "en":"Keep well away and call the power company: 1130 or 1129"} },
+        { "kind": "move", "label": {"th":"เอาไม้แห้งเขี่ยสายออกไปให้พ้นทาง ไม้ไม่นำไฟฟ้าอยู่แล้ว", "en":"Push it off the path with a dry stick; wood doesn't conduct"}, "feedback": {"th":"กฟภ. ขอให้หลีกเลี่ยงการเข้าใกล้สายไฟที่ขาด และอยู่ห่างอย่างน้อย 3–5 เมตร", "en":"PEA asks people not to go near broken lines, and to stay at least 3–5 metres away."} },
+        { "kind": "leave", "label": {"th":"ไม่ต้องแจ้งหรอก เดี๋ยวเพื่อนบ้านก็โทรไปแจ้งเอง", "en":"No need to call; someone else in the street will report it"}, "feedback": {"th":"กฟภ. ขอให้แจ้ง 1129 และ Ready.gov แนะให้แจ้งทันทีที่เห็นสายไฟขาด", "en":"PEA asks people to report it on 1129, and Ready.gov says report fallen lines at once."} }
+      ],
+      "tip": {"th":"สายไฟขาด เสาล้ม อยู่ห่าง 3–5 เมตร แจ้ง 1130 หรือ 1129", "en":"Line down? Stay 3–5 m away; call 1130 (Bangkok area) or 1129."},
+      "why": {"th":"กฟภ. ขอให้ประชาชนที่พบสายไฟฟ้าขาด เสาไฟฟ้าล้ม หรืออุปกรณ์ไฟฟ้าชำรุด หลีกเลี่ยงการเข้าใกล้ อยู่ห่างอย่างน้อย 3–5 เมตร และแจ้ง 1129 ตลอด 24 ชั่วโมง ส่วนในกรุงเทพฯ นนทบุรี และสมุทรปราการ แจ้งการไฟฟ้านครหลวง 1130", "en":"PEA asks anyone who sees broken power lines, fallen poles or damaged equipment to keep away, at least 3–5 metres, and report it on 1129, 24 hours a day; in Bangkok, Nonthaburi and Samut Prakan, call MEA on 1130."},
+      "sources": ["pea-storm-2569", "pea-1348", "pea-service", "mea-storm-2565", "mea-1130", "readygov-storm"], "verify": "verified", "topic": "storm"
+    },
+    {
+      "id": "w-car", "mode": "storm", "room": "front",
+      "sprite": "car", "doneAnim": "none", "size": [156, 82], "slots": ["car"],
+      "name": {"th":"ฟ้าคะนองระหว่างนั่งรถ", "en":"Lightning on the drive home"},
+      "context": {"th":"ฟ้าผ่าเปรี้ยงๆ ระหว่างทางกลับบ้าน ลูกอยากลงจากรถไปหลบใต้ต้นไม้ใหญ่", "en":"The kids want to get out and wait under a big tree"},
+      "choices": [
+        { "kind": "seal", "correct": true, "label": {"th":"อยู่ในรถ ปิดกระจกให้สนิท ไม่จับส่วนที่เป็นโลหะ", "en":"Stay in the car, windows shut, and don't touch the metal parts"} },
+        { "kind": "place", "label": {"th":"ลงไปหลบใต้ต้นไม้ใหญ่ริมถนนดีกว่า ใบหนาฝนไม่โดน", "en":"Get out and shelter under the big roadside tree"}, "feedback": {"th":"กรมควบคุมโรคและกรมอุตุฯ เตือนว่าอย่าหลบใต้ต้นไม้ใหญ่ตอนฟ้าคะนอง", "en":"The DDC and the TMD say never shelter under a big tree in a thunderstorm."} },
+        { "kind": "move", "label": {"th":"ลงไปรอในศาลาริมทางดีกว่า มีหลังคาให้หลบฝน", "en":"Wait in the open-sided roadside shelter; it has a roof"}, "feedback": {"th":"กรมอุตุฯ สหรัฐฯ ระบุว่าศาลาหรือเต็นท์ที่เปิดโล่งไม่ช่วยป้องกันฟ้าผ่า", "en":"The US National Weather Service says open shelters and tents give no protection from lightning."} }
+      ],
+      "tip": {"th":"ฟ้าคะนองระหว่างทาง อยู่ในรถ ปิดกระจกให้สนิท ไม่จับโลหะ", "en":"Thunderstorm on the road? Stay in the car, windows shut, hands off metal."},
+      "why": {"th":"กรมควบคุมโรคแนะให้หลบในอาคารที่แข็งแรง หรือในรถที่ปิดกระจกสนิทโดยไม่สัมผัสส่วนที่เป็นโลหะ และไม่หลบใต้ต้นไม้ใหญ่ กรมอุตุฯ สหรัฐฯ ระบุว่าการเข้าไปอยู่ในอาคารหรือรถที่ปลอดภัยเป็นวิธีเดียวที่ปลอดภัยจริง ส่วนศาลาหรือเต็นท์ที่เปิดโล่งไม่ช่วยป้องกัน", "en":"The DDC says shelter in a sturdy building or in a car with the windows shut, without touching metal, and never under a big tree. The US National Weather Service says the only completely safe action is to get inside a safe building or vehicle; open shelters and tents give no protection."},
+      "sources": ["ddc-rainy-lightning", "tmd-storm-2566", "nws-lightning-outdoors", "readygov-storm"], "verify": "verified", "topic": "storm"
+    },
+    {
+      "id": "w-charge", "mode": "storm", "room": "kitchen",
+      "sprite": "powerlow", "doneAnim": "none", "size": [46, 40], "slots": ["counter-sm", "counter"],
+      "name": {"th":"พายุใกล้เข้ามา แบตมือถือเหลือน้อย", "en":"Storm coming, phone nearly flat"},
+      "context": {"th":"มีประกาศเตือนพายุคืนนี้ แต่มือถือกับพาวเวอร์แบงก์แบตเหลือนิดเดียว", "en":"A storm's forecast tonight; both are almost flat"},
+      "choices": [
+        { "kind": "check", "correct": true, "label": {"th":"ชาร์จมือถือและพาวเวอร์แบงก์ให้เต็มไว้ก่อน เผื่อไฟดับ", "en":"Charge the phone and power bank now, in case the power goes"} },
+        { "kind": "leave", "label": {"th":"ไม่ต้องชาร์จหรอก พายุแค่นี้ไฟฟ้าคงไม่ดับหรอก", "en":"No need; a storm like this won't cut the power"}, "feedback": {"th":"ปภ. แนะให้ชาร์จแบตมือถือหรือเตรียมพาวเวอร์แบงก์ไว้ เผื่อไฟฟ้าดับ", "en":"DDPM says charge the phone or keep a power bank ready in case the power goes."} },
+        { "kind": "off", "label": {"th":"ปิดมือถือไว้ประหยัดแบต แล้วค่อยชาร์จหลังพายุ", "en":"Switch the phone off to save battery; charge it after the storm"}, "feedback": {"th":"ปภ. แนะให้ชาร์จแบตไว้ก่อนพายุมา หรือเตรียมพาวเวอร์แบงก์ เผื่อไฟฟ้าดับ", "en":"DDPM says charge the phone before the storm, or keep a power bank, in case the power goes."} }
+      ],
+      "tip": {"th":"ก่อนพายุมา ชาร์จมือถือและพาวเวอร์แบงก์ให้เต็ม เผื่อไฟดับ", "en":"Storm coming? Charge the phone and power bank in case the power goes."},
+      "why": {"th":"ปภ. แนะให้เตรียมพร้อมก่อนพายุฤดูร้อน ทั้งชาร์จแบตมือถือหรือเตรียมพาวเวอร์แบงก์ไว้เผื่อไฟฟ้าดับ จัดกระเป๋ายังชีพ และบันทึกเบอร์โทรฉุกเฉิน เช่น สายด่วน ปภ. 1784", "en":"DDPM says get ready before summer storms: charge the phone or keep a power bank in case the power goes, pack an emergency bag, and save emergency numbers such as DDPM's 1784."},
+      "sources": ["ddpm-storm-home"], "verify": "verified", "topic": "storm"
     }
   ],
   "decoys": [
@@ -1356,6 +1496,11 @@
     { "id": "d-clock-h", "mode": "heat", "room": "living", "sprite": "clock", "size": [38, 38], "slots": ["wall-high"], "name": {"th": "นาฬิกาแขวน", "en": "Wall clock"}, "note": {"th": "นาฬิกาไม่เกี่ยวกับความร้อน ไปดูจุดอื่นต่อ", "en": "The clock has nothing to do with the heat. Look elsewhere."} },
     { "id": "d-books-h", "mode": "heat", "room": "living", "sprite": "books", "size": [62, 34], "slots": ["high"], "name": {"th": "หนังสือบนชั้น", "en": "Books on a shelf"}, "note": {"th": "หนังสืออยู่บนชั้น ไม่ต้องทำอะไร", "en": "Books on a shelf. Nothing to do."} },
     { "id": "d-ricebox-h", "mode": "heat", "room": "kitchen", "sprite": "ricebox", "size": [48, 42], "slots": ["high"], "name": {"th": "ถังข้าวสาร", "en": "Rice bin"}, "note": {"th": "ถังข้าวสารปิดฝา อยู่บนชั้น ไม่ต้องทำอะไร", "en": "A closed rice bin on the shelf. Nothing to do."} },
-    { "id": "d-dishes-h", "mode": "heat", "room": "kitchen", "sprite": "dishes", "size": [60, 30], "slots": ["sink"], "name": {"th": "จานในอ่าง", "en": "Dishes in the sink"}, "note": {"th": "จานล้างทีหลังได้ ไปดูจุดอื่นก่อน", "en": "The dishes can wait. Check the rest first."} }
+    { "id": "d-dishes-h", "mode": "heat", "room": "kitchen", "sprite": "dishes", "size": [60, 30], "slots": ["sink"], "name": {"th": "จานในอ่าง", "en": "Dishes in the sink"}, "note": {"th": "จานล้างทีหลังได้ ไปดูจุดอื่นก่อน", "en": "The dishes can wait. Check the rest first."} },
+    { "id": "d-clock-w", "mode": "storm", "room": "living", "sprite": "clock", "size": [38, 38], "slots": ["wall-high"], "name": {"th":"นาฬิกาแขวน", "en":"Wall clock"}, "note": {"th":"นาฬิกาไม่เกี่ยวกับพายุ ไปดูจุดอื่นต่อ", "en":"The clock has nothing to do with the storm. Look elsewhere."} },
+    { "id": "d-books-w", "mode": "storm", "room": "living", "sprite": "books", "size": [62, 34], "slots": ["high"], "name": {"th":"หนังสือบนชั้น", "en":"Books on a shelf"}, "note": {"th":"หนังสืออยู่บนชั้นในบ้าน ไม่ต้องทำอะไร", "en":"Books on a shelf indoors. Nothing to do."} },
+    { "id": "d-trashbag-w", "mode": "storm", "room": "living", "sprite": "trashbag", "size": [48, 48], "slots": ["floor"], "name": {"th":"ถุงขยะที่มัดปากแล้ว", "en":"Tied rubbish bag"}, "note": {"th":"มัดปากแน่น อยู่ในบ้าน รอเอาออกไปทิ้งหลังพายุผ่าน", "en":"Tied tight and indoors, waiting to go out after the storm."} },
+    { "id": "d-ricebox-w", "mode": "storm", "room": "kitchen", "sprite": "ricebox", "size": [48, 42], "slots": ["high"], "name": {"th":"ถังข้าวสาร", "en":"Rice bin"}, "note": {"th":"ถังข้าวสารปิดฝา อยู่บนชั้น ไม่ต้องทำอะไร", "en":"A closed rice bin on the shelf. Nothing to do."} },
+    { "id": "d-dishes-w", "mode": "storm", "room": "kitchen", "sprite": "dishes", "size": [60, 30], "slots": ["sink"], "name": {"th":"จานในอ่าง", "en":"Dishes in the sink"}, "note": {"th":"จานล้างทีหลังได้ ไปดูจุดอื่นก่อน", "en":"The dishes can wait. Check the rest first."} }
   ]
 }

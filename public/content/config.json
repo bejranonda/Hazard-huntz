@@ -79,6 +79,16 @@
         4
       ],
       "topic": "heat"
+    },
+    {
+      "id": "storm",
+      "hazard": "storm",
+      "code": "w",
+      "threat": "haze",
+      "prop": "hood",
+      "emoji": "⛈️",
+      "months": [],
+      "topic": "storm"
     }
   ],
   "topics": [
@@ -90,7 +100,8 @@
     "plan",
     "air",
     "fire",
-    "heat"
+    "heat",
+    "storm"
   ],
   "featuredTopic": null,
   "featuredTopicUntil": null,
@@ -250,6 +261,10 @@
       "heat": [
         "hot",
         "water"
+      ],
+      "storm": [
+        "safe",
+        "fridge"
       ]
     }
   },
@@ -615,7 +630,7 @@
     "บ้านรอดไหม"
   ],
   "siteUrl": "https://baanrodmai.autobahn.bot",
-  "version": "1.19.1",
+  "version": "1.20.0",
   "houseVersion": 1,
   "round": {
     "targetsMin": 5,
@@ -725,6 +740,27 @@
       ]
     },
     "heat": {
+      "seconds": 55,
+      "haze": [
+        [
+          0,
+          0.06
+        ],
+        [
+          0.3,
+          0.28
+        ],
+        [
+          0.7,
+          0.5
+        ],
+        [
+          1,
+          0.64
+        ]
+      ]
+    },
+    "storm": {
       "seconds": 55,
       "haze": [
         [

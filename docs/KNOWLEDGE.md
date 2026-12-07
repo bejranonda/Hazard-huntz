@@ -813,7 +813,7 @@ The review and the IFRC document were read through their summaries; the numbers 
 | December–March | PM2.5 dust and smoke (Bangkok Dec–Feb, the North Feb–Apr) | `dust` | 12, 1, 2, 3 |
 | April (the hottest month; since v1.19.1, the owner's choice) | Extreme heat | `heat` (v1.19.0) | 4 |
 | May–November | Flood | `prepare` (since v1.14.0 by its own months) / `return` (only from a link) | 5–11 / — |
-| March–May | Summer storms | not built (P7) | — |
+| Any time (v1.20.0) | Storms, strong wind, lightning | `storm` | none: never the default |
 | Any time (since v1.19.1; April until then) | House fire | `fire` | none: never the default |
 | Any time, 26 Dec anniversary | Earthquake, tsunami | not built (P8) | — |
 | Any time (v1.7.0) | Power cuts, home stock | `stock` | none: never the default (§27) |
@@ -2930,4 +2930,32 @@ Records: [KNOWN_ISSUES F237–F238](KNOWN_ISSUES.md#in-v1191-3-dec-2026), [ROADM
 - **Fire after April:** reachable by its card, `/?mode=fire`, `/fire`, the fire guide's ▶, and the featured-topic switch after a fire in the news (the launch kit). The posting calendar lists fire as "any time, and after a fire in the news".
 - **The heat guide's line 9:** "ตัวร้อนจัด สับสน หรือซึม รีบโทร 1669" / "Very hot, confused or drowsy? Call 1669 at once". Sources: `doh-heatstroke-2566` (confusion or dazedness), `dms-heatstroke-2566` (drowsiness, confusion; early on a person can still sweat), `ddc-heatstroke-2568`, `doh-elders-water-2565` (drowsy confusion: call 1669), `readygov-heat`. The lesson `h-stroke` (v1.19.0) and heat today (`kit.json → hot`, v1.13.0) already said the same; ภัยรอบบ้าน copies `hot`, not the guide, so nothing is handed back.
 - **Housekeeping:** `featuredTopic: "health"` had ended on 15 Nov 2026 and the build warned; it is `null` again, so each season's mode brings its own topic.
+
+## 52. A game mode for storms (v1.20.0)
+
+Records: [KNOWN_ISSUES #107, F239–F241](KNOWN_ISSUES.md#107-the-storm-lessons-rest-on-news-reports-quoting-the-agencies), [ROADMAP N47](ROADMAP.md#n47-a-game-mode-for-storms-v1200), [GUIDELINES §10](GUIDELINES.md#10-adding-a-hazard-mode).
+
+- **The registry entry:** `{ id: "storm", hazard: "storm", code: "w", threat: "haze", prop: "hood", emoji: "⛈️", months: [], topic: "storm" }`, last in `config.json → modes` and in `modes.js`. The round: 55 seconds, `haze` keyframes as dust's and heat's (0.06 → 0.64). The topic `storm` ("⛈️ พายุ ฟ้าผ่า" / "⛈️ Storms & lightning") is the tenth. The hub's season tiles for it are "I'm safe" and the fridge (`hub.season.storm`), shown when a link opens the mode; `hazards.storm.tools` (kit, plan, fridge, safe) already gave its results the 🎒 button.
+- **The threat:** the haze drawn as a slate sky (`.is-storm .haze-body { fill: #3E4C63; fill-opacity: .62 }`, no specks) over the rain the rooms already draw for the flood modes (`.sky-rain` stays; `.mud` and `.sky-sun` are hidden); the clock's bar in slate stripes.
+- **The lessons** (all `verified`, topic `storm`; [#107](KNOWN_ISSUES.md#107-the-storm-lessons-rest-on-news-reports-quoting-the-agencies) lists the sources):
+
+| Id | Room, sprite | Scenario | The right answer |
+|---|---|---|---|
+| `w-warn` | kitchen, radio | no one has checked the forecast | check the TMD's warning and do what it says |
+| `w-window` | living, open window (closes when done) | windows open in a rising wind | shut doors and windows tight, stay indoors |
+| `w-loose` | front, chair, bucket and pot (new) | things lying about in the yard | put away what the wind could blow about |
+| `w-tree` | front, branch (new) | a rotten branch reaching over the house | trim the weak branch before storm season |
+| `w-play` | front, ball | thunder, children in an open field | call them indoors, into a sturdy building |
+| `w-roof` | living, laundry | Grandma off to the roof for the washing | leave it until the storm has passed |
+| `w-tv` | living, TV | gaming on the TV in lightning | stop using anything plugged into the mains |
+| `w-wire` | front, wire | a line down after the storm | keep away and call 1130 or 1129 |
+| `w-car` | front, car | lightning on the drive home | stay in the car, windows shut, hands off metal |
+| `w-charge` | kitchen, power bank | a storm tonight, the phone nearly flat | charge the phone and power bank beforehand |
+
+- **Left out** (the sources disagree, or only US agencies say it): unplugging during lightning, mobile phones, running water, roof sheets, the 30-minute wait. The guide's line 10 (check the electrics after a storm, ⚠️ `partial`: the "after" timing is ours) has no lesson.
+- **Decoys:** five, all indoors, because the front's potted plant would contradict `w-loose` (F240). A house has 5–7 lessons and 3–4 decoys; over two years each lesson comes up on 323–559 of 730 days.
+- **Fitting the phone:** six English names and contexts were shortened before release so every sheet keeps a line of room (F239); the right answer is the longest in 8 of the 20 storm sets, never by more than its wrong answers' 0.85.
+- **Pictures:** `og/w0–w10` (both languages) with the existing `storm` card theme, `/c/w0–w10`, `share/carousel/storm/01–11.jpg` (8 lessons: `w-warn`, `w-window`, `w-loose`, `w-tree`, `w-play`, `w-roof`, `w-tv`, `w-wire`; `carousel.json → coverStormTitle`, `coverStormSub`, `captionStorm`). The storm guide's checklist stays plain, with its phases, so `/checklist/storm` and its picture are unchanged; the print pack's code now points at `/storm#cl-storm`.
+- **Seven modes on the start screen:** the big card and six small ones, 3 + 3.
+- **`/en/storm` on the smallest phone:** a game page adds the checklist's heading above the list, which pushed the first line to 483 px at 320 × 460; the English H1 is now "Storms and lightning: getting the house ready" and the guide's English title "Storms and lightning: 10 steps" (422 px, F241).
 

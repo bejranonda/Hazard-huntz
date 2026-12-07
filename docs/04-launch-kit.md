@@ -134,6 +134,7 @@ Each hazard has a ready-made set of images: a cover, one page per lesson, the ch
 | March–April, or after a house fire in the news | `fire` | Keep it about prevention; no photos of real fires |
 | Any time of year: a planned power cut in the area, a storm warning, or a quiet week (v1.7.0) | `ready` | 5 of its 8 lessons are still under review (⚠️) and their pages say "ข้อนี้ยังรอตรวจทานกับหน่วยงาน"; the caption says some advice is international. Post it as it is, or wait for the Thai review ([KNOWN_ISSUES #55](KNOWN_ISSUES.md#55-the-power-cut-lessons-rest-largely-on-international-guidance)) |
 | March–May, or when the TMD or the DOH warns of extreme heat (v1.19.0) | `heat` | Pair with heat today (`/hot`); the lessons rest on news reports quoting the agencies until a person reads the agencies' pages ([KNOWN_ISSUES #105](KNOWN_ISSUES.md#105-the-heat-lessons-rest-on-news-reports-quoting-the-agencies)) |
+| A TMD storm warning, the first summer storms (March–May) or the start of the rains (v1.20.0) | `storm` | Pair with "I'm safe" (`/safe`) and the fridge; the lessons rest on news reports quoting the agencies until a person reads their pages ([KNOWN_ISSUES #107](KNOWN_ISSUES.md#107-the-storm-lessons-rest-on-news-reports-quoting-the-agencies)) |
 
 Rules: post the images as they are (the sources are printed on them); don't crop off the page numbers or the address; if a lesson's text changes, wait for the re-rendered set ([KNOWN_ISSUES #54](KNOWN_ISSUES.md#54-carousel-images-are-committed-and-thai-only)).
 
@@ -241,6 +242,29 @@ Since v1.19.1 the start screen recommends the heat mode (ร้อนจัด) 
 > ลองเล่นเกม 60 วิได้ที่ 👉 https://baanrodmai.autobahn.bot/?mode=heat
 
 Rules for these posts: the lines above are the lessons' own tips, word for word; no photos of people collapsed in the heat or of hospitals; no death counts (one source's headline has one, `ddc-heatstroke-pptv-2568`); never a minute countdown or a temperature for "today", which is ภัยรอบบ้าน's to say.
+
+### Storms (v1.20.0, a storm warning or the storm season)
+
+The storm mode (พายุ ฟ้าผ่า) is year-round and never the start screen's choice by itself, so posts and the alert are how people find it. Good moments: a TMD storm warning (set the alert to the storm guide, with `until`, `source` and `by`: the card then leads to the guide, which offers the game), the first summer storms, the start of the rains.
+
+- **To read,** link `/storm` (`/en/storm`): the 10-line checklist, ▶ play, and the 10 lessons with their sources.
+- **To play,** link `/?mode=storm`; it opens with "I'm safe" and the fridge as the two season tiles.
+- Also the `storm` carousel set from `/posts`, `/checklist/storm` and a `/c/w…` challenge.
+
+> ถ้าพายุเข้า บ้านเราพร้อมไหม? ⛈️
+>
+> เล่น "บ้านรอดไหม?" โหมดพายุ เกม 55 วินาที
+> ✅ ก่อนพายุมา เก็บของที่ลมพัดปลิวได้ให้มิดชิด
+> ✅ ได้ยินฟ้าร้อง เข้าบ้านทันที ไม่หลบใต้ต้นไม้ใหญ่
+> ✅ ฟ้าคะนอง งดใช้เครื่องใช้ไฟฟ้าที่เสียบปลั๊กไว้
+> ✅ สายไฟขาด เสาล้ม อยู่ห่าง 3–5 เมตร แจ้ง 1130 หรือ 1129
+> อ้างอิงคำแนะนำจาก ปภ. กรมอุตุนิยมวิทยา กรมควบคุมโรค กฟน. และ กฟภ. (ผ่านข่าวที่อ้างหน่วยงาน)
+>
+> อ่านครบทุกข้อ 👉 https://baanrodmai.autobahn.bot/storm
+> ลองเล่นโหมดพายุ 👉 https://baanrodmai.autobahn.bot/?mode=storm
+> #บ้านรอดไหม #พายุฤดูร้อน #ฟ้าผ่า
+
+Rules for these posts: the lines above are the lessons' own tips, word for word; no photos of real storm damage or of anyone hurt; never say whether a storm is coming to the reader's area, which is ภัยรอบบ้าน's (link it); 1130 is for Bangkok, Nonthaburi and Samut Prakan, 1129 everywhere else.
 
 ### The home check and the plan card (v1.8.0, any time of year)
 

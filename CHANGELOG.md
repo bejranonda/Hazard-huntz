@@ -4,6 +4,36 @@ This project uses [semantic versioning](https://semver.org/). Each release is ta
 
 ## [Unreleased]
 
+## [1.20.0] — 2026-12-08
+
+**A game mode for storms.** The seventh mode, พายุ ฟ้าผ่า / Storms, teaches only what the storm guide's sources already back; no other lesson, advice, number or source changed, and every older mode's daily house and challenge link is the same. ([ROADMAP N47](docs/ROADMAP.md#n47-a-game-mode-for-storms-v1200), [P7](docs/ROADMAP.md#p7-heat-and-summer-storms), [KNOWN_ISSUES #107, F239–F241](docs/KNOWN_ISSUES.md#107-the-storm-lessons-rest-on-news-reports-quoting-the-agencies))
+
+### Added
+
+- **The storm mode** (`storm`, code `w`): 10 lessons and 5 decoys in the three rooms. The lessons: nobody has checked the warning, windows open in a rising wind, things lying about in the yard, a rotten branch reaching over the house, children in a field when the thunder starts, Grandma off to the roof for the washing, the TV in lightning, a line down after the storm (1130 or 1129), lightning on the drive home, and the phone nearly flat before the storm. Every right answer and every wrong answer's feedback rests on a note already in `sources.json` (DDPM, the TMD, the DDC, MEA and PEA through news reports quoting them; Ready.gov and the US NWS as cross-checks), all `verified`. Left out where the sources disagree: unplugging during lightning, mobile phones, running water.
+- **The round:** 55 seconds; the sky over the rooms darkens to slate over the rain the flood modes already draw, and the clock runs in slate stripes. The gecko wears its rain hood. Year-round: never the season's choice.
+- **Two sprites:** a rotten branch, and a plastic chair, bucket and pot.
+- **A topic,** ⛈️ พายุ ฟ้าผ่า / Storms & lightning, the tenth in the safety book (100 lessons).
+- **Pictures and pages:** previews `og/w0–w10.png` in Thai and English, challenge pages `/c/w0–w10`, a carousel set of 8 lessons on `/posts` (`share/carousel/storm/`). `/storm` now has ▶ play and the 10 lessons under its checklist; `/learn` lists 102 lessons.
+- **Posts:** a storm block in the launch kit and a carousel row.
+
+### Changed
+
+- **The start screen's game buttons:** the big card and six small ones in two rows of three.
+- **What describes the game** names the storm mode (rule 59): `/learn`'s intro in both languages, `llms.txt`'s summary ("seven modes"), and the storm page's intro, which no longer says there is no game.
+- **The storm guide** is now also the mode's checklist, word for word: `/checklist/storm` and its picture are unchanged; the print pack's code for it points at `/storm#cl-storm`, like every mode's.
+
+### Tests
+
+- `npm test` 58 (+1: a year of storm houses follow the round rules).
+- `npm run probe` 0 % overlaps over 5,110 houses (seven modes × two years). The six older modes' houses compared before and after over 800 days: 4,800 identical.
+- `npm run smoke` 242 on 5 Dec 2026 and 10 Apr 2027, 240 on 18 Oct 2026 (+1 each: a full storm round), all passing.
+- Before release, every storm choice sheet was measured as room left (rule 111): `w-tv`'s English sheet overflowed at 100 % and five had under a line at 125 %, so six English names and contexts were shortened (F239). The potted-plant decoy was dropped from the storm mode, where it would have contradicted a lesson (F240). Smoke's first run found `/en/storm`'s first line below the first screen at 320 × 460 (483 px): the English H1 and guide title are shorter, and it is at 422 px (F241).
+
+### Docs
+
+- KNOWN_ISSUES #107, F239–F241; GUIDELINES §10 (codes, decoys, seven modes); ROADMAP N47, P7, L10; KNOWLEDGE §22.2, §52; APPROACH §52; LESSONS B27; safety table (`docs/01`, 102 lessons); test checklist row 105; launch kit; 02-game-design; HANDOFF, README, AGENTS.
+
 ## [1.19.1] — 2026-12-03
 
 **The owner's decisions on v1.19.0: April for heat, and the heatstroke line.** ([ROADMAP N46](docs/ROADMAP.md#n46-april-for-heat-and-the-sweating-line-v1191), [KNOWN_ISSUES F237–F238](docs/KNOWN_ISSUES.md#in-v1191-3-dec-2026))

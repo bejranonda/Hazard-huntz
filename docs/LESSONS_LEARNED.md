@@ -872,3 +872,10 @@ These are the lessons. The rules themselves live in [GUIDELINES.md](GUIDELINES.m
 - *What happened:* the heat mode's English sheets passed every check here, then CI's smoke run found `h-stroke` scrolling by 17 px at 125 % text. Measured properly, most heat sheets had 4–13 px of room; CI's Chromium had wrapped one line more.
 - *Do this:* measure the room a layout has left, not only whether it overflows, and leave at least a line of it on anything new near a limit.
 - *Encoded in:* [GUIDELINES rule 111](GUIDELINES.md#8-rules-that-come-from-bugs-we-already-hit), [KNOWN_ISSUES F236](KNOWN_ISSUES.md#in-v1190-14-nov-2026).
+
+**B27. A decoy is safe only inside its own story.**
+
+- *What happened:* every mode puts a potted plant out front as a decoy ("leave it"). In the storm mode it would have taught the opposite of `w-loose`, which says to put away anything the wind can blow about.
+- *Do this:* when a mode borrows decoys, read each one as that hazard's reader would; if it could be a lesson there, it can't be a decoy.
+- *Encoded in:* [GUIDELINES §10 step 6](GUIDELINES.md#10-adding-a-hazard-mode), [KNOWN_ISSUES F240](KNOWN_ISSUES.md#in-v1200-8-dec-2026).
+

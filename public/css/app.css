@@ -198,6 +198,7 @@ p, li, h1, h2, h3, small, .bubble { text-wrap: pretty; }
 .mode-btn.mode-fire { background: #FFDCCB; }
 .mode-btn.mode-stock { background: #DCE1F5; }
 .mode-btn.mode-heat { background: #FFE7CC; }
+.mode-btn.mode-storm { background: #D6E0EE; }
 .mode-btn.is-default { order: -1; padding-right: 64px; }
 /* A play mark so the big card reads as "tap to play", not as a label. */
 .mode-btn.is-default::after { content: '▶'; position: absolute; right: 14px; top: 50%; width: 40px; height: 40px; margin-top: -20px; border-radius: 50%; background: var(--sun); box-shadow: 0 3px 0 var(--ink); display: flex; align-items: center; justify-content: center; padding-left: 3px; font-size: 1.0625rem; line-height: 1; color: var(--ink); }
@@ -357,6 +358,8 @@ p, li, h1, h2, h3, small, .bubble { text-wrap: pretty; }
 .is-heat .gauge[data-aqi="2"] .gauge-fill { background: #F59B3A; }
 .is-heat .gauge[data-aqi="3"] .gauge-fill { background: #E5533D; }
 .is-heat .gauge[data-aqi="4"] .gauge-fill { background: #B8302A; }
+/* Storm: a slate bar as the sky darkens */
+.is-storm .gauge-fill { background: repeating-linear-gradient(-45deg, #8C9DBA 0 10px, #6A7FA3 10px 20px); }
 .gauge-label {
   position: absolute;
   inset: 0;
@@ -476,6 +479,7 @@ p, li, h1, h2, h3, small, .bubble { text-wrap: pretty; }
 
 /* SVG items */
 .is-prepare .mud, .is-prepare .sky-sun { display: none; }
+.is-storm .mud, .is-storm .sky-sun { display: none; }
 .is-return .sky-rain { display: none; }
 .is-dust .mud, .is-dust .sky-rain, .is-fire .mud, .is-fire .sky-rain, .is-stock .mud, .is-stock .sky-rain, .is-heat .mud, .is-heat .sky-rain { display: none; }
 .is-dust .sky-sun { filter: sepia(.55) saturate(.7) brightness(.92); }
@@ -522,6 +526,9 @@ p, li, h1, h2, h3, small, .bubble { text-wrap: pretty; }
 /* Extreme heat: the same layer as a warm glare, no dust specks */
 .is-heat .haze-body { fill: #FF8A2A; fill-opacity: .7; }
 .is-heat .haze-speck { display: none; }
+/* Storm: the same layer as a darkening slate sky, the rain drawn by the room (.sky-rain) */
+.is-storm .haze-body { fill: #3E4C63; fill-opacity: .62; }
+.is-storm .haze-speck { display: none; }
 /* Power cut: a deep blue dim, heavier at the edges; items stay readable. */
 .dark-body { fill: #141A33; fill-opacity: .85; }
 .dark-edge { stroke: #0B0F22; stroke-opacity: .55; }

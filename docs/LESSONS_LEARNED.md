@@ -895,5 +895,6 @@ These are the lessons. The rules themselves live in [GUIDELINES.md](GUIDELINES.m
 
 - *What happened:* for three releases "no older mode's house changed" and "every sheet keeps a line of room" were scripts in the session's scratch folder, run because I remembered to. When the room script was at last pointed at every sheet, seven older English sheets were 4–9 px from scrolling.
 - *Do this:* the second time a scratch probe decides whether a release is safe, move it into the repo as a test with a clear failure message; then run it over everything, not only the new work.
+- *And at once:* the same check, on its first run on GitHub's machine, found `h-stroke` 10 px from the edge there (F249). A measurement is true of the machine that made it; let every machine you have run it.
 - *Encoded in:* `tools/houses.mjs`, `tests/houses.json`, the smoke check "every choice sheet keeps a line of room", [GUIDELINES rules 111 and 116](GUIDELINES.md#8-rules-that-come-from-bugs-we-already-hit).
 

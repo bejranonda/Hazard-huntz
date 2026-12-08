@@ -1257,7 +1257,7 @@
       "context": {"th": "ลุงเพิ่งเข้ามาจากตากแดดทั้งบ่าย ตัวร้อนจัด ซึม พูดจาสับสน", "en": "Back from a sunny afternoon, and drowsy too"},
       "choices": [
         { "kind": "call", "correct": true, "label": {"th": "รีบโทร 1669 พาเข้าที่ร่ม คลายเสื้อ เช็ดตัวด้วยผ้าชุบน้ำเย็น", "en": "Call 1669, move him into shade, loosen his clothes, cool him with a wet cloth"} },
-        { "kind": "leave", "label": {"th": "ให้นอนพักในห้องคนเดียวก่อน เดี๋ยวก็ดีขึ้นเอง", "en": "Let him lie down alone in his room for a while; it'll pass on its own"}, "feedback": {"th": "ตัวร้อนจัดและสับสน คือสัญญาณฮีทสโตรกที่กรมอนามัยเตือนให้สังเกต ต้องรีบช่วยและโทร 1669", "en": "A very hot body and confusion are heatstroke signs the DOH warns about. Help at once and call 1669."} },
+        { "kind": "leave", "label": {"th": "ให้นอนพักในห้องคนเดียวก่อน เดี๋ยวก็ดีขึ้นเอง", "en": "Let him lie down alone; it'll pass on its own"}, "feedback": {"th": "ตัวร้อนจัดและสับสน คือสัญญาณฮีทสโตรกที่กรมอนามัยเตือนให้สังเกต ต้องรีบช่วยและโทร 1669", "en": "A very hot body and confusion are heatstroke signs the DOH warns about. Help at once and call 1669."} },
         { "kind": "check", "label": {"th": "รอพรุ่งนี้เช้าค่อยขับรถพาไปหาหมอ วันนี้พักก่อน", "en": "Let him rest today and drive him to the doctor first thing tomorrow"}, "feedback": {"th": "กรมควบคุมโรคแนะให้รีบนำส่งโรงพยาบาลหรือโทร 1669 ทันที ไม่ควรรอ", "en": "The DDC says rush them to hospital or call 1669 at once; don't wait."} }
       ],
       "tip": {"th": "ตัวร้อนจัด สับสน หรือซึม รีบโทร 1669 พาเข้าที่ร่ม เช็ดตัวเย็นๆ", "en": "Very hot, confused or drowsy? Call 1669, get them into shade, cool them down."},

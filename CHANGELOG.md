@@ -6,7 +6,7 @@ This project uses [semantic versioning](https://semver.org/). Each release is ta
 
 ## [1.22.0] — 2026-12-09
 
-**No new feature: the five improvements the owner approved** ("Continue all what will you suggest", 9 Dec 2026). No advice, number or source changed, and every mode's daily house and challenge link is the same. ([ROADMAP N49](docs/ROADMAP.md#n49-five-improvements-and-a-pause-on-new-modes-v1220), [KNOWN_ISSUES F245–F248](docs/KNOWN_ISSUES.md#in-v1220-9-dec-2026))
+**No new feature: the five improvements the owner approved** ("Continue all what will you suggest", 9 Dec 2026). No advice, number or source changed, and every mode's daily house and challenge link is the same. ([ROADMAP N49](docs/ROADMAP.md#n49-five-improvements-and-a-pause-on-new-modes-v1220), [KNOWN_ISSUES F245–F249](docs/KNOWN_ISSUES.md#in-v1220-9-dec-2026))
 
 ### Changed
 
@@ -25,11 +25,12 @@ This project uses [semantic versioning](https://semver.org/). Each release is ta
 
 - `npm test` 61 (+2: the recorded daily houses; the lesson index matches `items.json` and a round waits for the lessons).
 - `npm run smoke` 246 on 5 Dec 2026 and 10 Apr 2027, 244 on 18 Oct 2026 (+2 each: every choice sheet keeps 24 px or more of room in both languages at 100 % and 125 % text, measured as room left; a first visit shows one game and the row, a tap opens the rest, the choice is kept, at 125 % text in English too). The 125 % check no longer allows three English sheets to scroll: none does. The "guide with no game" checks skip cleanly should every guide get a game.
+- **After the push,** CI's run of the new room check found the English `h-stroke` sheet with 10 px at 125 % text on GitHub's runner (34 px here; nothing scrolled). One wrong answer was shortened and it has 58 px here (F249).
 - Found on the way: with a minimum height, the box of game cards could be shrunk under its cards by the screen's column, and the card below covered the new row at 125 % text in English (F247); fixed before release.
 
 ### Docs
 
-- KNOWN_ISSUES F245–F248, #104 closed; GUIDELINES rules 111, 114 and 116, §10; ROADMAP N49; KNOWLEDGE §54; APPROACH §53; LESSONS C31, D42; test checklist row 107; 02-game-design; HISTORY (new), docs/11 (new); HANDOFF, README, AGENTS.
+- KNOWN_ISSUES F245–F249, #104 closed; GUIDELINES rules 111, 114 and 116, §10; ROADMAP N49; KNOWLEDGE §54; APPROACH §53; LESSONS C31, D42; test checklist row 107; 02-game-design; HISTORY (new), docs/11 (new); HANDOFF, README, AGENTS.
 
 ## [1.21.0] — 2026-12-09
 

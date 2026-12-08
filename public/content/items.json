@@ -1459,6 +1459,146 @@
       "tip": {"th":"ก่อนพายุมา ชาร์จมือถือและพาวเวอร์แบงก์ให้เต็ม เผื่อไฟดับ", "en":"Storm coming? Charge the phone and power bank in case the power goes."},
       "why": {"th":"ปภ. แนะให้เตรียมพร้อมก่อนพายุฤดูร้อน ทั้งชาร์จแบตมือถือหรือเตรียมพาวเวอร์แบงก์ไว้เผื่อไฟฟ้าดับ จัดกระเป๋ายังชีพ และบันทึกเบอร์โทรฉุกเฉิน เช่น สายด่วน ปภ. 1784", "en":"DDPM says get ready before summer storms: charge the phone or keep a power bank in case the power goes, pack an emergency bag, and save emergency numbers such as DDPM's 1784."},
       "sources": ["ddpm-storm-home"], "verify": "verified", "topic": "storm"
+    },
+    {
+      "id": "q-shelf", "mode": "quake", "room": "kitchen",
+      "sprite": "upboxes", "doneAnim": "none", "size": [62, 40], "slots": ["high"],
+      "name": {"th":"ของหนักบนชั้นสูงในครัว", "en":"Heavy things on a high shelf"},
+      "context": {"th":"หม้อใบใหญ่กับกล่องของหนักๆ วางอยู่บนชั้นบนสุดในครัว", "en":"Big pots and heavy boxes sit on the top kitchen shelf"},
+      "choices": [
+        { "kind": "move", "correct": true, "label": {"th":"ย้ายของหนักลงมาเก็บไว้ชั้นล่าง", "en":"Move the heavy things down to a low shelf"} },
+        { "kind": "leave", "label": {"th":"วางไว้บนสุดนี่แหละ ไม่เกะกะเวลาทำกับข้าว", "en":"Leave them up top; they're out of the way when cooking"}, "feedback": {"th":"กรมทรัพยากรธรณีแนะว่าอย่าวางสิ่งของหนักไว้บนชั้นหรือหิ้งสูงๆ", "en":"The Department of Mineral Resources says don't keep heavy things on high shelves or ledges."} },
+        { "kind": "place", "label": {"th":"ดันเข้าไปให้ชิดผนังด้านในก็พอ ไม่ต้องย้ายลงมา", "en":"Push them to the back of the shelf; no need to bring them down"}, "feedback": {"th":"กรมทรัพยากรธรณีแนะว่าอย่าวางของหนักไว้บนชั้นสูงเลย ไม่ว่าจะดันเข้าไปแค่ไหน", "en":"The DMR says don't keep heavy things on high shelves at all, however far back."} }
+      ],
+      "tip": {"th":"ของหนักอย่าวางบนชั้นหรือหิ้งสูง ย้ายลงมาไว้ข้างล่าง", "en":"Keep heavy things off high shelves; store them low."},
+      "why": {"th":"กรมทรัพยากรธรณีแนะว่าอย่าวางสิ่งของหนักไว้บนชั้นหรือหิ้งสูงๆ ปภ. เตือนให้อยู่ห่างสิ่งของที่แขวนผนังและเฟอร์นิเจอร์ที่อาจล้มลงมาขณะแผ่นดินไหว", "en":"The Department of Mineral Resources says don't keep heavy things on high shelves or ledges, and DDPM says keep away from things hung on walls and furniture that could topple during a quake."},
+      "sources": ["dmr-quake-2568", "ddpm-quake-2562"], "verify": "verified", "topic": "quake"
+    },
+    {
+      "id": "q-fix", "mode": "quake", "room": "living",
+      "sprite": "tv", "doneAnim": "none", "size": [84, 62], "slots": ["tv"],
+      "name": {"th":"ทีวีจอใหญ่ไม่ได้ยึดไว้", "en":"A big TV that isn't fixed down"},
+      "context": {"th":"ทีวีจอใหญ่ตั้งอยู่บนตู้เตี้ยๆ เฉยๆ ไม่ได้ยึดกับผนังหรือฐานเลย", "en":"The big TV just stands on a low cabinet, not fixed to the wall"},
+      "choices": [
+        { "kind": "seal", "correct": true, "label": {"th":"ยึดทีวีให้แน่นกับผนังหรือฐานไว้ก่อน", "en":"Fix the TV firmly to the wall or its base"} },
+        { "kind": "leave", "label": {"th":"ตั้งไว้แบบนี้ก็มั่นคงดีแล้ว หนักขนาดนี้ไม่ล้มหรอก", "en":"It's steady as it is; something that heavy won't fall"}, "feedback": {"th":"กรมทรัพยากรธรณีแนะให้ยึดเครื่องใช้หนักๆ ให้แน่นกับพื้นหรือผนังบ้าน", "en":"The DMR says fix heavy appliances firmly to the floor or wall."} },
+        { "kind": "place", "label": {"th":"วางหมอนอิงกันไว้ข้างหน้าจอก็พอแล้ว", "en":"Prop a cushion in front of it; that's enough"}, "feedback": {"th":"Ready.gov แนะให้ยึดของหนักในบ้าน เช่น ตู้ ตู้เย็น และทีวี ให้แน่น", "en":"Ready.gov says secure heavy items such as bookcases, fridges and televisions."} }
+      ],
+      "tip": {"th":"ยึดทีวี ตู้ และเครื่องใช้หนักๆ ให้แน่นกับผนังหรือพื้น", "en":"Fix the TV, cabinets and heavy appliances firmly to the wall or floor."},
+      "why": {"th":"กรมทรัพยากรธรณีแนะให้ยึดเครื่องใช้หนักๆ ให้แน่นกับพื้นหรือผนังบ้าน Ready.gov ก็แนะให้ยึดของหนักในบ้าน เช่น ตู้หนังสือ ตู้เย็น เครื่องทำน้ำอุ่น และทีวี ให้แน่น", "en":"The Department of Mineral Resources says fix heavy appliances firmly to the floor or walls; Ready.gov also says secure heavy items such as bookcases, fridges, water heaters and televisions."},
+      "sources": ["dmr-quake-2568", "readygov-quake"], "verify": "verified", "topic": "quake"
+    },
+    {
+      "id": "q-torch", "mode": "quake", "room": "kitchen",
+      "sprite": "torchdead", "doneAnim": "none", "size": [52, 40], "slots": ["high", "counter"],
+      "name": {"th":"ไฟฉายถ่านหมด ยาก็ไม่มี", "en":"A dead torch and no first-aid kit"},
+      "context": {"th":"ไฟฉายในบ้านถ่านหมดนานแล้ว กระเป๋ายาก็ยังไม่ได้จัดไว้", "en":"The torch's batteries died long ago, and there's no first-aid kit"},
+      "choices": [
+        { "kind": "pack", "correct": true, "label": {"th":"เตรียมไฟฉาย ถ่านสำรอง และกระเป๋ายาไว้ในบ้าน", "en":"Keep a torch, spare batteries and a first-aid kit at home"} },
+        { "kind": "leave", "label": {"th":"ไม่ต้องหรอก ใช้ไฟจากมือถือส่องเอาก็พอแล้ว", "en":"No need; the light on your phone will do"}, "feedback": {"th":"กรมทรัพยากรธรณีแนะให้มีไฟฉายพร้อมถ่าน และกระเป๋ายาเตรียมไว้ในบ้าน", "en":"The DMR says keep a torch with batteries and a first-aid kit ready at home."} },
+        { "kind": "place", "label": {"th":"ไว้ค่อยไปซื้อตอนเกิดแผ่นดินไหวแล้วก็ยังทัน", "en":"Buy them after an earthquake; there'll be time then"}, "feedback": {"th":"กรมอนามัยแนะให้เตรียมของจำเป็นไว้ให้หยิบได้ทันที เช่น ยา ไฟฉาย และน้ำดื่ม", "en":"The DOH says have essentials ready to grab, such as medicines, a torch and drinking water."} }
+      ],
+      "tip": {"th":"เตรียมไฟฉาย ถ่านสำรอง และกระเป๋ายาไว้ในบ้าน หยิบได้ทันที", "en":"Keep a torch, spare batteries and a first-aid kit at home, ready to grab."},
+      "why": {"th":"กรมทรัพยากรธรณีแนะให้มีไฟฉายพร้อมถ่านไฟฉาย และกระเป๋ายาเตรียมไว้ในบ้าน กรมอนามัยแนะให้เตรียมของจำเป็นไว้ให้หยิบได้ทันที เช่น ยาสามัญ ยาประจำตัว ไฟฉาย มือถือที่ชาร์จแบตไว้ และน้ำดื่ม", "en":"The Department of Mineral Resources says keep a torch with batteries and a first-aid kit at home. The Department of Health says have essentials ready to grab: first-aid and your own medicines, a torch, a charged phone and drinking water."},
+      "sources": ["dmr-quake-2568", "doh-quake-2566", "readygov-quake"], "verify": "verified", "topic": "quake"
+    },
+    {
+      "id": "q-drop", "mode": "quake", "room": "living",
+      "sprite": "sturdytable", "doneAnim": "none", "size": [70, 46], "slots": ["floor-big", "floor"],
+      "name": {"th":"บ้านสั่นแรง ลูกจะวิ่งออกนอกบ้าน", "en":"The house shakes, and the kids run"},
+      "context": {"th":"จู่ๆ บ้านก็สั่นแรง ของบนชั้นเริ่มหล่น ลูกๆ ตกใจจะวิ่งออกไปข้างนอก", "en":"Suddenly the house shakes hard and the kids panic"},
+      "choices": [
+        { "kind": "place", "correct": true, "label": {"th":"หมอบใต้โต๊ะที่แข็งแรง ป้องศีรษะ เกาะโต๊ะไว้ให้แน่น", "en":"Drop under a sturdy table, cover your head and hold on"} },
+        { "kind": "move", "label": {"th":"วิ่งออกไปนอกบ้านให้เร็วที่สุดตอนที่ยังสั่นอยู่", "en":"Run outside as fast as you can while it's still shaking"}, "feedback": {"th":"ปภ. แนะให้หมอบใต้โต๊ะหรือจุดที่แข็งแรง และรอให้แผ่นดินไหวสงบก่อนค่อยออกจากอาคาร", "en":"DDPM says drop under a table or a sturdy spot, and wait for the shaking to stop before leaving."} },
+        { "kind": "gear", "label": {"th":"ไปยืนหลบตรงวงกบประตู เพราะเป็นจุดที่แข็งแรงที่สุด", "en":"Stand in the doorway; it's the strongest part of the house"}, "feedback": {"th":"Ready.gov แนะให้เลี่ยงการหลบตรงประตู ส่วน ปภ. แนะให้หมอบใต้โต๊ะหรือจุดที่แข็งแรง", "en":"Ready.gov says avoid doorways; DDPM says drop under a table or another sturdy spot."} }
+      ],
+      "tip": {"th":"บ้านสั่น หมอบใต้โต๊ะ ป้องศีรษะ เกาะให้แน่น ไม่วิ่งออกไป", "en":"Shaking? Drop under a table, cover your head, hold on; don't run out."},
+      "why": {"th":"ปภ. แนะหลัก \"หมอบ ป้อง เกาะ\" ให้หมอบลงใต้โต๊ะหรือจุดที่มีโครงสร้างแข็งแรง ใช้แขนหรือมือกำบังศีรษะ และเกาะโต๊ะไว้ให้แน่น รอให้แผ่นดินไหวสงบก่อนค่อยออกจากอาคาร Ready.gov ก็แนะว่าถ้าอยู่ในอาคารให้อยู่ข้างใน ไม่วิ่งออกไป และเลี่ยงตรงประตู", "en":"DDPM's rule is \"drop, cover, hold on\": drop under a table or a sturdy spot, shield your head with your arms or hands, and hold on to the table; wait for the shaking to stop before leaving the building. Ready.gov also says if you're inside, stay inside, don't run outside, and avoid doorways."},
+      "sources": ["ddpm-quake-2568", "ddpm-quake-2562", "readygov-quake"], "verify": "verified", "topic": "quake"
+    },
+    {
+      "id": "q-glass", "mode": "quake", "room": "living",
+      "sprite": "winclosed", "doneAnim": "none", "size": [104, 172], "slots": ["window"],
+      "name": {"th":"ยายนั่งชิดหน้าต่างกระจก", "en":"Grandma's by the big glass window"},
+      "context": {"th":"แผ่นดินไหวเริ่มแล้ว ยายยังนั่งอยู่บนเก้าอี้ชิดหน้าต่างกระจกบานใหญ่", "en":"The quake's started, and she's still in her chair by the glass"},
+      "choices": [
+        { "kind": "move", "correct": true, "label": {"th":"พายายออกห่างประตูและหน้าต่างกระจก ไปหมอบที่ปลอดภัย", "en":"Get her away from glass doors and windows, down in a safe spot"} },
+        { "kind": "leave", "label": {"th":"นั่งตรงนั้นแหละ เดี๋ยวก็หยุดสั่นแล้ว ไม่ต้องลุก", "en":"Let her stay put; it'll stop soon, so there's no need to get up"}, "feedback": {"th":"ปภ. และกรมอนามัยแนะให้อยู่ห่างประตูและหน้าต่าง โดยเฉพาะที่เป็นกระจก", "en":"DDPM and the DOH say keep away from doors and windows, especially glass."} },
+        { "kind": "place", "label": {"th":"เปิดหน้าต่างไว้ จะได้ปีนหนีออกทางนั้นได้ทันที", "en":"Open the window so she can climb out that way at once"}, "feedback": {"th":"ปภ. แนะให้ออกห่างหน้าต่างกระจก และรอให้แผ่นดินไหวสงบก่อนค่อยออกจากอาคาร", "en":"DDPM says keep away from glass windows and wait for the shaking to stop before leaving."} }
+      ],
+      "tip": {"th":"แผ่นดินไหว ออกห่างประตูและหน้าต่างที่เป็นกระจก", "en":"Earthquake? Keep away from glass doors and windows."},
+      "why": {"th":"ปภ. แนะให้อยู่ห่างประตูและหน้าต่างที่เป็นกระจก รวมถึงสิ่งของที่แขวนผนังและเฟอร์นิเจอร์ที่อาจล้ม กรมอนามัยแนะให้ออกห่างจากหน้าต่างและประตู โดยเฉพาะกระจก กรมทรัพยากรธรณีก็แนะให้อยู่ห่างประตู ระเบียง และหน้าต่าง", "en":"DDPM says keep away from glass doors and windows, things hung on walls and furniture that could topple. The DOH says move away from windows and doors, especially glass, and the Department of Mineral Resources says keep away from doors, balconies and windows."},
+      "sources": ["ddpm-quake-2562", "doh-quake-2566", "dmr-quake-2568", "readygov-quake"], "verify": "verified", "topic": "quake"
+    },
+    {
+      "id": "q-lift", "mode": "quake", "room": "living",
+      "sprite": "phone", "doneAnim": "none", "size": [52, 38], "slots": ["table", "seat"],
+      "name": {"th":"ลูกโทรมา จะลงลิฟต์จากตึกสูง", "en":"A call from a tall building"},
+      "context": {"th":"ตึกที่ทำงานของลูกสั่นแรง ลูกโทรมาบอกว่าจะรีบลงลิฟต์จากชั้น 15", "en":"Your son's office tower shook, and he's taking the lift down"},
+      "choices": [
+        { "kind": "call", "correct": true, "label": {"th":"บอกให้ใช้บันไดหนีไฟ ห้ามใช้ลิฟต์เด็ดขาด", "en":"Tell him to use the fire stairs, never the lift"} },
+        { "kind": "leave", "label": {"th":"ลงลิฟต์ก็ได้ เร็วกว่าเดินลงบันไดตั้ง 15 ชั้น", "en":"The lift's fine; it's faster than fifteen floors of stairs"}, "feedback": {"th":"กรมทรัพยากรธรณี ปภ. และกรมอนามัยย้ำว่าห้ามใช้ลิฟต์โดยเด็ดขาดเมื่อเกิดแผ่นดินไหว", "en":"The DMR, DDPM and the DOH all say never use the lift in an earthquake."} },
+        { "kind": "place", "label": {"th":"ให้เข้าไปหลบในลิฟต์ เพราะเป็นกล่องเหล็กแข็งแรง", "en":"Tell him to shelter in the lift; it's a strong steel box"}, "feedback": {"th":"ปภ. และกรมอนามัยย้ำว่าห้ามใช้ลิฟต์โดยเด็ดขาด ให้ใช้ทางหนีไฟ", "en":"DDPM and the DOH say never use the lift; use the fire stairs."} }
+      ],
+      "tip": {"th":"แผ่นดินไหวในตึกสูง ใช้บันไดหนีไฟ ห้ามใช้ลิฟต์เด็ดขาด", "en":"Quake in a tall building? Take the fire stairs, never the lift."},
+      "why": {"th":"กรมทรัพยากรธรณีและ ปภ. ย้ำว่าห้ามใช้ลิฟต์โดยเด็ดขาดเมื่อเกิดแผ่นดินไหว กรมอนามัยแนะให้ออกจากอาคารสูงทางบันไดหนีไฟ ห้ามใช้ลิฟต์โดยสารเด็ดขาด", "en":"The Department of Mineral Resources and DDPM say never use the lift in an earthquake, and the DOH says leave a tall building by the fire stairs, never the passenger lift."},
+      "sources": ["dmr-quake-2568", "ddpm-quake-2562", "doh-quake-2566"], "verify": "verified", "topic": "quake"
+    },
+    {
+      "id": "q-back", "mode": "quake", "room": "front",
+      "sprite": "crack", "doneAnim": "none", "size": [56, 60], "slots": ["wall"],
+      "name": {"th":"หลังไหว ผนังบ้านมีรอยร้าว", "en":"After the quake, a cracked wall"},
+      "context": {"th":"แผ่นดินไหวหยุดแล้ว ผนังหน้าบ้านมีรอยร้าว ทุกคนอยากกลับเข้าบ้านทันที", "en":"The wall's cracked, and everyone wants back in"},
+      "choices": [
+        { "kind": "check", "correct": true, "label": {"th":"อย่าเพิ่งกลับเข้าไป รอตรวจความแข็งแรงหรือรอคำสั่งทางการ", "en":"Don't go back in yet; wait for a check or official word"} },
+        { "kind": "move", "label": {"th":"รีบเข้าไปเก็บของมีค่าออกมาก่อน เดี๋ยวขโมยจะขึ้นบ้าน", "en":"Dash in for the valuables before anyone steals them"}, "feedback": {"th":"ปภ. แนะว่าอย่าเพิ่งรีบกลับเข้าไปในอาคาร และระวังของตกใส่เพราะมักเกิดอาฟเตอร์ช็อก", "en":"DDPM says don't rush back in, and beware of falling objects: aftershocks often follow."} },
+        { "kind": "leave", "label": {"th":"แค่รอยร้าวเล็กๆ ไม่เป็นไร คืนนี้เข้าไปนอนได้เลย", "en":"It's only a small crack; sleep inside tonight as usual"}, "feedback": {"th":"ปภ. แนะให้ตรวจโครงสร้างหรือรอคำสั่งทางราชการ และเข้าไปเมื่อแน่ใจว่าปลอดภัยแล้วเท่านั้น", "en":"DDPM says have the structure checked or wait for official word, and go in only when sure it's safe."} }
+      ],
+      "tip": {"th":"หลังไหว อย่าเพิ่งกลับเข้าบ้าน รอตรวจหรือรอคำสั่งทางการ", "en":"After a quake, don't rush back in; wait for a check or official word."},
+      "why": {"th":"ปภ. แนะว่าหลังแผ่นดินไหวอย่าเพิ่งรีบกลับเข้าไปในอาคารทันที ให้ตรวจสอบความแข็งแรงของโครงสร้างหรือรอฟังคำสั่งจากทางราชการ เข้าไปเมื่อแน่ใจว่าปลอดภัยแล้วเท่านั้น และระวังสิ่งของตกใส่ เพราะมักเกิดอาฟเตอร์ช็อกตามมา", "en":"DDPM says after a quake don't rush back into the building: have the structure checked or wait for official word, and go in only when sure it's safe. Beware of falling objects, because aftershocks often follow."},
+      "sources": ["ddpm-quake-2568", "ddpm-quake-2562", "readygov-quake"], "verify": "verified", "topic": "quake"
+    },
+    {
+      "id": "q-gas", "mode": "quake", "room": "kitchen",
+      "sprite": "lpgsmell", "doneAnim": "none", "size": [46, 70], "slots": ["lpg"],
+      "name": {"th":"หลังไหว ในครัวได้กลิ่นแก๊ส", "en":"After the quake, a smell of gas"},
+      "context": {"th":"แผ่นดินไหวเพิ่งหยุด แม่เดินเข้าครัวแล้วได้กลิ่นแก๊สลอยมา", "en":"The shaking's just stopped, and Mum smells gas in the kitchen"},
+      "choices": [
+        { "kind": "off", "correct": true, "label": {"th":"ปิดวาล์วถังแก๊ส แล้วเปิดประตูหน้าต่างทุกบาน", "en":"Shut the cylinder valve, then open every door and window"} },
+        { "kind": "check", "label": {"th":"จุดไฟแช็กส่องดูว่าแก๊สรั่วออกมาตรงไหน", "en":"Flick a lighter to see where it's leaking from"}, "feedback": {"th":"กรมทรัพยากรธรณีเตือนว่าห้ามจุดไม้ขีดหรือไฟจนกว่าจะแน่ใจว่าแก๊สไม่รั่ว ให้ตรวจด้วยการดมกลิ่นเท่านั้น", "en":"The DMR says no matches or flames until you're sure there's no leak; check by smell only."} },
+        { "kind": "seal", "label": {"th":"ปิดหน้าต่างให้มิด กลิ่นจะได้ไม่ลอยไปบ้านอื่น", "en":"Shut the windows so the smell doesn't drift next door"}, "feedback": {"th":"กรมทรัพยากรธรณีแนะว่าถ้าได้กลิ่นแก๊ส ให้เปิดประตูหน้าต่างทุกบาน", "en":"The DMR says if you smell gas, open every door and window."} }
+      ],
+      "tip": {"th":"ได้กลิ่นแก๊ส ปิดวาล์วถัง เปิดประตูหน้าต่าง ห้ามจุดไฟ", "en":"Smell gas? Shut the valve, open doors and windows, no flames."},
+      "why": {"th":"กรมทรัพยากรธรณีแนะว่าหลังแผ่นดินไหว ถ้าแก๊สรั่วให้ปิดวาล์วถังแก๊สและยกสะพานไฟ ตรวจหาแก๊สรั่วด้วยการดมกลิ่นเท่านั้น ถ้าได้กลิ่นให้เปิดประตูหน้าต่างทุกบาน และห้ามจุดไม้ขีดหรือไฟจนกว่าจะแน่ใจว่าไม่มีแก๊สรั่ว", "en":"The Department of Mineral Resources says after a quake, if gas is leaking, shut the cylinder valve and switch off the main switch; check for gas by smell only, open every door and window if you smell it, and use no matches or flames until you're sure there's no leak."},
+      "sources": ["dmr-quake-2568"], "verify": "verified", "topic": "quake"
+    },
+    {
+      "id": "q-shoes", "mode": "quake", "room": "front",
+      "sprite": "glass", "doneAnim": "none", "size": [66, 30], "slots": ["floor"],
+      "name": {"th":"เศษกระจกแตกเต็มพื้น", "en":"Broken glass all over the ground"},
+      "context": {"th":"หลังแผ่นดินไหว กระจกแตกกระจายหน้าบ้าน เด็กๆ จะเดินเท้าเปล่าออกมา", "en":"Broken glass out front, and the kids want to walk out barefoot"},
+      "choices": [
+        { "kind": "gear", "correct": true, "label": {"th":"ใส่รองเท้าหุ้มส้นก่อนเดิน กันเศษแก้วและของมีคม", "en":"Put on closed shoes first, against glass and sharp debris"} },
+        { "kind": "leave", "label": {"th":"เดินเขย่งเลี่ยงๆ เอาก็ได้ ระวังหน่อยก็พอ", "en":"Just tiptoe round the pieces carefully; that will do"}, "feedback": {"th":"กรมทรัพยากรธรณีแนะให้ใส่รองเท้าหุ้มส้นเสมอ เพราะอาจมีเศษแก้วและของมีคม", "en":"The DMR says always wear closed shoes, because of broken glass and sharp debris."} },
+        { "kind": "place", "label": {"th":"ใส่รองเท้าแตะคู่ที่ใกล้ที่สุดก็พอ จะได้รีบออกไป", "en":"Grab the nearest flip-flops so you can get out quickly"}, "feedback": {"th":"กรมทรัพยากรธรณีแนะให้ใส่รองเท้าหุ้มส้นเสมอ กันเศษแก้วและของมีคม", "en":"The DMR says always wear closed shoes against broken glass and sharp debris."} }
+      ],
+      "tip": {"th":"หลังไหว ใส่รองเท้าหุ้มส้น กันเศษแก้วและของมีคม", "en":"After a quake, wear closed shoes against broken glass and debris."},
+      "why": {"th":"กรมทรัพยากรธรณีแนะว่าหลังเกิดแผ่นดินไหวให้ใส่รองเท้าหุ้มส้นเสมอ เพราะอาจมีเศษแก้วแตกและวัสดุแหลมคมตกอยู่", "en":"The Department of Mineral Resources says after a quake always wear closed shoes, because of broken glass and sharp debris."},
+      "sources": ["dmr-quake-2568"], "verify": "verified", "topic": "quake"
+    },
+    {
+      "id": "q-valve", "mode": "quake", "room": "living",
+      "sprite": "breaker", "doneAnim": "none", "size": [42, 56], "slots": ["breaker"],
+      "name": {"th":"ไม่มีใครรู้ว่าสะพานไฟอยู่ไหน", "en":"Where's the main switch?"},
+      "context": {"th":"ถ้าเกิดแผ่นดินไหว ในบ้านไม่มีใครรู้ว่าสะพานไฟ วาล์วน้ำ และวาล์วแก๊สอยู่ไหน", "en":"Nor where the water and gas valves are"},
+      "choices": [
+        { "kind": "check", "correct": true, "label": {"th":"พาทุกคนไปดูว่าสะพานไฟ วาล์วน้ำ และวาล์วแก๊สอยู่ที่ไหน", "en":"Show everyone where the main switch and the water and gas valves are"} },
+        { "kind": "leave", "label": {"th":"ไม่ต้องรู้หรอก ถ้ามีอะไรเกิดขึ้นค่อยเรียกช่างมาดูให้ก็ได้", "en":"No need to know; call an electrician if anything happens"}, "feedback": {"th":"กรมทรัพยากรธรณีแนะให้รู้ตำแหน่งวาล์วน้ำ วาล์วแก๊ส และสะพานไฟไว้ก่อน", "en":"The DMR says know where the water valve, gas valve and main switch are beforehand."} },
+        { "kind": "place", "label": {"th":"ให้พ่อรู้คนเดียวก็พอแล้ว คนอื่นในบ้านไม่ต้องรู้หรอก", "en":"Dad knowing is enough; the rest of the house needn't"}, "feedback": {"th":"กรมทรัพยากรธรณีแนะให้รู้ตำแหน่งไว้ก่อน เผื่อต้องปิดวาล์วแก๊สและสะพานไฟเมื่อแก๊สรั่ว", "en":"The DMR says know where they are beforehand, in case the gas valve and main switch must go off for a leak."} }
+      ],
+      "tip": {"th":"รู้ไว้ก่อนว่าสะพานไฟ วาล์วน้ำ และวาล์วแก๊สอยู่ที่ไหน", "en":"Know where the main switch and the water and gas valves are."},
+      "why": {"th":"กรมทรัพยากรธรณีแนะให้รู้ตำแหน่งวาล์วน้ำ วาล์วแก๊ส และสะพานไฟไว้ก่อน หลังแผ่นดินไหวถ้าแก๊สรั่ว ให้ปิดวาล์วถังแก๊สและยกสะพานไฟ", "en":"The Department of Mineral Resources says know where the water valve, gas valve and main switch are; after a quake, if gas is leaking, shut the cylinder valve and switch off the main switch."},
+      "sources": ["dmr-quake-2568"], "verify": "verified", "topic": "quake"
     }
   ],
   "decoys": [
@@ -1501,6 +1641,11 @@
     { "id": "d-books-w", "mode": "storm", "room": "living", "sprite": "books", "size": [62, 34], "slots": ["high"], "name": {"th":"หนังสือบนชั้น", "en":"Books on a shelf"}, "note": {"th":"หนังสืออยู่บนชั้นในบ้าน ไม่ต้องทำอะไร", "en":"Books on a shelf indoors. Nothing to do."} },
     { "id": "d-trashbag-w", "mode": "storm", "room": "living", "sprite": "trashbag", "size": [48, 48], "slots": ["floor"], "name": {"th":"ถุงขยะที่มัดปากแล้ว", "en":"Tied rubbish bag"}, "note": {"th":"มัดปากแน่น อยู่ในบ้าน รอเอาออกไปทิ้งหลังพายุผ่าน", "en":"Tied tight and indoors, waiting to go out after the storm."} },
     { "id": "d-ricebox-w", "mode": "storm", "room": "kitchen", "sprite": "ricebox", "size": [48, 42], "slots": ["high"], "name": {"th":"ถังข้าวสาร", "en":"Rice bin"}, "note": {"th":"ถังข้าวสารปิดฝา อยู่บนชั้น ไม่ต้องทำอะไร", "en":"A closed rice bin on the shelf. Nothing to do."} },
-    { "id": "d-dishes-w", "mode": "storm", "room": "kitchen", "sprite": "dishes", "size": [60, 30], "slots": ["sink"], "name": {"th":"จานในอ่าง", "en":"Dishes in the sink"}, "note": {"th":"จานล้างทีหลังได้ ไปดูจุดอื่นก่อน", "en":"The dishes can wait. Check the rest first."} }
+    { "id": "d-dishes-w", "mode": "storm", "room": "kitchen", "sprite": "dishes", "size": [60, 30], "slots": ["sink"], "name": {"th":"จานในอ่าง", "en":"Dishes in the sink"}, "note": {"th":"จานล้างทีหลังได้ ไปดูจุดอื่นก่อน", "en":"The dishes can wait. Check the rest first."} },
+    { "id": "d-plant-q", "mode": "quake", "room": "front", "sprite": "plant", "size": [42, 54], "slots": ["pot"], "name": {"th":"กระถางต้นไม้", "en":"Potted plant"}, "note": {"th":"กระถางเล็กตั้งอยู่บนพื้น ไม่หล่นใส่ใคร ปล่อยไว้ได้", "en":"A small pot on the ground; it can't fall on anyone. Leave it."} },
+    { "id": "d-trashbag-q", "mode": "quake", "room": "living", "sprite": "trashbag", "size": [48, 48], "slots": ["floor"], "name": {"th":"ถุงขยะที่มัดปากแล้ว", "en":"Tied rubbish bag"}, "note": {"th":"ถุงขยะมัดปากแล้ววางบนพื้น ไม่ต้องทำอะไร", "en":"A tied rubbish bag on the floor. Nothing to do."} },
+    { "id": "d-laundry-q", "mode": "quake", "room": "living", "sprite": "laundry", "size": [74, 58], "slots": ["floor-big"], "name": {"th":"ตะกร้าผ้า", "en":"Laundry basket"}, "note": {"th":"ตะกร้าผ้าวางบนพื้น ไม่มีอะไรหล่นใส่ใคร ปล่อยไว้ได้", "en":"A laundry basket on the floor; nothing to fall on anyone. Leave it."} },
+    { "id": "d-soap-q", "mode": "quake", "room": "kitchen", "sprite": "soap", "size": [32, 44], "slots": ["counter-sm", "counter"], "name": {"th":"สบู่ล้างมือ", "en":"Hand soap"}, "note": {"th":"สบู่ล้างมือ ไม่เกี่ยวกับแผ่นดินไหว", "en":"Hand soap. Nothing to do with the quake."} },
+    { "id": "d-dishes-q", "mode": "quake", "room": "kitchen", "sprite": "dishes", "size": [60, 30], "slots": ["sink"], "name": {"th":"จานในอ่าง", "en":"Dishes in the sink"}, "note": {"th":"จานในอ่างล้างทีหลังได้ ไปดูจุดอื่นก่อน", "en":"The dishes in the sink can wait. Check the rest first."} }
   ]
 }

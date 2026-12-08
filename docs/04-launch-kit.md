@@ -135,6 +135,7 @@ Each hazard has a ready-made set of images: a cover, one page per lesson, the ch
 | Any time of year: a planned power cut in the area, a storm warning, or a quiet week (v1.7.0) | `ready` | 5 of its 8 lessons are still under review (⚠️) and their pages say "ข้อนี้ยังรอตรวจทานกับหน่วยงาน"; the caption says some advice is international. Post it as it is, or wait for the Thai review ([KNOWN_ISSUES #55](KNOWN_ISSUES.md#55-the-power-cut-lessons-rest-largely-on-international-guidance)) |
 | March–May, or when the TMD or the DOH warns of extreme heat (v1.19.0) | `heat` | Pair with heat today (`/hot`); the lessons rest on news reports quoting the agencies until a person reads the agencies' pages ([KNOWN_ISSUES #105](KNOWN_ISSUES.md#105-the-heat-lessons-rest-on-news-reports-quoting-the-agencies)) |
 | A TMD storm warning, the first summer storms (March–May) or the start of the rains (v1.20.0) | `storm` | Pair with "I'm safe" (`/safe`) and the fridge; the lessons rest on news reports quoting the agencies until a person reads their pages ([KNOWN_ISSUES #107](KNOWN_ISSUES.md#107-the-storm-lessons-rest-on-news-reports-quoting-the-agencies)) |
+| Around 26 December, or after a quake in the news (v1.21.0) | `quake` | Indoors only; pair with the emergency bag and "I'm safe"; the lessons rest on news reports quoting the agencies until a person reads their pages ([KNOWN_ISSUES #108](KNOWN_ISSUES.md#108-the-quake-lessons-rest-on-news-reports-quoting-the-agencies-the-coast-and-tall-buildings-wait)) |
 
 Rules: post the images as they are (the sources are printed on them); don't crop off the page numbers or the address; if a lesson's text changes, wait for the re-rendered set ([KNOWN_ISSUES #54](KNOWN_ISSUES.md#54-carousel-images-are-committed-and-thai-only)).
 
@@ -265,6 +266,29 @@ The storm mode (พายุ ฟ้าผ่า) is year-round and never the sta
 > #บ้านรอดไหม #พายุฤดูร้อน #ฟ้าผ่า
 
 Rules for these posts: the lines above are the lessons' own tips, word for word; no photos of real storm damage or of anyone hurt; never say whether a storm is coming to the reader's area, which is ภัยรอบบ้าน's (link it); 1130 is for Bangkok, Nonthaburi and Samut Prakan, 1129 everywhere else.
+
+### Earthquakes (v1.21.0, 26 December or a quake in the news)
+
+The quake mode (แผ่นดินไหว) is year-round and never the start screen's choice by itself. Good moments: around 26 December (the 2004 tsunami anniversary), and after a quake is felt in Thailand (set the alert to the quake guide with its `source` and `by`; the card leads to the guide, which offers the game). The game is indoors only: for the coast, post the guide, whose tsunami line is marked as under review.
+
+- **To read,** link `/quake` (`/en/quake`): the 10-line checklist, ▶ play, and the 10 lessons with their sources.
+- **To play,** link `/?mode=quake`; it opens with the emergency bag and "I'm safe" as the two season tiles.
+- Also the `quake` carousel set from `/posts`, `/checklist/quake` and a `/c/q…` challenge.
+
+> ถ้าแผ่นดินไหว บ้านเราพร้อมไหม? 🏚️
+>
+> เล่น "บ้านรอดไหม?" โหมดแผ่นดินไหว เกม 55 วินาที
+> ✅ ของหนักอย่าวางบนชั้นหรือหิ้งสูง ย้ายลงมาไว้ข้างล่าง
+> ✅ บ้านสั่น หมอบใต้โต๊ะ ป้องศีรษะ เกาะให้แน่น ไม่วิ่งออกไป
+> ✅ แผ่นดินไหวในตึกสูง ใช้บันไดหนีไฟ ห้ามใช้ลิฟต์เด็ดขาด
+> ✅ ได้กลิ่นแก๊ส ปิดวาล์วถัง เปิดประตูหน้าต่าง ห้ามจุดไฟ
+> อ้างอิงคำแนะนำจาก กรมทรัพยากรธรณี ปภ. และกรมอนามัย (ผ่านข่าวที่อ้างหน่วยงาน)
+>
+> อ่านครบทุกข้อ 👉 https://baanrodmai.autobahn.bot/quake
+> ลองเล่นโหมดแผ่นดินไหว 👉 https://baanrodmai.autobahn.bot/?mode=quake
+> #บ้านรอดไหม #แผ่นดินไหว #หมอบป้องเกาะ
+
+Rules for these posts: the lines above are the lessons' own tips, word for word; no photos of collapsed buildings or anyone hurt, no death counts from past quakes; never say whether a quake or tsunami is coming, which is the agencies' (and ภัยรอบบ้าน's) to say.
 
 ### The home check and the plan card (v1.8.0, any time of year)
 

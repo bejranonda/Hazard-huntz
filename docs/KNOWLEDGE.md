@@ -815,7 +815,7 @@ The review and the IFRC document were read through their summaries; the numbers 
 | May–November | Flood | `prepare` (since v1.14.0 by its own months) / `return` (only from a link) | 5–11 / — |
 | Any time (v1.20.0) | Storms, strong wind, lightning | `storm` | none: never the default |
 | Any time (since v1.19.1; April until then) | House fire | `fire` | none: never the default |
-| Any time, 26 Dec anniversary | Earthquake, tsunami | not built (P8) | — |
+| Any time, 26 Dec anniversary | Earthquake (indoors, v1.21.0); the coast waits (P8) | `quake` | none: never the default |
 | Any time (v1.7.0) | Power cuts, home stock | `stock` | none: never the default (§27) |
 
 The month table is ours, not an agency's ([KNOWN_ISSUES #47](KNOWN_ISSUES.md#47-the-season-calendar-is-editorial)). `seasonalMode(month, rainWarning)` in `modes.js`: a live rain warning → `prepare`; else the first mode whose `months` include the month (since v1.14.0 the flood modes count too, so `prepare` covers May–November); else `return`. Since v1.6.0 the start screen calls it through `recommend()`, which adds the switches' end dates and `?mode=` links (§25.2).
@@ -2958,4 +2958,31 @@ Records: [KNOWN_ISSUES #107, F239–F241](KNOWN_ISSUES.md#107-the-storm-lessons-
 - **Pictures:** `og/w0–w10` (both languages) with the existing `storm` card theme, `/c/w0–w10`, `share/carousel/storm/01–11.jpg` (8 lessons: `w-warn`, `w-window`, `w-loose`, `w-tree`, `w-play`, `w-roof`, `w-tv`, `w-wire`; `carousel.json → coverStormTitle`, `coverStormSub`, `captionStorm`). The storm guide's checklist stays plain, with its phases, so `/checklist/storm` and its picture are unchanged; the print pack's code now points at `/storm#cl-storm`.
 - **Seven modes on the start screen:** the big card and six small ones, 3 + 3.
 - **`/en/storm` on the smallest phone:** a game page adds the checklist's heading above the list, which pushed the first line to 483 px at 320 × 460; the English H1 is now "Storms and lightning: getting the house ready" and the guide's English title "Storms and lightning: 10 steps" (422 px, F241).
+
+## 53. A game mode for earthquakes (v1.21.0)
+
+Records: [KNOWN_ISSUES #108, F242–F244](KNOWN_ISSUES.md#108-the-quake-lessons-rest-on-news-reports-quoting-the-agencies-the-coast-and-tall-buildings-wait), [ROADMAP N48](ROADMAP.md#n48-a-game-mode-for-earthquakes-v1210), [GUIDELINES §10](GUIDELINES.md#10-adding-a-hazard-mode).
+
+- **The registry entry:** `{ id: "quake", hazard: "quake", code: "q", threat: "haze", prop: "helmet", emoji: "🏚️", months: [], topic: "quake" }`, last in `config.json → modes` and in `modes.js`. The round: 55 seconds, the same `haze` keyframes as dust, heat and storms. The topic `quake` ("🏚️ แผ่นดินไหว" / "🏚️ Earthquakes") is the eleventh. The hub's season tiles for it are the emergency bag and "I'm safe" (`hub.season.quake`), from `hazards.quake.tools` (bag, plan, info, safe).
+- **The threat:** plaster dust settling over the rooms (`.is-quake .haze-body { fill: #B7A994; fill-opacity: .72 }`, with brown specks); no rain, no mud; the clock's bar in plaster-dust stripes. There is no shaking animation: items that moved would be harder to tap and the app moves nothing that the reader didn't ask for.
+- **The lessons** (all `verified`, topic `quake`; [#108](KNOWN_ISSUES.md#108-the-quake-lessons-rest-on-news-reports-quoting-the-agencies-the-coast-and-tall-buildings-wait) lists the sources):
+
+| Id | Room, sprite | Scenario | The right answer |
+|---|---|---|---|
+| `q-shelf` | kitchen, boxes up high | heavy pots and boxes on the top shelf | move them down to a low shelf |
+| `q-fix` | living, TV | a big TV not fixed to the wall | fix it firmly to the wall or its base |
+| `q-torch` | kitchen, dead torch | a dead torch and no first-aid kit | keep a torch, spare batteries and a first-aid kit |
+| `q-drop` | living, sturdy table (new) | the house shakes, the kids run | drop under a sturdy table, cover your head, hold on |
+| `q-glass` | living, closed window | Grandma by the big glass window | away from glass doors and windows |
+| `q-lift` | living, phone | a son about to take the lift down a tower | the fire stairs, never the lift |
+| `q-back` | front, crack | a cracked wall, everyone wants back in | wait for a check or official word |
+| `q-gas` | kitchen, gas cylinder | a smell of gas after the quake | shut the valve, open every door and window |
+| `q-shoes` | front, broken glass | children about to walk out barefoot | closed shoes against glass and debris |
+| `q-valve` | living, breaker | no one knows where the main switch is | show everyone the main switch and the valves |
+
+- **Left out:** the coast (the guide's ⚠️ tsunami line), and when to leave a tall building (the agencies differ); `q-lift` gives no timing. The guide still shows all 10 lines, the tsunami one marked.
+- **Decoys:** five, all low (F242): a pot on the ground, a rubbish bag and a laundry basket on the floor, soap, dishes in the sink. A house has 5–7 lessons and 3–4 decoys; over two years each lesson comes up on 369–531 of 730 days.
+- **Fitting the phone:** every English sheet keeps 32 px or more at 100 % and 125 % (F243); the right answer is the longest in 9 of the 20 quake sets. `/quake` and `/en/quake` put the list's first line at 328 and 399 px on a 320 × 460 phone.
+- **Pictures:** `og/q0–q10` (both languages) with the existing `quake` card theme, `/c/q0–q10`, `share/carousel/quake/01–11.jpg` (8 lessons: `q-drop`, `q-glass`, `q-shelf`, `q-fix`, `q-lift`, `q-back`, `q-gas`, `q-shoes`; `carousel.json → coverQuakeTitle`, `coverQuakeSub`, `captionQuake`). The quake guide's checklist stays plain, its tsunami line marked ⚠️; the print pack's code now points at `/quake#cl-quake`.
+- **Eight modes on the start screen:** the big card and seven small ones in rows of three with the last centred (3 + 3 + 1). `.modes` is a wrapping flex row since v1.21.0 (`justify-content: center`; each small card `calc((100% - 2 × 10px) / 3)`, 89 px at 320 px and 103 px at 360 px); under `15em` wide (150 % text on a 320 px phone) two to a row. Four columns (65 px cards) put "Earthquake" 2–9 px outside its card and "แผ่นดินไหว" 4 px at 125 % (F244); a smoke check now measures every card in both languages at three text sizes.
 

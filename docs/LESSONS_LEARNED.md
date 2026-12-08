@@ -865,7 +865,7 @@ These are the lessons. The rules themselves live in [GUIDELINES.md](GUIDELINES.m
 
 - *What happened:* the recommend test proved that unknown ids are ignored with `want: 'heat'`, a guide with no game; the heat mode made it fail.
 - *Do this:* derive the "unknown" cases from the data (every guide that has no mode), and keep one id that can never exist.
-- *Encoded in:* `tests/run.mjs → "the start screen recommends a mode, a topic and says why"`.
+- *Encoded in:* `tests/run.mjs → "the start screen recommends a mode, a topic and says why"`; and since v1.21.0 the smoke checks "/?mode=… (a guide with no game) is ignored" and "a guide with no game is shared without promising a game", which had named `quake` until it got a game.
 
 **D40. "It fits" on one machine is "it fits by 7 px", and another machine wraps one more line.**
 
@@ -877,5 +877,11 @@ These are the lessons. The rules themselves live in [GUIDELINES.md](GUIDELINES.m
 
 - *What happened:* every mode puts a potted plant out front as a decoy ("leave it"). In the storm mode it would have taught the opposite of `w-loose`, which says to put away anything the wind can blow about.
 - *Do this:* when a mode borrows decoys, read each one as that hazard's reader would; if it could be a lesson there, it can't be a decoy.
-- *Encoded in:* [GUIDELINES §10 step 6](GUIDELINES.md#10-adding-a-hazard-mode), [KNOWN_ISSUES F240](KNOWN_ISSUES.md#in-v1200-8-dec-2026).
+- *Encoded in:* [GUIDELINES §10 step 6](GUIDELINES.md#10-adding-a-hazard-mode), [KNOWN_ISSUES F240](KNOWN_ISSUES.md#in-v1200-8-dec-2026). The quake mode (v1.21.0) hit it harder: books, the rice bin and the dishes on a high shelf, and the wall clock, were all lessons there, so every decoy had to change ([F242](KNOWN_ISSUES.md#in-v1210-9-dec-2026)).
+
+**D41. A layout looked at in one language at one text size has not been looked at.**
+
+- *What happened:* the eighth mode made seven small start cards; four to a row looked fine in Thai at normal text, and "Earthquake" ran outside its card in English and "แผ่นดินไหว" at 125 % text. No check measured the cards, and it was caught only because the owner asked "anything to improve?" before the push.
+- *Do this:* when a set grows (one more card, tile or tab), measure every member in both languages at 100 %, 125 % and 150 % text, by a check that runs every time; a screenshot of the default case proves the default case.
+- *Encoded in:* the smoke check "the small mode cards keep their names inside at 320 px…", [GUIDELINES §10 step 7](GUIDELINES.md#10-adding-a-hazard-mode), [KNOWN_ISSUES F244](KNOWN_ISSUES.md#in-v1210-9-dec-2026).
 

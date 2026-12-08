@@ -2,7 +2,7 @@
 
 > **A 60-second house, two moments of truth.** Before the flood you race the rising water to save what matters. After the flood you spot what can still hurt you. Every tap teaches one real action with its source, almost always a Thai agency, and every result is built to be forwarded to the family LINE group.
 >
-> Since v1.5.0 the same house also faces PM2.5 dust and house fire, since v1.7.0 a night without power (ไฟดับทั้งคืน บ้านเราอยู่ได้ไหม?), since v1.19.0 a scorching day (วันร้อนจัด บ้านเราดูแลกันพร้อมไหม?), and since v1.20.0 a storm (ถ้าพายุเข้า บ้านเราพร้อมไหม?): seven modes in all.
+> Since v1.5.0 the same house also faces PM2.5 dust and house fire, since v1.7.0 a night without power (ไฟดับทั้งคืน บ้านเราอยู่ได้ไหม?), since v1.19.0 a scorching day (วันร้อนจัด บ้านเราดูแลกันพร้อมไหม?), since v1.20.0 a storm (ถ้าพายุเข้า บ้านเราพร้อมไหม?), and since v1.21.0 an earthquake (ถ้าแผ่นดินไหว บ้านเราพร้อมไหม?): eight modes in all.
 >
 > Since v1.8.0 two tools outside the round turn the lessons into the family's own: **บ้านเราพร้อมแค่ไหน?** (a home-kit check) and **แผนบ้านรอดของบ้านเรา** (a family plan card).
 >
@@ -141,6 +141,20 @@
 | Gecko | Wears its rain hood. "ฟ้าร้องแล้ว เข้าบ้านก่อนนะ" / "ลมแรงแบบนี้ ของหน้าบ้านปลิวได้นะ!" |
 | Sources | All 10 ✅, from DDPM, the TMD, the DDC, MEA and PEA through news reports quoting them, cross-checked with Ready.gov and the US NWS ([KNOWN_ISSUES #107](KNOWN_ISSUES.md#107-the-storm-lessons-rest-on-news-reports-quoting-the-agencies)). Nothing on unplugging during lightning, mobile phones or running water: the sources disagree. |
 | Guardrail | No one struck or hurt on screen; the fallen line is drawn as a line, the lesson is "keep away and call". |
+
+## Mode 8: แผ่นดินไหว (Earthquake, v1.21.0)
+
+**The story:** "ถ้าแผ่นดินไหว บ้านเราพร้อมไหม?" (If the ground shakes, is the house ready?). Built from the quake guide's verified lines (v1.9.0), indoors only ([KNOWLEDGE §53](KNOWLEDGE.md#53-a-game-mode-for-earthquakes-v1210)). Year-round, never the season's default; played from its card, `/?mode=quake`, `/quake`, the quake guide's ▶ or a post (around 26 December, after a quake in the news).
+
+| Element | Rule |
+|---|---|
+| Timer | 55 s. Plaster dust settles over the rooms (the dust haze recoloured, with its specks). Nothing shakes on screen: moving items would be harder to tap. |
+| Gauge | Plaster-dust stripes. |
+| Hazards | Front: a cracked wall after the quake, broken glass and bare feet. Living room: a TV not fixed down, the kids about to run out (a sturdy table to drop under), Grandma by the big glass window, a son about to take the lift down a tower, nobody knowing where the main switch is. Kitchen: heavy things on the top shelf, a dead torch and no first-aid kit, a smell of gas. |
+| Decoys | All low (F242): a pot on the ground, a rubbish bag and a laundry basket on the floor, soap, dishes in the sink. Books, the rice bin or a clock would be lessons here, not decoys. |
+| Gecko | Wears its helmet. "หมอบ ป้อง เกาะ จำไว้นะ" / "ออกห่างกระจกก่อนเลย!" |
+| Sources | All 10 ✅, from the DMR, DDPM and the DOH through news reports quoting them, cross-checked with Ready.gov ([KNOWN_ISSUES #108](KNOWN_ISSUES.md#108-the-quake-lessons-rest-on-news-reports-quoting-the-agencies-the-coast-and-tall-buildings-wait)). Nothing on the coast (the guide's tsunami line is ⚠️) or on when to leave a tall building (the agencies differ). |
+| Guardrail | No one hurt on screen; the crack and the broken glass are drawn as things, the lessons are about what to do. |
 
 ## Outside the round: the home check and the plan card (v1.8.0)
 
@@ -297,13 +311,13 @@
 ## Mode selection
 
 - Since v1.9.0 the mode cards sit below the hub and "🎮 หรือเล่นเกม 60 วิ จำง่ายกว่าอ่าน"; on 320 × 460 and 360 × 640 the recommended card is below the first screen, by design ([KNOWN_ISSUES #61](KNOWN_ISSUES.md#61-the-game-card-is-below-the-first-screen-on-small-phones)).
-- One button per mode, built from the registry (`config.json → modes`). The recommended one is a big card on top with a "แนะนำช่วงนี้" badge; the others are compact cards (icon over name) in one row, four of them since v1.7.0, since v1.19.0 five in two rows (3 + 2), and since v1.20.0 six (3 + 3). Their names shrink with the screen (`clamp(12px, 3.9vw, 16px)`), so every Thai name stays on one line at 320 px; English names wrap to two lines. The gecko's line, prop and the featured topic change to match.
+- One button per mode, built from the registry (`config.json → modes`). The recommended one is a big card on top with a "แนะนำช่วงนี้" badge; the others are compact cards (icon over name) in one row, four of them since v1.7.0, since v1.19.0 five in two rows (3 + 2), since v1.20.0 six (3 + 3), and since v1.21.0 seven in rows of three with the last one centred (3 + 3 + 1; two to a row at very large text). Their names shrink with the screen (`clamp(12px, 3.9vw, 16px)`), so every Thai name stays on one line at 320 px; English names wrap to two lines. The gecko's line, prop and the featured topic change to match.
 - **What is recommended** comes from one pure function, `recommend()` in `modes.js` (v1.6.0; [KNOWLEDGE §25.2](KNOWLEDGE.md#252-what-the-start-screen-recommends)), in this order:
   1. a `?mode=` link (`/?mode=dust`): that mode, with its own topic featured
   2. a live rain warning from a forecast app (`forecastStatusUrl`, not set): Prepare. The hand-set switch `rainWarningActive` was removed in v1.14.0: whether rain is coming where the reader lives is ภัยรอบบ้าน's to say, and the start screen links it.
-  3. the mode in season (`modes[].months`, Bangkok month): ก่อนน้ำมา May–November (counted since v1.14.0), dust December–March, heat April (since v1.19.1; fire until then). The power cut, house fire (since v1.19.1), storms (v1.20.0) and หลังน้ำลด have no months, so they are never picked here: the app never tells the whole country "the water has gone".
+  3. the mode in season (`modes[].months`, Bangkok month): ก่อนน้ำมา May–November (counted since v1.14.0), dust December–March, heat April (since v1.19.1; fire until then). The power cut, house fire (since v1.19.1), storms (v1.20.0), earthquakes (v1.21.0) and หลังน้ำลด have no months, so they are never picked here: the app never tells the whole country "the water has gone".
   4. otherwise Return (no month is left without a mode today)
-- **`?mode=` links** are for posts and campaigns. Only the seven mode ids count (`prepare`, `return`, `dust`, `fire`, `stock`, `heat`, `storm`, any letter case); a guide with no game (`/?mode=quake`) is ignored, a friend's challenge link wins over it, and it never starts a round by itself. Visitors from abroad get `/en/?mode=…`.
+- **`?mode=` links** are for posts and campaigns. Only the eight mode ids count (`prepare`, `return`, `dust`, `fire`, `stock`, `heat`, `storm`, `quake`, any letter case); a guide with no game (`/?mode=landslide`) is ignored, a friend's challenge link wins over it, and it never starts a round by itself. Visitors from abroad get `/en/?mode=…`.
 - **The forecast app** can answer through `forecastStatusUrl` with `{ "rainWarning": true|false }` within 1.5 s; if the call fails, the season decides.
 - **The hazard pages** (`/flood`, `/pm25`, `/fire`, v1.6.0, and `/ready`, v1.7.0) are another way in: plain pages that since v1.9.1 open with the checklist and the free helplines, then a ▶ button to `/?mode=<id>` and the hazard's lessons.
 

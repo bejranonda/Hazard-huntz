@@ -1391,11 +1391,17 @@ try {
     const tels = await page.$$eval('.tel-chip', (as) => as.map((a) => a.getAttribute('href')));
     const toolBtns = await page.$$eval('[data-tool]', (bs) => bs.map((b) => b.dataset.tool));
     check('a guide: "during" is one tap away, the helplines are buttons, next steps are the hazard\'s tools (an earthquake: the bag, the plan, the emergency card, "I\'m safe")', during >= 0 && during < 120 && tels.length === 3 && tels.every((h) => /^tel:\d+$/.test(h)) && toolBtns.join() === CFG.hazards.quake.tools.join(), `${Math.round(during)} ${tels.join(' ')} ${toolBtns}`);
+    // A guide with no game is shared without promising one. The guide comes from the config:
+    // quake was the example until v1.21.0 gave it a game (LESSONS D39).
+    const guideNoGame = CFG.guides.find((g) => !CFG.modes.some((m) => m.id === g.id)).id;
+    await page.goto(`${BASE}/checklist/${guideNoGame}`, { waitUntil: 'networkidle' });
     await page.evaluate(() => { window.__copied = ''; navigator.clipboard.writeText = (t) => { window.__copied = t; return Promise.resolve(); }; });
     await page.waitForSelector('[data-c="copy"]');
     await page.click('[data-c="copy"]');
     const copied = await page.evaluate(() => window.__copied);
-    check('a guide with no game is shared without promising a game', copied.includes('/checklist/quake') && !copied.includes('เกม') && copied.includes(STR.th.shareTextGuide.split('\n')[2].split(' 👉')[0]), copied.replace(/\n/g, ' / '));
+    check('a guide with no game is shared without promising a game', copied.includes(`/checklist/${guideNoGame}`) && !copied.includes('เกม') && copied.includes(STR.th.shareTextGuide.split('\n')[2].split(' 👉')[0]), copied.replace(/\n/g, ' / '));
+    await page.goto(`${BASE}/checklist/quake`, { waitUntil: 'networkidle' });
+    await page.waitForSelector('[data-c="line"]');
     // Sharing to LINE opens one new tab and leaves this one where it is.
     // Like a real browser: with the 'noopener' feature, window.open returns null.
     await page.evaluate(() => { window.__opened = []; window.open = (u, n, f) => { window.__opened.push(u); return /noopener/.test(f || '') ? null : {}; }; });
@@ -1671,6 +1677,30 @@ try {
       big.th.n >= 80 && !big.th.scroll.length && big.en.scroll.length <= 3 && big.en.worst < 40 && Object.values(big).every((x) => x.font >= 20 && !x.small && x.x), JSON.stringify(big));
     check('text at 100 %: no choice sheet scrolls at 320 x 568, Thai or English, every answer 44 px or more (v1.18.5)',
       sized[16].th.n >= 80 && !sized[16].th.scroll.length && !sized[16].en.scroll.length && Object.values(sized[16]).every((x) => !x.small && x.x), JSON.stringify(sized[16]));
+  }
+
+  // v1.21.0 (F244): every small mode card keeps its name inside the card (2 px clear of its edge), 44 px or more each way, at 320 px
+  // in Thai and English at 100 %, 125 % and 150 % text. Four columns were too narrow for "Earthquake"
+  // (by 2–9 px) and "แผ่นดินไหว" (by 4 px at 125 %), and nothing measured it.
+  {
+    const bad = [];
+    let cards = 0;
+    for (const [lang, pre] of [['th', ''], ['en', '/en']]) for (const px of [16, 20, 24]) {
+      const c3 = await newPage({ width: 320, height: 640, locale: lang === 'en' ? 'en-GB' : 'th-TH' });
+      const cdp3 = await c3.ctx.newCDPSession(c3.page);
+      await cdp3.send('Page.setFontSizes', { fontSizes: { standard: px, fixed: 13 } });
+      await c3.page.goto(`${BASE}${pre}/`, { waitUntil: 'networkidle' });
+      const r = await c3.page.evaluate(() => [...document.querySelectorAll('.mode-btn:not(.is-default)')].map((b) => {
+        const n = b.querySelector('.mode-name');
+        const br = b.getBoundingClientRect();
+        const nr = n.getBoundingClientRect();
+        return { id: b.dataset.mode, w: br.width, h: br.height, over: Math.max(n.scrollWidth - n.clientWidth, nr.right - br.right + 2, br.left + 2 - nr.left, nr.bottom - br.bottom + 2) };
+      }));
+      cards += r.length;
+      for (const x of r) if (x.over > 0.5 || x.w < 44 || x.h < 44) bad.push(`${lang} ${px}px ${x.id}: over ${Math.round(x.over)}, ${Math.round(x.w)}x${Math.round(x.h)}`);
+      await c3.ctx.close();
+    }
+    check('the small mode cards keep their names inside at 320 px, Thai and English, at 100 %, 125 % and 150 % text (v1.21.0)', cards === 6 * (CFG.modes.length - 1) && !bad.length, bad.join(' | ') || `${cards} cards`);
   }
 
   // v1.16.0 (#81): with the phone's text at 150 % the start screen and a page don't scroll sideways,

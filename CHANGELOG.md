@@ -4,6 +4,36 @@ This project uses [semantic versioning](https://semver.org/). Each release is ta
 
 ## [Unreleased]
 
+## [1.21.0] — 2026-12-09
+
+**A game mode for earthquakes, indoors.** The eighth mode, แผ่นดินไหว / Earthquake, teaches only what the quake guide's verified sources back; the coast (the guide's tsunami line, still ⚠️) and when to leave a tall building (the agencies differ) wait for the owner's reviewer. No other lesson, advice, number or source changed, and every older mode's daily house and challenge link is the same. ([ROADMAP N48](docs/ROADMAP.md#n48-a-game-mode-for-earthquakes-v1210), [P8](docs/ROADMAP.md#p8-earthquake-and-tsunami), [KNOWN_ISSUES #108, F242–F244](docs/KNOWN_ISSUES.md#108-the-quake-lessons-rest-on-news-reports-quoting-the-agencies-the-coast-and-tall-buildings-wait))
+
+### Added
+
+- **The quake mode** (`quake`, code `q`): 10 lessons and 5 decoys in the three rooms. The lessons: heavy things on a high shelf, a TV not fixed down, a dead torch and no first-aid kit, the house shaking and the kids running (drop under a sturdy table), Grandma by the big glass window, a son about to take the lift down a tower (the fire stairs, never the lift), a cracked wall and everyone wanting back in, a smell of gas, broken glass and bare feet, and where the main switch and valves are. Every right answer and every wrong answer's feedback rests on a note already in `sources.json` (the DMR, DDPM and the DOH through news reports quoting them; Ready.gov as a cross-check), all `verified`.
+- **The round:** 55 seconds; plaster dust settles over the rooms and the clock runs in plaster-dust stripes; nothing shakes on screen. The gecko wears its helmet. Year-round: never the season's choice.
+- **A sprite:** a sturdy table. **A topic,** 🏚️ แผ่นดินไหว / Earthquakes, the eleventh in the safety book (110 lessons).
+- **Pictures and pages:** previews `og/q0–q10.png` in Thai and English, challenge pages `/c/q0–q10`, a carousel set of 8 on `/posts` (`share/carousel/quake/`). `/quake` now has ▶ play and the 10 lessons under its checklist; `/learn` lists 112 lessons.
+- **Posts:** a quake block in the launch kit (around 26 December, or after a quake in the news) and a carousel row.
+
+### Changed
+
+- **The start screen's game buttons:** the big card and seven small ones in rows of three, the last one centred (3 + 3 + 1); two to a row when the phone's text is very large. Four columns were tried first and were too narrow: "Earthquake" ran 2–9 px outside its card and "แผ่นดินไหว" 4 px at 125 % text (F244).
+- **What describes the game** names the quake mode (rule 59): `/learn`'s intro in both languages, `llms.txt` ("eight modes"), and the quake page's intro, which now says the game covers the indoor part.
+- **The quake guide** is now also the mode's checklist, word for word, its tsunami line still marked; the print pack's code points at `/quake#cl-quake`.
+
+### Tests
+
+- `npm test` 59 (+1: a year of quake houses follow the round rules).
+- `npm run probe` 0 % overlaps over 5,840 houses (eight modes × two years). The seven older modes' houses compared before and after over 800 days: 5,600 identical.
+- `npm run smoke` 244 on 5 Dec 2026 and 10 Apr 2027, 242 on 18 Oct 2026 (+2 each: a full quake round; every small mode card keeps its name inside at 320 px, both languages, at 100 %, 125 % and 150 % text), all passing.
+- The smoke check "a guide with no game is shared without promising a game" named the quake guide; it now takes the guide with no game from the config (landslides today), as the unit test does since v1.19.0 (LESSONS D39). Its first run on this release failed there, correctly: the quake guide now offers its game.
+- Before release: every usual decoy that sits high or hangs on a wall was replaced, since those are quake lessons (F242); two English sheets with under a line of room were shortened and three lessons' wrong answers lengthened (F243).
+
+### Docs
+
+- KNOWN_ISSUES #108, F242–F244; GUIDELINES §10 (codes, decoys, eight modes); ROADMAP N48, P8, L10; KNOWLEDGE §22.2, §53; APPROACH §52; LESSONS B27, D41; safety table (`docs/01`, 112 lessons); test checklist row 106; launch kit; 02-game-design; HANDOFF, README, AGENTS.
+
 ## [1.20.0] — 2026-12-08
 
 **A game mode for storms.** The seventh mode, พายุ ฟ้าผ่า / Storms, teaches only what the storm guide's sources already back; no other lesson, advice, number or source changed, and every older mode's daily house and challenge link is the same. ([ROADMAP N47](docs/ROADMAP.md#n47-a-game-mode-for-storms-v1200), [P7](docs/ROADMAP.md#p7-heat-and-summer-storms), [KNOWN_ISSUES #107, F239–F241](docs/KNOWN_ISSUES.md#107-the-storm-lessons-rest-on-news-reports-quoting-the-agencies))

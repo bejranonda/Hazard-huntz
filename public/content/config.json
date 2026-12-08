@@ -89,6 +89,16 @@
       "emoji": "⛈️",
       "months": [],
       "topic": "storm"
+    },
+    {
+      "id": "quake",
+      "hazard": "quake",
+      "code": "q",
+      "threat": "haze",
+      "prop": "helmet",
+      "emoji": "🏚️",
+      "months": [],
+      "topic": "quake"
     }
   ],
   "topics": [
@@ -101,7 +111,8 @@
     "air",
     "fire",
     "heat",
-    "storm"
+    "storm",
+    "quake"
   ],
   "featuredTopic": null,
   "featuredTopicUntil": null,
@@ -265,6 +276,10 @@
       "storm": [
         "safe",
         "fridge"
+      ],
+      "quake": [
+        "bag",
+        "safe"
       ]
     }
   },
@@ -630,7 +645,7 @@
     "บ้านรอดไหม"
   ],
   "siteUrl": "https://baanrodmai.autobahn.bot",
-  "version": "1.20.0",
+  "version": "1.21.0",
   "houseVersion": 1,
   "round": {
     "targetsMin": 5,
@@ -761,6 +776,27 @@
       ]
     },
     "storm": {
+      "seconds": 55,
+      "haze": [
+        [
+          0,
+          0.06
+        ],
+        [
+          0.3,
+          0.28
+        ],
+        [
+          0.7,
+          0.5
+        ],
+        [
+          1,
+          0.64
+        ]
+      ]
+    },
+    "quake": {
       "seconds": 55,
       "haze": [
         [

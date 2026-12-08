@@ -3,7 +3,7 @@
 // links, routes) working in Node tests before any content is loaded.
 //
 //   id       mode id used everywhere (items.json "mode", strings "<base><Mode>")
-//   hazard   flood | dust | fire | outage | heat | storm  (groups modes; one page per hazard)
+//   hazard   flood | dust | fire | outage | heat | storm | quake  (groups modes; one page per hazard)
 //   code     one letter for challenge links /c/<code><score>; never reuse one
 //   threat   water (rises from the floor) | smoke (falls from the ceiling) |
 //            haze (thickens over the room) | dark (the room darkens through a
@@ -23,6 +23,7 @@ const DEFAULTS = [
   { id: 'stock', hazard: 'outage', code: 's', threat: 'dark', prop: 'torch', emoji: '🔦', months: [], topic: 'food' },
   { id: 'heat', hazard: 'heat', code: 'h', threat: 'haze', prop: 'sunhat', emoji: '🌡️', months: [4], topic: 'heat' },
   { id: 'storm', hazard: 'storm', code: 'w', threat: 'haze', prop: 'hood', emoji: '⛈️', months: [], topic: 'storm' },
+  { id: 'quake', hazard: 'quake', code: 'q', threat: 'haze', prop: 'helmet', emoji: '🏚️', months: [], topic: 'quake' },
 ];
 
 let MODES = DEFAULTS;

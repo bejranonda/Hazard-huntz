@@ -175,8 +175,13 @@ p, li, h1, h2, h3, small, .bubble { text-wrap: pretty; }
 @media (max-height: 32.5em) { .has-challenge .tagline { display: none; } }
 .bubble-hero::after { left: auto; right: -11px; bottom: 18px; transform: rotate(-45deg) skew(8deg, 8deg); }
 
-.modes { display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); gap: 12px 10px; }
-.mode-btn.is-default { grid-column: 1 / -1; }
+/* The small cards wrap in rows of --cols and a short last row sits in the middle (v1.21.0: eight modes,
+   3 + 3 + 1; four columns were too narrow for "Earthquake" and "แผ่นดินไหว"). */
+.modes { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 10px; }
+.modes > .mode-btn { flex: 0 0 calc((100% - (var(--cols, 3) - 1) * 10px) / var(--cols, 3) - 0.01px); min-width: 0; }
+.modes > .mode-btn.is-default { flex-basis: 100%; }
+/* Large text on a small phone: two to a row, so a long name keeps its size (rule 111). */
+@media (max-width: 15em) { .modes > .mode-btn:not(.is-default) { flex-basis: calc((100% - 10px) / 2 - 0.01px); } }
 .mode-btn {
   position: relative;
   display: flex;
@@ -199,6 +204,7 @@ p, li, h1, h2, h3, small, .bubble { text-wrap: pretty; }
 .mode-btn.mode-stock { background: #DCE1F5; }
 .mode-btn.mode-heat { background: #FFE7CC; }
 .mode-btn.mode-storm { background: #D6E0EE; }
+.mode-btn.mode-quake { background: #EADFD2; }
 .mode-btn.is-default { order: -1; padding-right: 64px; }
 /* A play mark so the big card reads as "tap to play", not as a label. */
 .mode-btn.is-default::after { content: '▶'; position: absolute; right: 14px; top: 50%; width: 40px; height: 40px; margin-top: -20px; border-radius: 50%; background: var(--sun); box-shadow: 0 3px 0 var(--ink); display: flex; align-items: center; justify-content: center; padding-left: 3px; font-size: 1.0625rem; line-height: 1; color: var(--ink); }
@@ -360,6 +366,8 @@ p, li, h1, h2, h3, small, .bubble { text-wrap: pretty; }
 .is-heat .gauge[data-aqi="4"] .gauge-fill { background: #B8302A; }
 /* Storm: a slate bar as the sky darkens */
 .is-storm .gauge-fill { background: repeating-linear-gradient(-45deg, #8C9DBA 0 10px, #6A7FA3 10px 20px); }
+/* Earthquake: plaster-dust stripes */
+.is-quake .gauge-fill { background: repeating-linear-gradient(-45deg, #BFA98E 0 10px, #A48D72 10px 20px); }
 .gauge-label {
   position: absolute;
   inset: 0;
@@ -480,6 +488,7 @@ p, li, h1, h2, h3, small, .bubble { text-wrap: pretty; }
 /* SVG items */
 .is-prepare .mud, .is-prepare .sky-sun { display: none; }
 .is-storm .mud, .is-storm .sky-sun { display: none; }
+.is-quake .mud, .is-quake .sky-rain { display: none; }
 .is-return .sky-rain { display: none; }
 .is-dust .mud, .is-dust .sky-rain, .is-fire .mud, .is-fire .sky-rain, .is-stock .mud, .is-stock .sky-rain, .is-heat .mud, .is-heat .sky-rain { display: none; }
 .is-dust .sky-sun { filter: sepia(.55) saturate(.7) brightness(.92); }
@@ -529,6 +538,9 @@ p, li, h1, h2, h3, small, .bubble { text-wrap: pretty; }
 /* Storm: the same layer as a darkening slate sky, the rain drawn by the room (.sky-rain) */
 .is-storm .haze-body { fill: #3E4C63; fill-opacity: .62; }
 .is-storm .haze-speck { display: none; }
+/* Earthquake: plaster dust settling over the rooms, with its specks */
+.is-quake .haze-body { fill: #B7A994; fill-opacity: .72; }
+.is-quake .haze-speck { fill: #7D6E5C; fill-opacity: .6; }
 /* Power cut: a deep blue dim, heavier at the edges; items stay readable. */
 .dark-body { fill: #141A33; fill-opacity: .85; }
 .dark-edge { stroke: #0B0F22; stroke-opacity: .55; }

@@ -162,9 +162,10 @@ const learnUrl = (hash = '') => `${getLang() === 'en' ? '/en' : ''}/learn${hash}
 function renderModes() {
   const list = modeList();
   const box = $('#modes');
-  // The compact cards in at most two even rows: 4 → 4, 5 → 3 + 2 (v1.19.0, six modes).
+  // The compact cards: up to four in one row, more in rows of three with a short last row centred
+  // (5 → 3 + 2, 6 → 3 + 3, 7 → 3 + 3 + 1; four columns are too narrow for the longest names, v1.21.0).
   const small = Math.max(1, list.length - 1);
-  box.style.setProperty('--cols', small <= 4 ? small : Math.ceil(small / 2));
+  box.style.setProperty('--cols', small <= 4 ? small : 3);
   box.innerHTML = list.map((m) => `
       <button class="mode-btn mode-${esc(m.id)}" type="button" data-mode="${esc(m.id)}">
         <span class="mode-icon" aria-hidden="true">${esc(m.icon || m.emoji || '')}</span>

@@ -42,7 +42,8 @@
       "s-generator"
     ],
     "heat": ["h-car", "h-water", "h-noon", "h-clothes", "h-beer", "h-fan", "h-index", "h-stroke"],
-    "storm": ["w-warn", "w-window", "w-loose", "w-tree", "w-play", "w-roof", "w-tv", "w-wire"]
+    "storm": ["w-warn", "w-window", "w-loose", "w-tree", "w-play", "w-roof", "w-tv", "w-wire"],
+    "quake": ["q-drop", "q-glass", "q-shelf", "q-fix", "q-lift", "q-back", "q-gas", "q-shoes"]
   },
   "th": {
     "swipe": "ปัดดูทีละข้อ →",
@@ -75,6 +76,9 @@
     "coverStormTitle": "พายุ ลมแรง ฟ้าผ่า: {n} เรื่องที่บ้านเราต้องเตรียม",
     "coverStormSub": "เตรียมบ้านก่อนพายุ รู้ว่าต้องหลบที่ไหน จากคำแนะนำของหน่วยงาน",
     "captionStorm": "พายุเข้า ลมแรง ฟ้าผ่า บ้านเราพร้อมไหม? ⛈️\n{n} เรื่องที่ควรรู้ ตั้งแต่เก็บของหน้าบ้าน ปิดหน้าต่าง ไม่หลบใต้ต้นไม้ใหญ่ จนถึงสายไฟขาดต้องแจ้งใคร สรุปจากคำแนะนำของหน่วยงาน ปัดดูทีละรูป แล้วส่งต่อให้คนที่บ้าน\n\nอ่านครบทุกข้อ พร้อมที่มา: {url}\nลองเล่นเกม 60 วิ ฟรี: {play}\n\n#บ้านรอดไหม #พายุฤดูร้อน #ฟ้าผ่า",
+    "coverQuakeTitle": "แผ่นดินไหว: {n} เรื่องที่บ้านเราต้องรู้",
+    "coverQuakeSub": "หมอบ ป้อง เกาะ เตรียมบ้าน และหลังไหว จากคำแนะนำของหน่วยงาน",
+    "captionQuake": "ถ้าแผ่นดินไหว บ้านเราพร้อมไหม? 🏚️\n{n} เรื่องที่ควรรู้ ตั้งแต่ย้ายของหนักลงจากชั้นสูง หมอบ ป้อง เกาะ ห้ามใช้ลิฟต์ จนถึงได้กลิ่นแก๊สหลังไหวต้องทำอะไร สรุปจากคำแนะนำของหน่วยงาน ปัดดูทีละรูป แล้วส่งต่อให้คนที่บ้าน\n\nอ่านครบทุกข้อ พร้อมที่มา: {url}\nลองเล่นเกม 60 วิ ฟรี: {play}\n\n#บ้านรอดไหม #แผ่นดินไหว #หมอบป้องเกาะ",
     "guidesTitle": "รูป \"ต้องทำอะไร\" ทุกภัย (โพสต์ได้ทันทีเมื่อมีข่าว)",
     "guidesIntro": "ภัยไหนกำลังเป็นข่าว กดค้างที่รูปของเรื่องนั้นเพื่อบันทึก แล้วคัดลอกข้อความไปโพสต์ ลิงก์ในข้อความเปิดเรื่องนั้นในแอปได้เลย ถ้าจะให้ขึ้นบนหน้าแรกด้วย ตั้ง alert ใน config.json",
     "toolsTitle": "รูปเครื่องมือ (โพสต์คู่กับลิงก์)",
@@ -113,6 +117,9 @@
     "coverStormTitle": "Storms and lightning: {n} things to get ready",
     "coverStormSub": "Ready the house before a storm and know where to shelter, from agency guidance",
     "captionStorm": "Wind, rain and lightning: is the house ready? ⛈️\n{n} things to know, from putting away the yard and shutting the windows to never sheltering under a big tree and who to call about a fallen line, from agency guidance. Swipe through, then pass it on.\n\nEvery lesson with its source: {url}\nPlay the free 60-second game: {play}\n\n#BaanRodMai #Thunderstorm",
+    "coverQuakeTitle": "Earthquakes: {n} things to know at home",
+    "coverQuakeSub": "Drop, cover, hold on, ready the house and what to do after, from agency guidance",
+    "captionQuake": "If the ground shakes, is the house ready? 🏚️\n{n} things to know, from heavy things off high shelves and drop, cover, hold on, to never taking the lift and what to do if you smell gas afterwards, from agency guidance. Swipe through, then pass it on.\n\nEvery lesson with its source: {url}\nPlay the free 60-second game: {play}\n\n#BaanRodMai #Earthquake",
     "guidesTitle": "\"What to do\" pictures for every hazard (post at once when one is in the news)",
     "guidesIntro": "Whatever is in the news: press and hold its picture to save it, then copy the text to post. The link opens that guide in the app. To put it on the start screen too, set alert in config.json.",
     "toolsTitle": "Tool pictures (post with the link)",

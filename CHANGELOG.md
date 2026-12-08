@@ -4,6 +4,33 @@ This project uses [semantic versioning](https://semver.org/). Each release is ta
 
 ## [Unreleased]
 
+## [1.22.0] — 2026-12-09
+
+**No new feature: the five improvements the owner approved** ("Continue all what will you suggest", 9 Dec 2026). No advice, number or source changed, and every mode's daily house and challenge link is the same. ([ROADMAP N49](docs/ROADMAP.md#n49-five-improvements-and-a-pause-on-new-modes-v1220), [KNOWN_ISSUES F245–F248](docs/KNOWN_ISSUES.md#in-v1220-9-dec-2026))
+
+### Changed
+
+- **The start screen shows one game, and a row for the rest.** The season's game stays the big card; under it "🎮 ดูเกมอื่นอีก 7 เกม" / "See 7 more games" opens the other seven, and "ซ่อนเกมอื่น" puts them away. The choice is kept on the device (`brm:modes-open`, a preference, nothing personal). The app is tools first, and eight game cards had become the largest block on its first page. A `?mode=` link still makes its game the big card.
+- **The start screen is lighter: 241 KB, was 301 KB.** It now loads an index of the lessons (`content/items-app.json`, written by the build: what the safety book and the topic counts show) and fetches the full lessons (`items.json`) in the background and before a round. A round that starts before they arrive waits with "กำลังเตรียมบ้าน…"; if they can't be fetched it says so and the next tap tries again. A first game needs 331 KB in all.
+- **Every English choice sheet keeps a line of room** at 320 × 568, at normal and at 125 % text: 17 English names, scenario lines and wrong answers of older lessons were shortened (7 sheets had 4–9 px to spare at normal text, and 3 still scrolled at 125 %, the leftover of #104). No right answer, tip, "why", source or Thai line changed.
+- **No new game mode is planned.** Eight exist; the roadmap now says so, and what moves the launch is the owner's hour ([docs/11](docs/11-owner-hour.md)).
+
+### Added
+
+- **`npm run houses` and `tests/houses.json`:** a fingerprint of every mode's daily houses, month by month for 18 months. `npm test` fails when a change to lessons, decoys or slots moves a house, and names the modes and months; `npm run houses -- --write` records them after a change that was meant.
+- **[docs/11-owner-hour.md](docs/11-owner-hour.md):** ten checks on a real phone, one "UPDATE:" post for the three corrections still unposted (Thai and English, ready to copy), and four decisions with a recommendation each.
+- **[HISTORY.md](HISTORY.md):** the history that sat inside AGENTS.md and HANDOFF.md (about 15,000 words), moved word for word. HANDOFF went from about 26,000 words to 12,000 and AGENTS' "state" from one 950-word paragraph to seven short points.
+
+### Tests
+
+- `npm test` 61 (+2: the recorded daily houses; the lesson index matches `items.json` and a round waits for the lessons).
+- `npm run smoke` 246 on 5 Dec 2026 and 10 Apr 2027, 244 on 18 Oct 2026 (+2 each: every choice sheet keeps 24 px or more of room in both languages at 100 % and 125 % text, measured as room left; a first visit shows one game and the row, a tap opens the rest, the choice is kept, at 125 % text in English too). The 125 % check no longer allows three English sheets to scroll: none does. The "guide with no game" checks skip cleanly should every guide get a game.
+- Found on the way: with a minimum height, the box of game cards could be shrunk under its cards by the screen's column, and the card below covered the new row at 125 % text in English (F247); fixed before release.
+
+### Docs
+
+- KNOWN_ISSUES F245–F248, #104 closed; GUIDELINES rules 111, 114 and 116, §10; ROADMAP N49; KNOWLEDGE §54; APPROACH §53; LESSONS C31, D42; test checklist row 107; 02-game-design; HISTORY (new), docs/11 (new); HANDOFF, README, AGENTS.
+
 ## [1.21.0] — 2026-12-09
 
 **A game mode for earthquakes, indoors.** The eighth mode, แผ่นดินไหว / Earthquake, teaches only what the quake guide's verified sources back; the coast (the guide's tsunami line, still ⚠️) and when to leave a tall building (the agencies differ) wait for the owner's reviewer. No other lesson, advice, number or source changed, and every older mode's daily house and challenge link is the same. ([ROADMAP N48](docs/ROADMAP.md#n48-a-game-mode-for-earthquakes-v1210), [P8](docs/ROADMAP.md#p8-earthquake-and-tsunami), [KNOWN_ISSUES #108, F242–F244](docs/KNOWN_ISSUES.md#108-the-quake-lessons-rest-on-news-reports-quoting-the-agencies-the-coast-and-tall-buildings-wait))

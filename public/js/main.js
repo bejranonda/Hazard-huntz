@@ -3,7 +3,7 @@
 import { $, $$, esc, observeKeptWords, store, bangkokDateKey, formatHouseDate, inAppBrowser, wait } from './util.js';
 import { randomHouseKey, isValidHouseKey } from './rng.js';
 import {
-  loadContent, content, t, L, setLang, getLang, pickLine, pickLineFor, rankTitle, sourceList,
+  loadContent, loadLessons, content, t, L, setLang, getLang, pickLine, pickLineFor, rankTitle, sourceList,
   siteUrl, forecastUrl, riskUrl, applyStaticStrings, langPath, tm, agencyName,
 } from './content.js';
 import { modeList, modeIds, modeOf, mk, cap, recommend, activeAlert } from './modes.js';
@@ -93,7 +93,7 @@ async function boot() {
   bindGlobal();
 
   const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 600));
-  idle(() => prefetchHouse(playableRooms(C)));
+  idle(() => { prefetchHouse(playableRooms(C)); loadLessons().catch(() => { /* tried again when a round starts */ }); });
 
   // Deep links: /checklist/prepare, ?open=help, etc.
   const open = new URLSearchParams(location.search).get('open') || '';
@@ -157,6 +157,8 @@ function bookCounts() {
 const topicEmoji = (id) => t(`topic_${id}`).split(' ')[0];
 const learnUrl = (hash = '') => `${getLang() === 'en' ? '/en' : ''}/learn${hash}`;
 
+const MODES_OPEN_KEY = 'modes-open'; // whether this device shows the other games (a preference, nothing personal)
+
 // One button per mode in the registry (config.json → modes). The season's
 // mode is the big card; the rest are compact cards in a row below it.
 function renderModes() {
@@ -166,7 +168,10 @@ function renderModes() {
   // (5 → 3 + 2, 6 → 3 + 3, 7 → 3 + 3 + 1; four columns are too narrow for the longest names, v1.21.0).
   const small = Math.max(1, list.length - 1);
   box.style.setProperty('--cols', small <= 4 ? small : 3);
-  box.innerHTML = list.map((m) => `
+  // v1.22.0: tools first. The season's game is the one card; the others wait behind "ดูเกมอื่นอีก 7 เกม",
+  // and the choice to show them is kept on this device.
+  box.classList.toggle('is-open', !!store.get(MODES_OPEN_KEY, false));
+  box.innerHTML = `<button class="modes-more" id="modes-more" type="button" aria-controls="modes"><span id="modes-more-text"></span><span class="chev" aria-hidden="true"></span></button>` + list.map((m) => `
       <button class="mode-btn mode-${esc(m.id)}" type="button" data-mode="${esc(m.id)}">
         <span class="mode-icon" aria-hidden="true">${esc(m.icon || m.emoji || '')}</span>
         <span class="mode-text">
@@ -177,9 +182,22 @@ function renderModes() {
       </button>`).join('');
 }
 
+// The row under the season's game: how many other games there are, or "hide" once they are out.
+function syncModesMore() {
+  const box = $('#modes');
+  const btn = $('#modes-more');
+  if (!btn) return;
+  const open = box.classList.contains('is-open');
+  const others = modeList().length - 1;
+  btn.hidden = others < 1;
+  btn.setAttribute('aria-expanded', String(open));
+  $('#modes-more-text').textContent = open ? t('modesLess') : t('modesMore', { n: others });
+}
+
 function renderStart() {
   const defaultMode = state.start.mode;
   state.defaultMode = defaultMode;
+  syncModesMore();
   for (const btn of $$('.mode-btn')) {
     const isDefault = btn.dataset.mode === defaultMode;
     btn.classList.toggle('is-default', isDefault);
@@ -323,6 +341,12 @@ function bindGlobal() {
   addEventListener('keydown', unlock);
 
   $('#modes').addEventListener('click', (e) => {
+    if (e.target.closest('#modes-more')) {
+      const open = $('#modes').classList.toggle('is-open');
+      store.set(MODES_OPEN_KEY, open);
+      syncModesMore();
+      return;
+    }
     const btn = e.target.closest('.mode-btn');
     if (!btn) return;
     const pick = btn.dataset.mode !== state.defaultMode ? 'other' : state.start.why === 'link' ? 'link' : 'default';
@@ -424,6 +448,18 @@ function showHowto(mode, onStart) {
 }
 
 async function startRound() {
+  // The lessons come after the start screen (v1.22.0); a round waits for them, with "กำลังเตรียมบ้าน…"
+  // if that takes more than a moment.
+  const loadingTimer = setTimeout(() => setLoading(true), 180);
+  try {
+    await loadLessons();
+  } catch (e) {
+    console.error(e);
+    clearTimeout(loadingTimer);
+    setLoading(false);
+    toast(t('offlineTool'), 2600);
+    return;
+  }
   const C = content();
   const run = state.run;
   const mode = run.mode;
@@ -437,7 +473,6 @@ async function startRound() {
 
   app.classList.remove(...modeIds().map((id) => `is-${id}`));
   app.classList.add(`is-${mode}`);
-  const loadingTimer = setTimeout(() => setLoading(true), 180);
   showScreen('game');
 
   state.scene?.destroy();
@@ -1395,7 +1430,7 @@ function registerServiceWorker() {
 
 // Debug hook for automated tests (?debug=1).
 if (new URLSearchParams(location.search).has('debug')) {
-  window.__brm = { state, startFlow, content, loadSprites };
+  window.__brm = { state, startFlow, content, loadSprites, loadLessons };
 }
 
 boot();

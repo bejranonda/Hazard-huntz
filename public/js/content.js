@@ -4,7 +4,9 @@ import { store, setKeepTogether } from './util.js';
 import { setModes, setGuides, mk, codesRe, modeLink } from './modes.js';
 
 // sources-app.json: sources.json without the notes, written by the build (N18, v1.15.0)
-const FILES = ['config', 'strings', 'items', 'rooms', 'sources-app', 'checklists', 'helplines'];
+// items-app.json: what the start screen and the safety book need of each lesson (v1.22.0);
+// loadLessons() brings the rest (choices, feedback, "why", sources, decoys) before a round.
+const FILES = ['config', 'strings', 'items-app', 'rooms', 'sources-app', 'checklists', 'helplines'];
 
 let C = null;
 let lang = 'th';
@@ -22,7 +24,8 @@ export async function loadContent() {
     config,
     strings,
     items: items.items,
-    decoys: items.decoys,
+    decoys: [],
+    lessonsLoaded: false,
     rooms: rooms.rooms,
     sources: sources.sources,
     checklists,
@@ -38,6 +41,27 @@ export async function loadContent() {
 }
 
 export const content = () => C;
+
+// The full lessons and the decoys, once: fetched in the background after the start screen is up, and
+// awaited before a round. A failed fetch can be tried again.
+let lessons = null;
+export function loadLessons() {
+  if (!lessons) {
+    lessons = fetch('/content/items.json').then((r) => {
+      if (!r.ok) throw new Error(`content/items.json: ${r.status}`);
+      return r.json();
+    }).then((full) => {
+      C.items = full.items;
+      C.decoys = full.decoys;
+      C.lessonsLoaded = true;
+      return C;
+    }).catch((e) => {
+      lessons = null;
+      throw e;
+    });
+  }
+  return lessons;
+}
 // An agency's name in the current language (strings.json → seo.en.agencies);
 // English pages used to show "Source: กรมทรัพยากรธรณี".
 export const agencyName = (a) => (lang === 'en' && C?.strings?.seo?.en?.agencies?.[a]) || a;

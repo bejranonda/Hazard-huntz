@@ -885,3 +885,15 @@ These are the lessons. The rules themselves live in [GUIDELINES.md](GUIDELINES.m
 - *Do this:* when a set grows (one more card, tile or tab), measure every member in both languages at 100 %, 125 % and 150 % text, by a check that runs every time; a screenshot of the default case proves the default case.
 - *Encoded in:* the smoke check "the small mode cards keep their names inside at 320 px…", [GUIDELINES §10 step 7](GUIDELINES.md#10-adding-a-hazard-mode), [KNOWN_ISSUES F244](KNOWN_ISSUES.md#in-v1210-9-dec-2026).
 
+**C31. A `min-height` on a flex child takes away the floor that kept it whole.**
+
+- *What happened:* `.modes` got a `min-height` to hold its space before the script ran. A flex child's default `min-height: auto` stops the column from shrinking it under its content; the explicit value replaced that, so at 125 % text in English the column squeezed the box and the card below covered the new row.
+- *Do this:* a box in a flex column that gets a `min-height` also gets `flex-shrink: 0` (or keeps `auto`); test the tap at large text, where the content is tallest.
+- *Encoded in:* `app.css → .modes`, the smoke check of the "more games" row at 125 % text, [GUIDELINES rule 116](GUIDELINES.md#8-rules-that-come-from-bugs-we-already-hit).
+
+**D42. A check that lives in a scratch folder is a habit, not a check.**
+
+- *What happened:* for three releases "no older mode's house changed" and "every sheet keeps a line of room" were scripts in the session's scratch folder, run because I remembered to. When the room script was at last pointed at every sheet, seven older English sheets were 4–9 px from scrolling.
+- *Do this:* the second time a scratch probe decides whether a release is safe, move it into the repo as a test with a clear failure message; then run it over everything, not only the new work.
+- *Encoded in:* `tools/houses.mjs`, `tests/houses.json`, the smoke check "every choice sheet keeps a line of room", [GUIDELINES rules 111 and 116](GUIDELINES.md#8-rules-that-come-from-bugs-we-already-hit).
+

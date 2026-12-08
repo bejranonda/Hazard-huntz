@@ -101,7 +101,7 @@ The planned fixes are scheduled as task cards in [ROADMAP.md](ROADMAP.md) (L-car
 | 101 | [The family's colours differ](#101-the-familys-colours-differ) | Deferred by the owner ("No need now", 4 Nov 2026) | Low |
 | 102 | [FloodWatch closes after its handover; the rivers' link goes with it](#102-floodwatch-closes-after-its-handover-the-rivers-link-goes-with-it) | Owner (one line, when it closes) | Low |
 | 103 | [Leftovers of visitor audit 5](#103-leftovers-of-visitor-audit-5) | Closed: A5 by ภัยรอบบ้าน (its v0.12.12, seen 10 Nov 2026), the rest in v1.15.1–v1.15.2 | — |
-| 104 | [Leftovers of visitor audit 6](#104-leftovers-of-visitor-audit-6) | Mostly closed in v1.18.2 ([F223–F225](#in-v1182-11-nov-2026)); left: choice sheets at 150 % text on a 320 px phone, two cosmetic wraps | Low |
+| 104 | [Leftovers of visitor audit 6](#104-leftovers-of-visitor-audit-6) | Closed in v1.22.0 ([F245](#in-v1220-9-dec-2026)): no English choice sheet scrolls at 125 % text; left by design: choice sheets at 150 % text on a 320 px phone scroll with the next answer visibly cut | — |
 | 105 | [The heat lessons rest on news reports quoting the agencies](#105-the-heat-lessons-rest-on-news-reports-quoting-the-agencies) | Owner (part of L10's review) | **Medium (review before the hot season's posts)** |
 | 106 | [The heat mode is never the start screen's choice](#106-the-heat-mode-is-never-the-start-screens-choice) | Fixed in v1.19.1 ([F237](#in-v1191-3-dec-2026)): April is heat's, fire year-round | — |
 | 107 | [The storm lessons rest on news reports quoting the agencies](#107-the-storm-lessons-rest-on-news-reports-quoting-the-agencies) | Owner (part of L10's review) | **Medium (review before the storm season's posts)** |
@@ -1196,6 +1196,15 @@ Visitor audit 4 (21 Oct 2026) found, and a headless check confirmed, that the fi
 ---
 
 ## Fixed
+
+### In v1.22.0 (9 Dec 2026)
+
+| # | Problem | Fix |
+|---|---|---|
+| F245 (#104) | **English choice sheets had no room to spare:** measured as room left, 7 had 4–9 px at normal text (`f-strip`, `p-docs`, `p-plan`, `r-stagnant`, `r-sag`, `r-cough`, `r-cupboard`) and at 125 % three still scrolled (`p-meds` by 38 px, `r-cupboard` 17, `p-plan` 7) and four had 7–17 px. GitHub's Chromium had wrapped one line more than this machine's in v1.19.0 (F236), so a real phone may too | 17 English names, scenario lines and wrong answers shortened; no right answer, tip, "why", source or Thai line changed. All 113 sheets in both languages keep 30 px or more at 100 % and 125 % here. The smoke test now measures the room of every sheet (24 px or more) and no longer allows any English sheet to scroll at 125 % |
+| F246 | **A change to any mode's houses was caught only by a script in a session's scratch folder** (the "older modes' houses identical" comparison of v1.19.0–v1.21.0): a session that skipped it would have reshuffled houses and broken challenge links unnoticed | `tools/houses.mjs` and `tests/houses.json`: a fingerprint per mode per month (18 months from Oct 2026). `npm test` fails and names the modes and months; `npm run houses -- --write` records a change that was meant. Proved on a copy: one decoy removed fails "quake: 2026-10 … 2028-03", a lesson starting 10 Feb 2027 fails "return: 2027-02 … 2028-03" |
+| F247 | Found while building the "more games" row, never live: **the card below covered the row** at 125 % text in English. With a `min-height`, `.modes` no longer had `min-height: auto`, so the start screen's column could shrink it under its own cards | `.modes { flex-shrink: 0 }`; the new smoke check taps the row at 125 % text in English. LESSONS C31 |
+| F248 | **The start screen downloaded every lesson's choices, feedback and sources (75 KB compressed of 301 KB) before it could be used,** though only a round needs them; three new modes had added 25 KB | The build writes `content/items-app.json` (13 KB: id, mode, room, topic, sprite, name, tip, start date); the app loads it, fetches `items.json` in the background, and `startRound()` waits for it. Start screen 241 KB, first game 331 KB. Probed: a 2.5 s delay (the book opens meanwhile; the round starts when the lessons arrive) and a failed fetch (a toast, the start screen stays, the next tap works). A unit test holds the index to `items.json` |
 
 ### In v1.21.0 (9 Dec 2026)
 

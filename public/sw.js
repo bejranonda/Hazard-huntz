@@ -9,7 +9,7 @@
 // iOS in-app browsers (LINE, Facebook...) don't run service workers; the
 // game simply works online there.
 
-const VERSION = '4c86565545';
+const VERSION = 'd6f8ab2529';
 const PRECACHE = [
   "/",
   "/en/",
@@ -40,6 +40,7 @@ const PRECACHE = [
   "/content/checklists.json",
   "/content/config.json",
   "/content/helplines.json",
+  "/content/items-app.json",
   "/content/items.json",
   "/content/kit.json",
   "/content/rooms.json",

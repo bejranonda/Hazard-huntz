@@ -104,13 +104,16 @@ const check = (name, ok, detail = '') => results.push({ name, ok: !!ok, detail }
 
 // Players default to a Thai phone in Bangkok (the main audience); the
 // international test passes its own locale and time zone.
-async function newPage({ width = 390, height = 760, ua = UA.android, reducedMotion = 'no-preference', locale = 'th-TH', timezoneId = 'Asia/Bangkok', day = SMOKE_DATE } = {}) {
+async function newPage({ width = 390, height = 760, ua = UA.android, reducedMotion = 'no-preference', locale = 'th-TH', timezoneId = 'Asia/Bangkok', day = SMOKE_DATE, modesOpen = true } = {}) {
   const ctx = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, userAgent: ua, reducedMotion, serviceWorkers: 'block', locale, timezoneId });
   await pinDate(ctx, day);
   // Desktop Chrome on Windows/macOS has Web Share, which opens the OS dialog
   // instead of our share sheet; the cloud Chromium has none. Hide it so every
   // platform tests the same in-page fallback.
   await ctx.addInitScript(() => { delete Navigator.prototype.share; delete Navigator.prototype.canShare; });
+  // v1.22.0: the other games sit behind "see more games"; the checks play as someone who has opened them
+  // (the fresh visitor has a check of their own).
+  if (modesOpen) await ctx.addInitScript(() => { try { if (localStorage.getItem('brm:modes-open') == null) localStorage.setItem('brm:modes-open', 'true'); } catch { /* no storage */ } });
   const page = await ctx.newPage();
   page.errors = [];
   page.on('pageerror', (e) => page.errors.push(e.message));
@@ -550,8 +553,8 @@ try {
     await ctx.setOffline(true);
     await page.reload({ waitUntil: 'domcontentloaded' });
     await page.waitForTimeout(800);
-    check('loads offline after first visit', await page.isVisible('.mode-btn.mode-prepare'));
-    await page.click('.mode-btn.mode-prepare');
+    check('loads offline after first visit', await page.isVisible('.mode-btn.is-default'));
+    await page.click('.mode-btn.is-default');
     if (await page.$('#howto-go')) await page.click('#howto-go');
     const ok = await page.waitForSelector('.room svg .item', { timeout: 8000 }).then(() => true).catch(() => false);
     check('plays offline after first visit', ok);
@@ -642,7 +645,7 @@ try {
     await page.waitForTimeout(400);
     check('a link visit is counted as view · fire · link', events.some((e) => e[0] === 'view' && e[1] === 'fire' && e[2] === 'link'), JSON.stringify(events.filter((e) => e[0] === 'view').slice(-3)));
     // A guide with no game is not a mode (heat was one until v1.19.0): taken from the config, not named.
-    const noGame = CFG.guides.find((g) => !CFG.modes.some((m) => m.id === g.id)).id;
+    const noGame = CFG.guides.find((g) => !CFG.modes.some((m) => m.id === g.id))?.id || 'no-such-guide';
     await page.goto(`${BASE}/?mode=${noGame}&debug=1`, { waitUntil: 'networkidle' });
     st = await startOf(page);
     check(`/?mode=${noGame} (a guide with no game) is ignored`, st.mode === START.mode && st.why !== 'link', JSON.stringify(st));
@@ -1393,13 +1396,13 @@ try {
     check('a guide: "during" is one tap away, the helplines are buttons, next steps are the hazard\'s tools (an earthquake: the bag, the plan, the emergency card, "I\'m safe")', during >= 0 && during < 120 && tels.length === 3 && tels.every((h) => /^tel:\d+$/.test(h)) && toolBtns.join() === CFG.hazards.quake.tools.join(), `${Math.round(during)} ${tels.join(' ')} ${toolBtns}`);
     // A guide with no game is shared without promising one. The guide comes from the config:
     // quake was the example until v1.21.0 gave it a game (LESSONS D39).
-    const guideNoGame = CFG.guides.find((g) => !CFG.modes.some((m) => m.id === g.id)).id;
-    await page.goto(`${BASE}/checklist/${guideNoGame}`, { waitUntil: 'networkidle' });
+    const guideNoGame = CFG.guides.find((g) => !CFG.modes.some((m) => m.id === g.id))?.id;
+    if (guideNoGame) await page.goto(`${BASE}/checklist/${guideNoGame}`, { waitUntil: 'networkidle' });
     await page.evaluate(() => { window.__copied = ''; navigator.clipboard.writeText = (t) => { window.__copied = t; return Promise.resolve(); }; });
     await page.waitForSelector('[data-c="copy"]');
     await page.click('[data-c="copy"]');
     const copied = await page.evaluate(() => window.__copied);
-    check('a guide with no game is shared without promising a game', copied.includes(`/checklist/${guideNoGame}`) && !copied.includes('เกม') && copied.includes(STR.th.shareTextGuide.split('\n')[2].split(' 👉')[0]), copied.replace(/\n/g, ' / '));
+    check('a guide with no game is shared without promising a game', !guideNoGame || copied.includes(`/checklist/${guideNoGame}`) && !copied.includes('เกม') && copied.includes(STR.th.shareTextGuide.split('\n')[2].split(' 👉')[0]), copied.replace(/\n/g, ' / '));
     await page.goto(`${BASE}/checklist/quake`, { waitUntil: 'networkidle' });
     await page.waitForSelector('[data-c="line"]');
     // Sharing to LINE opens one new tab and leaves this one where it is.
@@ -1617,7 +1620,7 @@ try {
     const r = await page.evaluate(async () => {
       const ui = await import('/js/ui.js');
       const { spriteIcon } = await import('/js/icons.js');
-      const C = window.__brm.content();
+      const C = await window.__brm.loadLessons();
       const it = C.items.find((x) => x.id === 'p-meds');
       const S = C.strings.en;
       ui.openSheet(`<div class="item-head">${spriteIcon(it.sprite)}<div><h2 id="sheet-title">${it.name.en}</h2><p class="sub">${it.context.en}</p></div></div>
@@ -1648,9 +1651,9 @@ try {
       big[lang] = await c2.page.evaluate(async (lang) => {
         const ui = await import('/js/ui.js');
         const { spriteIcon } = await import('/js/icons.js');
-        const C = window.__brm.content();
+        const C = await window.__brm.loadLessons();
         const S = C.strings[lang];
-        const out = { n: 0, scroll: [], worst: 0, font: 99, small: 0, x: true };
+        const out = { n: 0, scroll: [], worst: 0, font: 99, small: 0, x: true, tight: [], least: 999 };
         const all = C.items.flatMap((it) => [it, ...(it.wet ? [{ ...it, ...it.wet, id: `${it.id}/wet` }] : [])]).filter((it) => it.choices);
         for (const it of all) {
           ui.openSheet(`<div class="item-head">${spriteIcon(it.sprite)}<div><h2 id="sheet-title">${it.name[lang]}</h2><p class="sub">${(it.context || {})[lang] || ''}</p></div></div>
@@ -1667,16 +1670,60 @@ try {
           out.font = Math.min(out.font, parseFloat(getComputedStyle(btns[0]).fontSize));
           out.small += btns.filter((x) => x.getBoundingClientRect().height < 44).length;
           out.x = out.x && document.querySelector('#sheet-x')?.getBoundingClientRect().top >= 0;
+          // v1.22.0 (rule 111, F236): the room left, not only "no overflow": the sheet's tallest height (read with a
+          // tall block inside) minus what its content needs. Another machine's Chromium may wrap one line more.
+          const need = sheet.scrollHeight;
+          const pad = document.createElement('div');
+          pad.style.height = '3000px';
+          sheet.appendChild(pad);
+          const room = sheet.clientHeight - need;
+          pad.remove();
+          out.least = Math.min(out.least, room);
+          if (room < 24) out.tight.push(`${it.id}:${room}`);
         }
         return out;
       }, lang);
       await c2.ctx.close();
     }
     const big = sized[20];
-    check('text at 125 %: every choice sheet at 320 x 568 keeps 20 px answers; none scrolls in Thai, at most 3 in English by under 40 px (v1.18.2)',
-      big.th.n >= 80 && !big.th.scroll.length && big.en.scroll.length <= 3 && big.en.worst < 40 && Object.values(big).every((x) => x.font >= 20 && !x.small && x.x), JSON.stringify(big));
+    check('text at 125 %: every choice sheet at 320 x 568 keeps 20 px answers and none scrolls, Thai or English (v1.18.2; English too since v1.22.0)',
+      big.th.n >= 80 && !big.th.scroll.length && !big.en.scroll.length && Object.values(big).every((x) => x.font >= 20 && !x.small && x.x), JSON.stringify(big));
+    check('every choice sheet keeps a line of room (24 px or more) at 320 x 568, Thai and English, at 100 % and 125 % text (v1.22.0)',
+      [sized[16].th, sized[16].en, big.th, big.en].every((x) => x.n >= 80 && !x.tight.length), `least room: 100 % th ${sized[16].th.least} en ${sized[16].en.least}, 125 % th ${big.th.least} en ${big.en.least} px${[sized[16].th, sized[16].en, big.th, big.en].flatMap((x) => x.tight).length ? ` | tight: ${[sized[16].th, sized[16].en, big.th, big.en].flatMap((x) => x.tight).join(' ')}` : ''}`);
     check('text at 100 %: no choice sheet scrolls at 320 x 568, Thai or English, every answer 44 px or more (v1.18.5)',
       sized[16].th.n >= 80 && !sized[16].th.scroll.length && !sized[16].en.scroll.length && Object.values(sized[16]).every((x) => !x.small && x.x), JSON.stringify(sized[16]));
+  }
+
+  // v1.22.0: a first-time visitor sees the season's game and one row for the others; a tap brings the
+  // other cards, the choice is kept on the device, and a second tap puts them away.
+  {
+    const res = {};
+    for (const [lang, pre] of [['th', ''], ['en', '/en']]) {
+      const c4 = await newPage({ width: 320, height: 640, locale: lang === 'en' ? 'en-GB' : 'th-TH', modesOpen: false });
+      // English at 125 % text: the row was once covered by the card below it (the box shrank under its cards).
+      if (lang === 'en') await (await c4.ctx.newCDPSession(c4.page)).send('Page.setFontSizes', { fontSizes: { standard: 20, fixed: 16 } });
+      await c4.page.goto(`${BASE}${pre}/`, { waitUntil: 'networkidle' });
+      const see = () => c4.page.evaluate(() => {
+        const vis = (e) => !!e && getComputedStyle(e).display !== 'none' && e.getBoundingClientRect().height > 0;
+        const more = document.querySelector('#modes-more');
+        const r = more.getBoundingClientRect();
+        return { cards: [...document.querySelectorAll('.mode-btn')].filter(vis).length, big: vis(document.querySelector('.mode-btn.is-default')), expanded: more.getAttribute('aria-expanded'), text: more.textContent.trim(), w: r.width, h: r.height, sw: document.documentElement.scrollWidth };
+      });
+      const first = await see();
+      await c4.page.click('#modes-more');
+      const opened = await see();
+      await c4.page.reload({ waitUntil: 'networkidle' });
+      const kept = await see();
+      await c4.page.click('#modes-more');
+      const closed = await see();
+      res[lang] = { first, opened, kept, closed };
+      await c4.ctx.close();
+    }
+    const n = CFG.modes.length;
+    const okLang = (x, more) => x.first.cards === 1 && x.first.big && x.first.expanded === 'false' && x.first.text.includes(more.replace('{n}', n - 1)) && x.first.h >= 44 && x.first.w >= 200 && x.first.sw <= 320
+      && x.opened.cards === n && x.opened.expanded === 'true' && x.kept.cards === n && x.kept.expanded === 'true' && x.closed.cards === 1 && x.closed.expanded === 'false';
+    check(`a first visit shows the season's game and "see ${n - 1} more games"; a tap shows them all, the choice is kept, a second tap hides them (v1.22.0)`,
+      okLang(res.th, STR.th.modesMore) && okLang(res.en, STR.en.modesMore), JSON.stringify({ th: [res.th.first.cards, res.th.opened.cards, res.th.kept.cards, res.th.closed.cards, res.th.first.text, Math.round(res.th.first.h)], en: [res.en.first.cards, res.en.opened.cards, res.en.kept.cards, res.en.closed.cards, res.en.first.text, Math.round(res.en.first.h)] }));
   }
 
   // v1.21.0 (F244): every small mode card keeps its name inside the card (2 px clear of its edge), 44 px or more each way, at 320 px

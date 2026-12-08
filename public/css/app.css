@@ -180,6 +180,13 @@ p, li, h1, h2, h3, small, .bubble { text-wrap: pretty; }
 .modes { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 10px; }
 .modes > .mode-btn { flex: 0 0 calc((100% - (var(--cols, 3) - 1) * 10px) / var(--cols, 3) - 0.01px); min-width: 0; }
 .modes > .mode-btn.is-default { flex-basis: 100%; }
+/* Tools first (v1.22.0): the season's game is the one card; the others wait behind a row that opens them.
+   The space of the card and the row is kept before the script marks the season's card. */
+.modes { min-height: calc(86px + 12px + 2.75rem); flex-shrink: 0; } /* never shrunk under its cards by the screen's column */
+.modes:not(.is-open) > .mode-btn:not(.is-default) { display: none; }
+.modes-more { flex: 0 0 100%; display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 2.75rem; padding: 6px 16px; border: 2px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); font: inherit; font-size: 0.9375rem; font-weight: 600; cursor: pointer; }
+.modes-more .chev::before { content: '▾'; }
+.modes-more[aria-expanded="true"] .chev::before { content: '▴'; }
 /* Large text on a small phone: two to a row, so a long name keeps its size (rule 111). */
 @media (max-width: 15em) { .modes > .mode-btn:not(.is-default) { flex-basis: calc((100% - 10px) / 2 - 0.01px); } }
 .mode-btn {

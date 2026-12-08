@@ -706,6 +706,14 @@ What to do next, as task cards. Each card says who can do it, why it matters, th
 - **Not done then:** #104 (English choice sheets at 125 %, "go-bag" in the lessons, the gas lesson's carousel "why"): done in v1.18.2 ([N41](#n41-what-visitor-audit-6-left-v1182)).
 - **Done when:** the checks pass, it is live, and row 98 (the print pack from LINE, heat today at the phone's largest text) is filled ([L6](#l6-real-phone-test-matrix)).
 
+### N49. Five improvements and a pause on new modes (v1.22.0)
+
+- **Who:** AI-ready ("Anything to improve?" and "Continue all what will you suggest", 9 Dec 2026) · **Status:** Done (9 Dec 2026, v1.22.0) · **Issues:** F245–F248, #104 closed
+- **What:** (1) [docs/11-owner-hour.md](11-owner-hour.md): the owner's next hour on one page. (2) Hand checks made permanent: `npm run houses` with `tests/houses.json`, and the room of every choice sheet in the smoke test. (3) The start screen shows the season's game and one row that opens the other seven; **no new game mode without the owner's word**. (4) The history moved out of AGENTS and HANDOFF into [HISTORY.md](../HISTORY.md), word for word. (5) The start screen loads an index of the lessons; the full lessons come in the background and before a round (241 KB, was 301 KB).
+- **How it was checked:** the build clean; 61 unit tests; `npm run houses` unchanged; smoke on three dates; all 113 choice sheets measured in both languages at 100 % and 125 %; probes of a slow and a failed lesson load; screenshots of the row closed and open at 320 px in Thai and English at 100 %, 125 % and 150 % text.
+- **Not done, on purpose:** the smoke test still runs every check on each of its three dates (about 5 minutes each); only a dozen checks depend on the date, so a "season only" run for the second and third date would save ten minutes a release. Left for a quiet day.
+- **Done when:** the checks pass, it is live, row 107 is filled, and the owner has had the hour.
+
 ### N48. A game mode for earthquakes (v1.21.0)
 
 - **Who:** AI-ready ("Agree, Continue", 8 Dec 2026, on the v1.20.0 report's suggestion) · **Status:** Done (9 Dec 2026, v1.21.0) · **Issues:** #108, F242–F244

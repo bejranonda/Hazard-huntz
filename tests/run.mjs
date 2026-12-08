@@ -15,6 +15,7 @@ import { setModes, setGuides, propFor, modeList, codeOf, idOfCode, seasonalMode,
 import { bookPool, correctIds, mergeLearned, topicProgress, completedTopics } from '../public/js/collection.js';
 import { kitPlan, kitScore, kitMissing, fridgePlan, fridgeFoods, medDays, airLevel, airAdvice, airCheck, readNumber, maskAdvice, hotAdvice, waterDays, tankDose, bagList, safeMessage } from '../public/js/kitplan.js';
 import { wrapText } from '../public/js/cards.js';
+import { houseFingerprints, houseChanges, HOUSES_FILE } from '../tools/houses.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const load = (f) => JSON.parse(fs.readFileSync(path.join(ROOT, 'public/content', `${f}.json`), 'utf8'));
@@ -76,6 +77,15 @@ test('a lesson with a start date leaves every daily house before it exactly as i
     // the safety book counts it from that date only
     assert.ok(!bookPool(C, before.at(-1) || '20260101')[item.mode].includes(item) && bookPool(C, from)[item.mode].includes(item), `${item.id}: the book's count`);
   }
+});
+
+// v1.22.0: no daily house changes by accident. tests/houses.json holds a fingerprint of every mode's
+// houses per month; a change to lessons, decoys or slots that moves a house fails here and names the months.
+test('daily houses are the recorded ones in every mode (run `npm run houses -- --write` only after a change you meant)', () => {
+  const recorded = JSON.parse(fs.readFileSync(HOUSES_FILE, 'utf8')).modes;
+  const changes = houseChanges(recorded, houseFingerprints(C));
+  assert.deepEqual(changes, [], `daily houses changed: ${changes.join('; ')}`);
+  setModes(C.config.modes);
 });
 
 for (const mode of C.config.modes.map((m) => m.id)) {
@@ -406,6 +416,25 @@ test('the advice file ภัยรอบบ้าน reads keeps its shape and i
   for (const x of [...kit.flood.levels.flatMap((l) => l.all), ...d, kit.flood.flash]) {
     assert.ok(!/(ตลิ่ง|คันกั้นน้ำ|พนังกั้นน้ำ|กำแพงกั้นน้ำ).{0,20}(เอาอยู่|รับได้|รับไหว|ไม่ล้น|กั้นได้|ปลอดภัย)|banks? (will )?hold|levee|dyke|flood ?wall/i.test(`${x.th} ${x.en}`), x.th);
   }
+});
+
+test('the start screen loads a lesson index that matches items.json; the full lessons come before a round (v1.22.0)', () => {
+  const KEYS = ['id', 'mode', 'room', 'topic', 'sprite', 'name', 'tip', 'from', 'disabled'];
+  const index = load('items-app').items;
+  assert.deepEqual(index.map((x) => x.id), items.items.map((x) => x.id), 'every lesson, in the same order');
+  for (const [i, it] of items.items.entries()) {
+    assert.deepEqual(index[i], Object.fromEntries(KEYS.filter((k) => it[k] != null).map((k) => [k, it[k]])), it.id);
+    for (const k of ['choices', 'why', 'sources', 'context']) assert.equal(index[i][k], undefined, `${it.id}: no ${k} in the index`);
+  }
+  // The safety book counts the same lessons from the index as from the full file.
+  const count = (list) => Object.values(bookPool({ ...C, items: list }, '20261209')).flat().length;
+  assert.equal(count(index), count(items.items));
+  const contentJs = fs.readFileSync(new URL('../public/js/content.js', import.meta.url), 'utf8');
+  assert.match(contentJs, /'items-app'/);
+  assert.doesNotMatch(contentJs, /'items',/, 'the start screen no longer loads the full file');
+  assert.match(contentJs, /export function loadLessons\(\)/);
+  const mainJs = fs.readFileSync(new URL('../public/js/main.js', import.meta.url), 'utf8');
+  assert.match(mainJs, /async function startRound\(\) \{[\s\S]{0,400}await loadLessons\(\)/, 'a round waits for the lessons');
 });
 
 test('the app loads the sources without their notes, and the copy matches (N18, v1.15.0)', () => {

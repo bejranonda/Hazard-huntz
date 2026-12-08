@@ -311,6 +311,7 @@
 ## Mode selection
 
 - Since v1.9.0 the mode cards sit below the hub and "🎮 หรือเล่นเกม 60 วิ จำง่ายกว่าอ่าน"; on 320 × 460 and 360 × 640 the recommended card is below the first screen, by design ([KNOWN_ISSUES #61](KNOWN_ISSUES.md#61-the-game-card-is-below-the-first-screen-on-small-phones)).
+- **Since v1.22.0 the start screen shows one game:** the recommended card, and under it a row, "🎮 ดูเกมอื่นอีก 7 เกม", that opens the other cards and remembers the choice on the device. The app is tools first; eight cards had become its largest block.
 - One button per mode, built from the registry (`config.json → modes`). The recommended one is a big card on top with a "แนะนำช่วงนี้" badge; the others are compact cards (icon over name) in one row, four of them since v1.7.0, since v1.19.0 five in two rows (3 + 2), since v1.20.0 six (3 + 3), and since v1.21.0 seven in rows of three with the last one centred (3 + 3 + 1; two to a row at very large text). Their names shrink with the screen (`clamp(12px, 3.9vw, 16px)`), so every Thai name stays on one line at 320 px; English names wrap to two lines. The gecko's line, prop and the featured topic change to match.
 - **What is recommended** comes from one pure function, `recommend()` in `modes.js` (v1.6.0; [KNOWLEDGE §25.2](KNOWLEDGE.md#252-what-the-start-screen-recommends)), in this order:
   1. a `?mode=` link (`/?mode=dust`): that mode, with its own topic featured

@@ -659,3 +659,12 @@ The owner asked to "suggest, then validate and make it finish" the Thai read of 
 6. **Run the sheet check after the length test:** rule 75 (wrong answers as long as the right one) and rule 111 (the sheet fits at large text) pull against each other; when both bind, shorten the context and the name, not an answer. Measure the room, not only the overflow: pad the sheet with a tall block to read its tallest height, subtract the content's height, and keep at least a line (about 30 px) on a new sheet, because another machine's Chromium may wrap one line more (F236).
 7. **Check every decoy against the mode's story** (v1.20.0): a thing that is safe to leave in one hazard can be the lesson in another (a potted plant in a storm; in a quake, anything high up or hung on a wall, v1.21.0). When the sources disagree on *when* to act, teach what they agree on and give no timing (`q-lift`, v1.21.0).
 8. **Leave the season to the owner** when it means choosing between hazards: ship the mode reachable by its button, its link and the alert, and write down the options (#106); the owner chose heat for April in v1.19.1.
+
+## 53. When asked "anything to improve?", measure before answering (v1.22.0)
+
+1. **Look where nobody had looked:** the question came with a release waiting to be pushed; the English start screen at large text had not been opened, and it was wrong (F244). Check the newest work in the cases you skipped before listing ideas.
+2. **Bring numbers to each suggestion:** 8 of 106 phone rows filled, 26,000 words in HANDOFF, 75 of 301 KB for lessons a tools-first visitor never needs. A suggestion with its number can be weighed; one without is an opinion.
+3. **Say which ones are the owner's:** a design call (how many games the first page shows) and a tidy of documents the owner asked to keep whole are asked first, even when the fix is ready.
+4. **Turn every hand check you relied on into a test** before adding anything else: the house comparison and the room on a sheet lived in a scratch folder for three releases.
+5. **Measuring finds more:** the room check, once written for all sheets, showed seven older ones 4–9 px from scrolling (F245).
+

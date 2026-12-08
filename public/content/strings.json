@@ -19,6 +19,8 @@
     "modeDustDesc": "ปิดบ้านสู้ฝุ่น ดูแลกลุ่มเสี่ยง",
     "modeFireDesc": "กันไฟไหม้ในบ้าน รู้วิธีหนีควัน",
     "recommended": "แนะนำช่วงนี้",
+    "modesMore": "🎮 ดูเกมอื่นอีก {n} เกม",
+    "modesLess": "ซ่อนเกมอื่น",
     "checklists": "เช็กลิสต์ 10 ข้อ",
     "helplines": "เบอร์ช่วยเหลือ",
     "forecastShort": "เช็กระดับน้ำ",
@@ -539,6 +541,8 @@
     "modeDustDesc": "Shut out the dust, protect those at risk",
     "modeFireDesc": "Prevent fires, know how to escape smoke",
     "recommended": "Best right now",
+    "modesMore": "🎮 See {n} more games",
+    "modesLess": "Hide the other games",
     "checklists": "10-step checklists",
     "helplines": "Helplines",
     "forecastShort": "Water levels",
@@ -1128,7 +1132,7 @@
   },
   "seo": {
     "_readme": "ข้อความสำหรับหน้าสรุปความรู้ /learn, /llms.txt และข้อมูลโครงสร้าง (JSON-LD) ที่ tools/build.mjs สร้างให้ ไม่แสดงในเกม {n} = จำนวนข้อ updated = วันที่แก้เนื้อหาล่าสุด (YYYY-MM-DD) แก้เมื่อแก้ items.json",
-    "updated": "2026-12-08",
+    "updated": "2026-12-09",
     "th": {
       "learnTitle": "เตรียมบ้านให้รอดทุกภัย: {n} บทเรียน และต้องทำอะไรเมื่อเกิดภัย · บ้านรอดไหม?",
       "learnDesc": "สรุปทุกบทเรียนจากเกมบ้านรอดไหม? และคู่มือต้องทำอะไรเมื่อน้ำท่วม น้ำป่า พายุ แผ่นดินไหว ไฟไหม้ ไฟดับ อากาศร้อน และฝุ่น อ้างอิงคำแนะนำจากหน่วยงาน พร้อมที่มาและเบอร์ช่วยเหลือ",

@@ -5,7 +5,7 @@
       "id": "p-docs", "mode": "prepare", "room": "living", "critical": true,
       "sprite": "docs", "doneSprite": "docs-done", "size": [58, 46], "slots": ["table", "seat", "floor"],
       "name": { "th": "เอกสารสำคัญ", "en": "Important documents" },
-      "context": { "th": "บัตรประชาชน ทะเบียนบ้าน โฉนด วางรวมกันอยู่ตรงนี้", "en": "ID card, house registration and land deed are all lying here" },
+      "context": { "th": "บัตรประชาชน ทะเบียนบ้าน โฉนด วางรวมกันอยู่ตรงนี้", "en": "ID cards and the land deed lie loose here" },
       "choices": [
         { "kind": "pack", "correct": true, "label": { "th": "ใส่ถุงกันน้ำ แล้วเก็บรวมกับกระเป๋าฉุกเฉิน", "en": "Seal them in a waterproof bag and keep it with the emergency bag" } },
         { "kind": "up", "label": { "th": "วางไว้บนตู้สูงๆ ไม่ต้องห่อ น้ำคงขึ้นไม่ถึง", "en": "Put them unwrapped on a tall cabinet; water won't reach up there" }, "feedback": { "th": "ที่สูงช่วยได้ แต่ถ้าต้องอพยพกะทันหัน เอกสารจะไม่ได้ติดตัวไปด้วย ใส่ถุงกันน้ำแล้วเก็บรวมกับกระเป๋าฉุกเฉินชัวร์กว่า", "en": "Height helps, but if you have to leave in a hurry they stay behind. Seal them and keep them in the emergency bag." } },
@@ -88,11 +88,11 @@
       "id": "p-plan", "mode": "prepare", "room": "living",
       "sprite": "plan", "size": [54, 60], "slots": ["board"],
       "name": { "th": "แผนดูแลคุณยาย", "en": "Grandma's care plan" },
-      "context": { "th": "คุณยายเดินไม่สะดวก ต้องกินยาทุกวัน", "en": "Grandma walks with difficulty and takes daily medicine" },
+      "context": { "th": "คุณยายเดินไม่สะดวก ต้องกินยาทุกวัน", "en": "She walks slowly and takes daily medicine" },
       "choices": [
         { "kind": "pack", "correct": true, "label": { "th": "พาคุณยายไปที่ปลอดภัยแต่เนิ่นๆ พร้อมยาและอุปกรณ์", "en": "Move grandma somewhere safe early, with her medicine and aids" } },
-        { "kind": "leave", "label": { "th": "รอดูก่อน คุณยายจะได้ไม่เหนื่อยฟรี น้ำเข้าบ้านค่อยย้าย", "en": "Wait and see; why tire her out for nothing? Move her if water comes in" }, "feedback": { "th": "พอน้ำมาแล้ว การย้ายผู้สูงอายุหรือผู้ป่วยติดเตียงจะยากและเสี่ยงกว่ามาก ย้ายตั้งแต่ตอนนี้ปลอดภัยกว่า", "en": "Moving an older or bedridden person is much harder and riskier once water arrives. Do it now." } },
-        { "kind": "leave", "label": { "th": "ให้คุณยายเฝ้าบ้านแป๊บ ลูกหลานไปย้ายรถก่อน เดี๋ยวกลับมา", "en": "Leave grandma minding the house while you move the car, then come back" }, "feedback": { "th": "ผู้สูงอายุควรได้รับความช่วยเหลือก่อน อย่าปล่อยไว้ลำพัง พาไปที่ปลอดภัยพร้อมยาประจำตัวก่อน แล้วค่อยจัดการของอื่น", "en": "Older people come first; don't leave her alone. Get her and her medicine to safety, then do the rest." } }
+        { "kind": "leave", "label": { "th": "รอดูก่อน คุณยายจะได้ไม่เหนื่อยฟรี น้ำเข้าบ้านค่อยย้าย", "en": "Wait and see; why tire her out? Move her if the water comes" }, "feedback": { "th": "พอน้ำมาแล้ว การย้ายผู้สูงอายุหรือผู้ป่วยติดเตียงจะยากและเสี่ยงกว่ามาก ย้ายตั้งแต่ตอนนี้ปลอดภัยกว่า", "en": "Moving an older or bedridden person is much harder and riskier once water arrives. Do it now." } },
+        { "kind": "leave", "label": { "th": "ให้คุณยายเฝ้าบ้านแป๊บ ลูกหลานไปย้ายรถก่อน เดี๋ยวกลับมา", "en": "Leave grandma minding the house while you go and move the car" }, "feedback": { "th": "ผู้สูงอายุควรได้รับความช่วยเหลือก่อน อย่าปล่อยไว้ลำพัง พาไปที่ปลอดภัยพร้อมยาประจำตัวก่อน แล้วค่อยจัดการของอื่น", "en": "Older people come first; don't leave her alone. Get her and her medicine to safety, then do the rest." } }
       ],
       "tip": { "th": "พาผู้สูงอายุ ผู้ป่วยติดเตียง ไปที่ปลอดภัยก่อนน้ำมา พร้อมยาและอุปกรณ์", "en": "Move older and bedridden family members to safety early, with medicine and aids." },
       "why": { "th": "ปภ. ให้ช่วยเหลือเด็กและผู้สูงอายุก่อนเมื่อต้องอพยพ กรมอนามัยแนะให้เตรียมยาที่ใช้ประจำและอุปกรณ์ช่วยพยุงตัวให้พร้อม ผู้ป่วยติดเตียงที่ต้องใช้ไฟฟ้า กฟภ. ให้ย้ายไปที่ปลอดภัย เวลาโทรขอความช่วยเหลือ บอกเจ้าหน้าที่ด้วยว่ามีผู้สูงอายุหรือผู้ป่วยติดเตียง", "en": "DDPM says help children and older people first when evacuating. The Department of Health says keep regular medicine and mobility aids ready. PEA says move bedridden patients who rely on electricity to safety. When calling for help, tell responders an older or bedridden person is there." },
@@ -135,7 +135,7 @@
       "context": { "th": "กรง สายจูง ชามอาหารของน้องๆ ยังไม่ได้เตรียม", "en": "The pets' carrier, leash and food aren't ready" },
       "choices": [
         { "kind": "pack", "correct": true, "label": { "th": "เตรียมกรงหรือสายจูง ปลอกคอป้ายชื่อ อาหาร แล้วพาน้องไปด้วย", "en": "Pack a carrier or leash, a name-tag collar and food, and take them with you" } },
-        { "kind": "leave", "label": { "th": "ล่ามไว้หน้าบ้านให้อยู่ที่เดิม พาคนไปก่อน เดี๋ยวกลับมารับ", "en": "Tie them up outside so they stay put, take the family first, then come back" }, "feedback": { "th": "สัตว์ที่ถูกล่ามไว้หนีน้ำไม่ได้ ปภ. แนะให้อพยพสัตว์เลี้ยงไปอยู่ในที่ปลอดภัยด้วยกัน", "en": "A tied-up pet can't escape rising water. DDPM says evacuate pets to safety with you." } },
+        { "kind": "leave", "label": { "th": "ล่ามไว้หน้าบ้านให้อยู่ที่เดิม พาคนไปก่อน เดี๋ยวกลับมารับ", "en": "Tie them up outside, take the family first, then come back" }, "feedback": { "th": "สัตว์ที่ถูกล่ามไว้หนีน้ำไม่ได้ ปภ. แนะให้อพยพสัตว์เลี้ยงไปอยู่ในที่ปลอดภัยด้วยกัน", "en": "A tied-up pet can't escape rising water. DDPM says evacuate pets to safety with you." } },
         { "kind": "leave", "label": { "th": "ปล่อยให้น้องหาที่หลบเอง สัตว์มีสัญชาตญาณเอาตัวรอดเก่งกว่าคน", "en": "Let them find their own shelter; animals' survival instincts beat ours" }, "feedback": { "th": "น้องอาจหลงหรือติดอยู่ในที่อันตราย พาไปด้วยพร้อมกรงและอาหารปลอดภัยกว่า", "en": "They can get lost or trapped. Take them with you, carrier and food included." } }
       ],
       "tip": { "th": "เตรียมกรง สายจูง ปลอกคอป้ายชื่อ อาหารสัตว์ไว้ แล้วพาน้องไปด้วยตอนอพยพ", "en": "Ready a carrier, leash, name-tag collar and food; take your pets when you go." },
@@ -192,7 +192,7 @@
       "choices": [
         { "kind": "off", "correct": true, "label": { "th": "ปิดวาล์วถังให้สนิท แล้วผูกยึดถังไว้กับที่มั่นคงในที่สูง", "en": "Close the valve tight and tie the cylinder to something sturdy up high" } },
         { "kind": "leave", "label": { "th": "เปิดวาล์วไว้ตามเดิม จะได้ทำกับข้าวให้ทุกคนในบ้านกินต่อได้", "en": "Leave the valve open as usual so you can keep cooking for everyone" }, "feedback": { "th": "ถ้าน้ำท่วมถึง ถังอาจล้มหรือลอย สายแก๊สหลุดจนแก๊สรั่วได้ ปิดวาล์วไว้ก่อนปลอดภัยกว่า", "en": "Floodwater can tip or float the cylinder and pull the hose off. Close it now." } },
-        { "kind": "off", "label": { "th": "ปิดแค่ปุ่มที่เตาก็พอ แก๊สก็ไม่ไหลออกแล้ว ไม่ต้องไปยุ่งกับถัง", "en": "Just turn off the stove knob; gas stops there, no need to touch the cylinder" }, "feedback": { "th": "ปิดที่เตาอย่างเดียวไม่พอ ต้องปิดวาล์วที่หัวถังให้สนิทด้วย", "en": "The stove knob isn't enough; close the valve on the cylinder itself." } }
+        { "kind": "off", "label": { "th": "ปิดแค่ปุ่มที่เตาก็พอ แก๊สก็ไม่ไหลออกแล้ว ไม่ต้องไปยุ่งกับถัง", "en": "Just turn off the stove knob; no need to touch the cylinder" }, "feedback": { "th": "ปิดที่เตาอย่างเดียวไม่พอ ต้องปิดวาล์วที่หัวถังให้สนิทด้วย", "en": "The stove knob isn't enough; close the valve on the cylinder itself." } }
       ],
       "tip": { "th": "ปิดวาล์วถังแก๊สให้สนิท แล้วผูกยึดถังไว้กับที่มั่นคงในที่สูง กันล้มกันลอย", "en": "Close the gas valve tight and tie the cylinder up high so it can't tip or float." },
       "why": { "th": "กรมประชาสัมพันธ์แนะให้ปิดวาล์วถังแก๊สให้แน่นหนา และผูกยึดถังแก๊สไว้กับโครงสร้างบ้านที่มั่นคงในที่สูง ไม่ให้ถังล้มหรือลอยไปกับน้ำจนแก๊สรั่ว", "en": "The Government PR Department advises closing the cylinder valve tightly and tying the cylinder to a sturdy part of the house up high, so it can't tip or float away and leak." },
@@ -201,12 +201,12 @@
     {
       "id": "p-meds", "mode": "prepare", "room": "kitchen", "critical": true,
       "sprite": "meds", "doneAnim": "lift", "size": [52, 42], "slots": ["counter", "counter-sm", "floor"],
-      "name": { "th": "ยาประจำตัวและชุดปฐมพยาบาล", "en": "Medicines and first-aid kit" },
-      "context": { "th": "ยาความดันของพ่อเหลืออีกไม่กี่เม็ด", "en": "Dad's blood-pressure pills are nearly gone" },
+      "name": { "th": "ยาประจำตัวและชุดปฐมพยาบาล", "en": "Medicine and first aid" },
+      "context": { "th": "ยาความดันของพ่อเหลืออีกไม่กี่เม็ด", "en": "Dad's pills are nearly gone" },
       "choices": [
         { "kind": "pack", "correct": true, "label": { "th": "เตรียมยาประจำตัวให้พออย่างน้อย 7 วัน ใส่ถุงกันน้ำพร้อมชุดปฐมพยาบาล", "en": "Get at least 7 days of regular medicine; pack it waterproof with the first-aid kit" } },
-        { "kind": "leave", "label": { "th": "ยายังเหลืออีกตั้งหลายเม็ด หมดแล้วค่อยไปซื้อที่ร้านยาใกล้บ้าน", "en": "There are still plenty of pills left; buy more at the pharmacy when they run out" }, "feedback": { "th": "ช่วงน้ำท่วม ร้านยาและโรงพยาบาลอาจไปลำบาก เตรียมยาประจำตัวให้พอไว้ก่อน", "en": "Pharmacies and hospitals can be hard to reach in a flood. Get enough medicine now." } },
-        { "kind": "leave", "label": { "th": "วางไว้บนโต๊ะให้เห็นชัดๆ ไม่ลืมหรอก จะไปเมื่อไหร่ค่อยหยิบ", "en": "Leave them out on the table where you'll see them, and grab them when you go" }, "feedback": { "th": "ตอนวุ่นๆ อาจลืมหยิบ ใส่ถุงกันน้ำรวมกับกระเป๋าฉุกเฉินไว้เลย จะได้ติดตัวไปด้วย", "en": "In the rush you may forget. Pack them waterproof in the emergency bag now." } }
+        { "kind": "leave", "label": { "th": "ยายังเหลืออีกตั้งหลายเม็ด หมดแล้วค่อยไปซื้อที่ร้านยาใกล้บ้าน", "en": "Plenty of pills left; buy more at the pharmacy when they run out" }, "feedback": { "th": "ช่วงน้ำท่วม ร้านยาและโรงพยาบาลอาจไปลำบาก เตรียมยาประจำตัวให้พอไว้ก่อน", "en": "Pharmacies and hospitals can be hard to reach in a flood. Get enough medicine now." } },
+        { "kind": "leave", "label": { "th": "วางไว้บนโต๊ะให้เห็นชัดๆ ไม่ลืมหรอก จะไปเมื่อไหร่ค่อยหยิบ", "en": "Leave them on the table and grab them when you go" }, "feedback": { "th": "ตอนวุ่นๆ อาจลืมหยิบ ใส่ถุงกันน้ำรวมกับกระเป๋าฉุกเฉินไว้เลย จะได้ติดตัวไปด้วย", "en": "In the rush you may forget. Pack them waterproof in the emergency bag now." } }
       ],
       "tip": { "th": "เตรียมยาประจำตัวพออย่างน้อย 7 วัน ใส่ถุงกันน้ำรวมกับชุดปฐมพยาบาล", "en": "Pack at least 7 days of regular medicine, waterproofed, with a first-aid kit." },
       "why": { "th": "ชุดปฐมพยาบาลและยารักษาโรคประจำตัวเป็นหนึ่งใน 6 สิ่งจำเป็นในถุงยังชีพของ ปภ. กระทรวงสาธารณสุขแนะให้ผู้มีโรคประจำตัวเตรียมยาไว้อย่างน้อย 7 วัน", "en": "A first-aid kit and regular medicines are among DDPM's six emergency-bag essentials. The Ministry of Public Health advises people with chronic conditions to keep at least 7 days of medicine." },
@@ -220,7 +220,7 @@
       "context": { "th": "จดไว้บนตู้เย็น แต่ยังไม่มีใครเซฟในมือถือ", "en": "Written on the fridge, but nobody has saved them" },
       "choices": [
         { "kind": "pack", "correct": true, "label": { "th": "เซฟเบอร์ในมือถือทุกคน และจดใส่กระดาษเก็บในกระเป๋าฉุกเฉิน", "en": "Save them in everyone's phone and keep a paper copy in the emergency bag" } },
-        { "kind": "leave", "label": { "th": "ไม่ต้องเซฟให้รกเครื่อง ถึงเวลาค่อยเสิร์ชเอา แป๊บเดียวก็เจอ", "en": "No need to clutter the phones; search online when it happens, it takes seconds" }, "feedback": { "th": "ตอนฉุกเฉินเน็ตอาจหลุด แบตอาจน้อย มีเบอร์ไว้ในเครื่องและบนกระดาษ โทรได้ทันที", "en": "In an emergency the internet may drop and battery may be low. Have the numbers ready." } },
+        { "kind": "leave", "label": { "th": "ไม่ต้องเซฟให้รกเครื่อง ถึงเวลาค่อยเสิร์ชเอา แป๊บเดียวก็เจอ", "en": "No need to clutter the phones; search online when it happens" }, "feedback": { "th": "ตอนฉุกเฉินเน็ตอาจหลุด แบตอาจน้อย มีเบอร์ไว้ในเครื่องและบนกระดาษ โทรได้ทันที", "en": "In an emergency the internet may drop and battery may be low. Have the numbers ready." } },
         { "kind": "pack", "label": { "th": "เซฟไว้ในมือถือแม่เครื่องเดียวพอ ยังไงแม่ก็เป็นคนโทรอยู่แล้ว", "en": "Save them in Mum's phone only; she's the one who'd call anyway" }, "feedback": { "th": "ถ้าเครื่องนั้นแบตหมดหรือเปียกน้ำ จะไม่มีใครรู้เบอร์เลย เซฟให้ทุกคนและจดใส่กระดาษด้วย", "en": "If that phone dies or gets wet, nobody has the numbers. Save them for everyone, plus paper." } }
       ],
       "tip": { "th": "เซฟเบอร์ 1784 1669 และเบอร์การไฟฟ้าไว้ในมือถือทุกเครื่อง จดใส่กระดาษอีกชุด", "en": "Save 1784, 1669 and your electricity hotline on every phone, plus on paper." },
@@ -405,7 +405,7 @@
       "id": "r-stagnant", "mode": "return", "room": "front",
       "sprite": "stagnant", "doneSprite": "stagnant-done", "size": [96, 38], "slots": ["floor-big"],
       "name": { "th": "น้ำเน่าขังหน้าบ้าน", "en": "Stagnant water out front" },
-      "context": { "th": "น้ำขังดำส่งกลิ่น เพื่อนบ้านบอกให้โยน EM บอลลงไป", "en": "Dark, smelly water. A neighbour says to throw in EM balls" },
+      "context": { "th": "น้ำขังดำส่งกลิ่น เพื่อนบ้านบอกให้โยน EM บอลลงไป", "en": "Smelly. A neighbour says throw in EM balls" },
       "choices": [
         { "kind": "clear", "correct": true, "label": { "th": "เก็บขยะออก แล้วช่วยกันระบายน้ำ ให้น้ำได้ไหลเวียน", "en": "Clear the rubbish, then help drain it so the water can move" } },
         { "kind": "place", "label": { "th": "โยน EM บอลลงไปตามที่เพื่อนบ้านบอก แล้วรอให้น้ำใสเอง", "en": "Throw in EM balls as the neighbour says and wait for it to clear" }, "feedback": { "th": "นักวิชาการสิ่งแวดล้อมไม่แนะนำ EM บำบัดน้ำท่วมขัง จุลินทรีย์ใน EM ไม่ได้เพิ่มออกซิเจนให้น้ำ และส่วนผสมบางส่วนเป็นสารอินทรีย์ที่ทำให้น้ำสกปรกขึ้น", "en": "Environmental scientists don't recommend EM for stagnant floodwater. Its microbes add no oxygen, and part of it is organic matter that makes the water dirtier." } },
@@ -462,7 +462,7 @@
       "id": "r-sag", "mode": "return", "room": "living",
       "sprite": "sag", "doneSprite": "sag-done", "size": [112, 50], "slots": ["ceiling"],
       "name": { "th": "ฝ้าเพดานอุ้มน้ำ", "en": "Waterlogged ceiling" },
-      "context": { "th": "ฝ้ายิปซัมอุ้มน้ำจนย้อยลงมา มีน้ำหยด", "en": "The gypsum board is soaked, sagging and dripping" },
+      "context": { "th": "ฝ้ายิปซัมอุ้มน้ำจนย้อยลงมา มีน้ำหยด", "en": "The board is soaked, sagging and dripping" },
       "choices": [
         { "kind": "call", "correct": true, "label": { "th": "อย่ายืนใต้ฝ้า กันบริเวณไว้ แล้วให้ช่างมารื้อเปลี่ยน", "en": "Keep out from under it, cordon it off and get a builder to replace it" } },
         { "kind": "clear", "label": { "th": "เอาไม้แทงให้น้ำไหลออก ฝ้าจะได้เบาลงไม่หล่นลงมา", "en": "Poke it with a stick to drain the water so it's lighter and won't fall" }, "feedback": { "th": "ฝ้าที่อุ้มน้ำหนักมาก อาจหล่นลงมาทั้งแผ่น อย่ายืนข้างใต้ ให้ช่างจัดการ", "en": "A soaked board is heavy and can drop in one piece. Stay out from under it." } },
@@ -533,7 +533,7 @@
       "id": "r-cough", "mode": "return", "room": "living", "from": "2026-11-14",
       "sprite": "tissues", "doneAnim": "none", "size": [50, 40], "slots": ["table", "seat"],
       "name": {"th": "พ่อไอจามแต่ยังนั่งใกล้ทุกคน", "en": "Dad's cough at the dinner table"},
-      "context": {"th": "พ่อไอ จาม มีน้ำมูกมาสองวัน แต่ยังนั่งกินข้าวใกล้ลูกเล็กกับยาย", "en": "A cough and sneezes for two days, yet he eats next to the baby and Grandma"},
+      "context": {"th": "พ่อไอ จาม มีน้ำมูกมาสองวัน แต่ยังนั่งกินข้าวใกล้ลูกเล็กกับยาย", "en": "Two days of coughing, and he sits by the baby"},
       "choices": [
         { "kind": "gear", "correct": true, "label": {"th": "ใส่หน้ากากอนามัย ล้างมือบ่อย เลี่ยงอยู่ใกล้คนอื่นจนกว่าจะหาย", "en": "Wear a mask, wash hands often and keep away from others until better"} },
         { "kind": "leave", "label": {"th": "แค่หวัดธรรมดา นั่งกินด้วยกันได้ เดี๋ยวสองสามวันก็หายเอง", "en": "It's only a cold; eating together is fine, it'll pass in a few days"}, "feedback": {"th": "กรมควบคุมโรคแนะว่าถ้าป่วยให้เลี่ยงใกล้ชิดผู้อื่น และสวมหน้ากากอนามัยเมื่อไอจาม", "en": "The DDC says if you are ill, keep away from others and wear a mask when you cough or sneeze."} },
@@ -631,8 +631,8 @@
     {
       "id": "r-cupboard", "mode": "return", "room": "kitchen",
       "sprite": "cupsnake", "doneAnim": "none", "size": [64, 60], "slots": ["cupboard"],
-      "name": { "th": "ตู้ใต้ซิงก์", "en": "Cupboard under the sink" },
-      "context": { "th": "ประตูตู้แง้มอยู่ ข้างในมืดๆ มีหางอะไรโผล่มา", "en": "The door is ajar and something's tail pokes out of the dark" },
+      "name": { "th": "ตู้ใต้ซิงก์", "en": "Under the sink" },
+      "context": { "th": "ประตูตู้แง้มอยู่ ข้างในมืดๆ มีหางอะไรโผล่มา", "en": "The door's ajar and a tail pokes out" },
       "choices": [
         { "kind": "check", "correct": true, "label": { "th": "ถอยห่าง ส่องไฟฉาย ใช้ไม้ยาวเปิดดู ถ้าเป็นงูให้แจ้งเจ้าหน้าที่", "en": "Step back, shine a torch, open it with a long stick; if it's a snake, call for help" } },
         { "kind": "clear", "label": { "th": "ล้วงมือเข้าไปหยิบของออกมาเลย หางที่โผล่มานั่นคงเป็นแค่สายยาง", "en": "Reach in and grab your things out; that tail is probably just a hosepipe" }, "feedback": { "th": "มุมมืดในตู้คือที่หลบของงูและตะขาบหลังน้ำท่วม อย่าใช้มือเปล่า ส่องไฟและใช้ไม้เขี่ยดูก่อน", "en": "Dark cupboards are where snakes and centipedes hide after floods. Use a torch and a stick, not hands." } },
@@ -814,8 +814,8 @@
     {
       "id": "f-strip", "mode": "fire", "room": "living",
       "sprite": "stripchain", "doneSprite": "stripchain-done", "size": [76, 36], "slots": ["floor"],
-      "name": { "th": "ปลั๊กพ่วงต่อกันเป็นทอดๆ", "en": "Power strips plugged into each other" },
-      "context": { "th": "ปลั๊กพ่วงเสียบต่อกันสองอัน มีหม้อหุงข้าว เตารีด ไมโครเวฟ เสียบรวมกัน", "en": "Two strips chained together, with a rice cooker, iron and microwave all on them" },
+      "name": { "th": "ปลั๊กพ่วงต่อกันเป็นทอดๆ", "en": "Chained power strips" },
+      "context": { "th": "ปลั๊กพ่วงเสียบต่อกันสองอัน มีหม้อหุงข้าว เตารีด ไมโครเวฟ เสียบรวมกัน", "en": "A rice cooker, an iron and a microwave all run off them" },
       "choices": [
         { "kind": "off", "correct": true, "label": { "th": "ถอดออก ไม่พ่วงต่อกัน เครื่องกินไฟสูงไม่เสียบรวมกัน", "en": "Unchain them, and don't run high-power appliances together" } },
         { "kind": "leave", "label": { "th": "ใช้ต่อไปเหมือนเดิม เสียบแบบนี้มานาน ยังไม่เห็นมีอะไรไหม้", "en": "Keep using them; it's been like this for ages and nothing's burned" }, "feedback": { "th": "ไฟเกินขนาดสายทำให้ความร้อนสะสม กฟน. แนะไม่ให้เสียบปลั๊กพ่วงต่อกันเป็นทอดๆ", "en": "Too much current heats the cable. MEA says never chain power strips." } },

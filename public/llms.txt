@@ -134,7 +134,7 @@
 
 - **Things lying about in the yard** (ของวางเกะกะหน้าบ้าน): Put away anything the wind could blow about. ก่อนพายุมา เก็บของที่ลมพัดปลิวได้ให้มิดชิด [https://baanrodmai.autobahn.bot/learn#w-loose]
 - **A rotten branch over the house** (กิ่งไม้ใหญ่ผุ ยื่นมาชิดบ้าน): Trim the weak branch before storm season. ก่อนหน้าพายุ ตัดแต่งกิ่งไม้ใหญ่ใกล้บ้านที่ไม่แข็งแรง [https://baanrodmai.autobahn.bot/learn#w-tree]
-- **Thunder, and the kids are still playing football** (ฟ้าร้อง เด็กๆ ยังเตะบอลกลางสนาม): Call them indoors at once, into a sturdy building. ได้ยินฟ้าร้อง เข้าบ้านทันที ไม่หลบใต้ต้นไม้ใหญ่ [https://baanrodmai.autobahn.bot/learn#w-play]
+- **Thunder, and the kids keep playing football** (ฟ้าร้อง เด็กๆ ยังเตะบอลกลางสนาม): Call them indoors at once, into a sturdy building. ได้ยินฟ้าร้อง เข้าบ้านทันที ไม่หลบใต้ต้นไม้ใหญ่ [https://baanrodmai.autobahn.bot/learn#w-play]
 - **After the storm, a power line is down** (หลังพายุ สายไฟขาดห้อยหน้าบ้าน): Keep well away and call the power company: 1130 or 1129. สายไฟขาด เสาล้ม อยู่ห่าง 3–5 เมตร แจ้ง 1130 หรือ 1129 [https://baanrodmai.autobahn.bot/learn#w-wire]
 - **Lightning on the drive home** (ฟ้าคะนองระหว่างนั่งรถ): Stay in the car, windows shut, and don't touch the metal parts. ฟ้าคะนองระหว่างทาง อยู่ในรถ ปิดกระจกให้สนิท ไม่จับโลหะ [https://baanrodmai.autobahn.bot/learn#w-car]
 - **Windows wide open in the wind** (หน้าต่างเปิดอ้า ลมเริ่มแรง): Shut the doors and windows tight and stay indoors. ลมแรง ปิดประตูหน้าต่างให้มิดชิด และอยู่ห่างหน้าต่างกระจก [https://baanrodmai.autobahn.bot/learn#w-window]

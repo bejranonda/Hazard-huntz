@@ -1379,7 +1379,7 @@
     {
       "id": "w-play", "mode": "storm", "room": "front",
       "sprite": "ball", "doneAnim": "none", "size": [40, 40], "slots": ["floor"],
-      "name": {"th":"ฟ้าร้อง เด็กๆ ยังเตะบอลกลางสนาม", "en":"Thunder, and the kids are still playing football"},
+      "name": {"th":"ฟ้าร้อง เด็กๆ ยังเตะบอลกลางสนาม", "en":"Thunder, and the kids keep playing football"},
       "context": {"th":"ฟ้าเริ่มร้องครืนๆ แต่เด็กๆ ยังเล่นบอลกันอยู่ในสนามโล่งหน้าบ้าน", "en":"Thunder's rumbling, but the kids are still playing in the open field"},
       "choices": [
         { "kind": "home", "correct": true, "label": {"th":"เรียกเข้าบ้านทันที หลบในอาคารที่แข็งแรง", "en":"Call them indoors at once, into a sturdy building"} },

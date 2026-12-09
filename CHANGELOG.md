@@ -7,6 +7,7 @@ This project uses [semantic versioning](https://semver.org/). Each release is ta
 ### Changed
 
 - **The sheet-room smoke check names its three tightest sheets** in each language at 125 % text, so a machine that wraps a line differently from this one (GitHub's runner, F249) names the sheet to shorten instead of only a number. Here the English sheets keep 31 px (r-towel, a-app, s-generator) and the Thai 34 px (h-index); CI's last run measured 24 px in English, the threshold. No content changed.
+- **The English storm lesson `w-play` has a shorter heading:** "Thunder, and the kids keep playing football" (was "…are still playing football"). CI's runner, which wraps a line more than this machine, had left its sheet exactly the 24 px the room check asks for at 125 % text; the heading is now a line shorter there (F250). The Thai, the answers and the sources are unchanged, and no house moves.
 
 ## [1.22.0] — 2026-12-09
 

@@ -898,3 +898,9 @@ These are the lessons. The rules themselves live in [GUIDELINES.md](GUIDELINES.m
 - *And at once:* the same check, on its first run on GitHub's machine, found `h-stroke` 10 px from the edge there (F249). A measurement is true of the machine that made it; let every machine you have run it.
 - *Encoded in:* `tools/houses.mjs`, `tests/houses.json`, the smoke check "every choice sheet keeps a line of room", [GUIDELINES rules 111 and 116](GUIDELINES.md#8-rules-that-come-from-bugs-we-already-hit).
 
+**D43. A margin with no name can't be acted on.**
+
+- *What happened:* after F249 the room check passed on CI with "en 24 px" at 125 % text, exactly its threshold. It printed the least room but not the sheet, and here every English sheet had 31 px or more, so the sheet to shorten could not be found from this machine.
+- *Do this:* a check that measures a margin prints the item with the least margin, and the next few, beside the number. When another machine disagrees with yours, act on the item it names.
+- *Encoded in:* the smoke check's "closest at 125 %" list; it named `w-play` on its first CI run (F250). [GUIDELINES rule 111](GUIDELINES.md#8-rules-that-come-from-bugs-we-already-hit).
+

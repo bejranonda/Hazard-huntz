@@ -667,4 +667,5 @@ The owner asked to "suggest, then validate and make it finish" the Thai read of 
 3. **Say which ones are the owner's:** a design call (how many games the first page shows) and a tidy of documents the owner asked to keep whole are asked first, even when the fix is ready.
 4. **Turn every hand check you relied on into a test** before adding anything else: the house comparison and the room on a sheet lived in a scratch folder for three releases.
 5. **Measuring finds more:** the room check, once written for all sheets, showed seven older ones 4–9 px from scrolling (F245).
+6. **Make a check name what it measured:** CI reported "en 24 px", exactly the threshold, on a sheet that had 31 px or more here, so there was nothing to shorten without guessing. One small push taught the check to print its three tightest sheets; the next CI run named `w-play`, and one shortened English heading gave it a line (F250). A push to learn the name cost less than shortening several sheets at random.
 

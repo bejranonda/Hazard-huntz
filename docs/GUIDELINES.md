@@ -419,6 +419,7 @@ Each rule encodes a mistake that was made once. Details are under *Fixed* in [KN
     - If it still can't fit (150 % on 320 px), let it scroll with the next thing visibly cut at the edge, and write down the count instead of calling it fixed.
     - Since v1.19.0 (F236), a new choice sheet keeps at least a line of room (about 30 px) at 320 × 568 and 125 % text, measured as room left, not just as no overflow: CI's Chromium wraps one line more than the cloud machine's.
     - Since v1.22.0 (F245) the smoke test measures it: every choice sheet keeps 24 px or more in Thai and English at 100 % and 125 % text, and none scrolls at 125 %. When a sheet is tight, shorten its English name or scenario line first, then a wrong answer (keeping its reason); never the right answer.
+    - The check names its three tightest sheets in each language at 125 % ("closest at 125 %: …"). CI's run is the one that counts: GitHub's runner wraps a line more on some English sheets, so shorten the sheet CI names, even when it has room on your machine (F249, F250).
     - **One English name per thing:** the bag is the "emergency bag" (never "go-bag"); a unit test reads the content files.
 112. **A page that names a font loads it.** Since v1.18.3 (F227):
     - Every generated page gets app.css's `@font-face` rules (the build copies them; never a second copy by hand) and preloads the Thai regular face, as `index.html` does.

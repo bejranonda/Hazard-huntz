@@ -4,14 +4,9 @@ This project uses [semantic versioning](https://semver.org/). Each release is ta
 
 ## [Unreleased]
 
-### Changed
-
-- **The sheet-room smoke check names its three tightest sheets** in each language at 125 % text, so a machine that wraps a line differently from this one (GitHub's runner, F249) names the sheet to shorten instead of only a number. Here the English sheets keep 31 px (r-towel, a-app, s-generator) and the Thai 34 px (h-index); CI's last run measured 24 px in English, the threshold. No content changed.
-- **The English storm lesson `w-play` has a shorter heading:** "Thunder, and the kids keep playing football" (was "…are still playing football"). CI's runner, which wraps a line more than this machine, had left its sheet exactly the 24 px the room check asks for at 125 % text; the heading is now a line shorter there (F250). The Thai, the answers and the sources are unchanged, and no house moves.
-
 ## [1.22.0] — 2026-12-09
 
-**No new feature: the five improvements the owner approved** ("Continue all what will you suggest", 9 Dec 2026). No advice, number or source changed, and every mode's daily house and challenge link is the same. ([ROADMAP N49](docs/ROADMAP.md#n49-five-improvements-and-a-pause-on-new-modes-v1220), [KNOWN_ISSUES F245–F249](docs/KNOWN_ISSUES.md#in-v1220-9-dec-2026))
+**No new feature: the five improvements the owner approved** ("Continue all what will you suggest", 9 Dec 2026). No advice, number or source changed, and every mode's daily house and challenge link is the same. ([ROADMAP N49](docs/ROADMAP.md#n49-five-improvements-and-a-pause-on-new-modes-v1220), [KNOWN_ISSUES F245–F250](docs/KNOWN_ISSUES.md#in-v1220-9-dec-2026))
 
 ### Changed
 
@@ -30,12 +25,12 @@ This project uses [semantic versioning](https://semver.org/). Each release is ta
 
 - `npm test` 61 (+2: the recorded daily houses; the lesson index matches `items.json` and a round waits for the lessons).
 - `npm run smoke` 246 on 5 Dec 2026 and 10 Apr 2027, 244 on 18 Oct 2026 (+2 each: every choice sheet keeps 24 px or more of room in both languages at 100 % and 125 % text, measured as room left; a first visit shows one game and the row, a tap opens the rest, the choice is kept, at 125 % text in English too). The 125 % check no longer allows three English sheets to scroll: none does. The "guide with no game" checks skip cleanly should every guide get a game.
-- **After the push,** CI's run of the new room check found the English `h-stroke` sheet with 10 px at 125 % text on GitHub's runner (34 px here; nothing scrolled). One wrong answer was shortened and it has 58 px here (F249).
+- **After the push,** CI's run of the new room check found the English `h-stroke` sheet with 10 px at 125 % text on GitHub's runner (34 px here; nothing scrolled). One wrong answer was shortened and it has 58 px here (F249). The room check then learnt to name its three tightest sheets in each language at 125 % text, and CI's next run named the English storm lesson `w-play`, at exactly the 24 px the check asks for (51 px here). Its English heading is now "Thunder, and the kids keep playing football" (was "…are still playing football"), a line shorter at 125 % text, and CI's least English room is 31 px, the same as here (F250). The Thai, the answers and the sources of both lessons are unchanged, and no house moved.
 - Found on the way: with a minimum height, the box of game cards could be shrunk under its cards by the screen's column, and the card below covered the new row at 125 % text in English (F247); fixed before release.
 
 ### Docs
 
-- KNOWN_ISSUES F245–F249, #104 closed; GUIDELINES rules 111, 114 and 116, §10; ROADMAP N49; KNOWLEDGE §54; APPROACH §53; LESSONS C31, D42; test checklist row 107; 02-game-design; HISTORY (new), docs/11 (new); HANDOFF, README, AGENTS.
+- KNOWN_ISSUES F245–F250, #104 closed; GUIDELINES rules 111, 114 and 116, §10; ROADMAP N49; KNOWLEDGE §54; APPROACH §53; LESSONS C31, D42, D43; test checklist row 107; 02-game-design; HISTORY (new), docs/11 (new); HANDOFF, README, AGENTS.
 
 ## [1.21.0] — 2026-12-09
 

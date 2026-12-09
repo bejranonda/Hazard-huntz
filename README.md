@@ -79,6 +79,7 @@ Every tap teaches one real action with its source. Most come from Thai agencies 
   - highlights are colour-blind safe (blue / orange / grey, plus shapes)
   - nothing flashes
   - it respects reduced-motion settings
+  - every choice sheet keeps a line of room on a 320 px phone at normal and 125 % text, in Thai and English; the browser checks measure it on every push and name the three tightest sheets (v1.22.0)
 
 ## Quick start
 
@@ -86,6 +87,7 @@ Every tap teaches one real action with its source. Most come from Thai agencies 
 node tools/build.mjs                    # validate content, generate preview pages and the service worker
 npx wrangler@latest pages dev public    # http://localhost:8788
 npm test                                # game-rule tests (no browser)
+npm run houses                          # after changing lessons or slots: has any daily house moved?
 npm install && npm run smoke            # browser checks (needs Chromium; set CHROME_PATH if needed)
 npm run check:docs                      # after editing docs: every relative link and anchor resolves
 ```

@@ -1653,7 +1653,7 @@ try {
         const { spriteIcon } = await import('/js/icons.js');
         const C = await window.__brm.loadLessons();
         const S = C.strings[lang];
-        const out = { n: 0, scroll: [], worst: 0, font: 99, small: 0, x: true, tight: [], least: 999 };
+        const out = { n: 0, scroll: [], worst: 0, font: 99, small: 0, x: true, tight: [], least: 999, rooms: [] };
         const all = C.items.flatMap((it) => [it, ...(it.wet ? [{ ...it, ...it.wet, id: `${it.id}/wet` }] : [])]).filter((it) => it.choices);
         for (const it of all) {
           ui.openSheet(`<div class="item-head">${spriteIcon(it.sprite)}<div><h2 id="sheet-title">${it.name[lang]}</h2><p class="sub">${(it.context || {})[lang] || ''}</p></div></div>
@@ -1679,8 +1679,12 @@ try {
           const room = sheet.clientHeight - need;
           pad.remove();
           out.least = Math.min(out.least, room);
+          out.rooms.push([room, it.id]);
           if (room < 24) out.tight.push(`${it.id}:${room}`);
         }
+        // The three tightest sheets, named, so a CI machine that wraps one line more says which sheet to shorten.
+        out.closest = out.rooms.sort((p, q) => p[0] - q[0]).slice(0, 3).map(([room, id]) => `${id}:${room}`).join(' ');
+        delete out.rooms;
         return out;
       }, lang);
       await c2.ctx.close();
@@ -1689,7 +1693,7 @@ try {
     check('text at 125 %: every choice sheet at 320 x 568 keeps 20 px answers and none scrolls, Thai or English (v1.18.2; English too since v1.22.0)',
       big.th.n >= 80 && !big.th.scroll.length && !big.en.scroll.length && Object.values(big).every((x) => x.font >= 20 && !x.small && x.x), JSON.stringify(big));
     check('every choice sheet keeps a line of room (24 px or more) at 320 x 568, Thai and English, at 100 % and 125 % text (v1.22.0)',
-      [sized[16].th, sized[16].en, big.th, big.en].every((x) => x.n >= 80 && !x.tight.length), `least room: 100 % th ${sized[16].th.least} en ${sized[16].en.least}, 125 % th ${big.th.least} en ${big.en.least} px${[sized[16].th, sized[16].en, big.th, big.en].flatMap((x) => x.tight).length ? ` | tight: ${[sized[16].th, sized[16].en, big.th, big.en].flatMap((x) => x.tight).join(' ')}` : ''}`);
+      [sized[16].th, sized[16].en, big.th, big.en].every((x) => x.n >= 80 && !x.tight.length), `least room: 100 % th ${sized[16].th.least} en ${sized[16].en.least}, 125 % th ${big.th.least} en ${big.en.least} px (closest at 125 %: th ${big.th.closest}; en ${big.en.closest})${[sized[16].th, sized[16].en, big.th, big.en].flatMap((x) => x.tight).length ? ` | tight: ${[sized[16].th, sized[16].en, big.th, big.en].flatMap((x) => x.tight).join(' ')}` : ''}`);
     check('text at 100 %: no choice sheet scrolls at 320 x 568, Thai or English, every answer 44 px or more (v1.18.5)',
       sized[16].th.n >= 80 && !sized[16].th.scroll.length && !sized[16].en.scroll.length && Object.values(sized[16]).every((x) => !x.small && x.x), JSON.stringify(sized[16]));
   }

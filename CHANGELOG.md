@@ -4,6 +4,10 @@ This project uses [semantic versioning](https://semver.org/). Each release is ta
 
 ## [Unreleased]
 
+### Changed
+
+- **The sheet-room smoke check names its three tightest sheets** in each language at 125 % text, so a machine that wraps a line differently from this one (GitHub's runner, F249) names the sheet to shorten instead of only a number. Here the English sheets keep 31 px (r-towel, a-app, s-generator) and the Thai 34 px (h-index); CI's last run measured 24 px in English, the threshold. No content changed.
+
 ## [1.22.0] — 2026-12-09
 
 **No new feature: the five improvements the owner approved** ("Continue all what will you suggest", 9 Dec 2026). No advice, number or source changed, and every mode's daily house and challenge link is the same. ([ROADMAP N49](docs/ROADMAP.md#n49-five-improvements-and-a-pause-on-new-modes-v1220), [KNOWN_ISSUES F245–F249](docs/KNOWN_ISSUES.md#in-v1220-9-dec-2026))

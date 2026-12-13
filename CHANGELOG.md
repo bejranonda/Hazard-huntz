@@ -4,6 +4,10 @@ This project uses [semantic versioning](https://semver.org/). Each release is ta
 
 ## [Unreleased]
 
+### Changed
+
+- **ภัยรอบบ้าน's address is now https://riskaround.com** (`/en` in English; B41, [docs/10](docs/10-family.md)). ภัยรอบบ้าน moved on 4 Dec 2026 and asked for the new address at the next release; the old one, `risk.autobahn.bot`, still hands over to the same path, query and fragment. `config.json → riskAppUrl` changed and the build rewrote the start screen and every hazard, guide, tool and card page (nothing generated names the old address now). The smoke test's network stub for that link covers both hosts. No advice, number, level or lesson changed, no house moves, and no new request or script was added.
+
 ## [1.22.0] — 2026-12-09
 
 **No new feature: the five improvements the owner approved** ("Continue all what will you suggest", 9 Dec 2026). No advice, number or source changed, and every mode's daily house and challenge link is the same. ([ROADMAP N49](docs/ROADMAP.md#n49-five-improvements-and-a-pause-on-new-modes-v1220), [KNOWN_ISSUES F245–F250](docs/KNOWN_ISSUES.md#in-v1220-9-dec-2026))

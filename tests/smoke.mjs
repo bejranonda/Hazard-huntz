@@ -1534,7 +1534,7 @@ try {
     const NOW = /อีกระลอก|มาอีกแล้ว|น้ำลดแล้ว|is coming|is back|water's gone/i;
     for (const [lang, path0, want] of [['th', '/', RISK], ['en', '/en/', `${RISK}en`]]) {
       const { ctx, page } = await newPage({ width: 320, height: 568, ua: UA.line });
-      await ctx.route(/risk\.autobahn\.bot/, (r) => r.fulfill({ status: 200, body: 'ok' }));
+      await ctx.route(/riskaround\.com|risk\.autobahn\.bot/, (r) => r.fulfill({ status: 200, body: 'ok' }));
       await page.goto(`${BASE}${path0}`, { waitUntil: 'networkidle' });
       const st = await page.evaluate(() => {
         const a = document.querySelector('#risk-link');

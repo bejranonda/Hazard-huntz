@@ -279,7 +279,7 @@ See [02-game-design.md](02-game-design.md#version-2-combined-run-structured-not-
 
 ### 95. Live data for "around my home" isn't read yet
 
-**Status:** By design since v1.14.0 (1 Nov 2026): live data is the sister app ภัยรอบบ้าน's (Thai Risk, https://risk.autobahn.bot), which this app links from the start screen, every guide and the hazard pages ([GUIDELINES rule 100](GUIDELINES.md#8-rules-that-come-from-bugs-we-already-hit)). Nothing below is to be built here; it stays as the record of what was found.
+**Status:** By design since v1.14.0 (1 Nov 2026): live data is the sister app ภัยรอบบ้าน's (Thai Risk, https://riskaround.com), which this app links from the start screen, every guide and the hazard pages ([GUIDELINES rule 100](GUIDELINES.md#8-rules-that-come-from-bugs-we-already-hit)). Nothing below is to be built here; it stays as the record of what was found.
 
 The app shows no live situation: dust today, heat today and the fridge ask the reader for the colour, the level or the hours, and the alert card is set by hand. The owner asked whether the app could show PM2.5 from the user's position and tell "the situation around my home" for every hazard. The research ([docs/08-open-data.md](08-open-data.md), [ROADMAP N28](ROADMAP.md#n28-home-today-and-home-risk-proposed)) found the data published and machine-readable, but not yet usable as the app stands:
 

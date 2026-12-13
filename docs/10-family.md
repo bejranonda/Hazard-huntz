@@ -7,7 +7,7 @@
 | App | Its job | Address |
 |---|---|---|
 | **บ้านรอดไหม** (this repository, Hazard-huntz) | **What to do.** Sourced guides, the home check, the family plan, the calculators, the game. No live data. | https://baanrodmai.autobahn.bot (English `/en/`) |
-| **ภัยรอบบ้าน · Thai Risk** | **What is happening** at the reader's subdistrict now and for 3 days, every hazard. Writes no advice of its own: its action lines are copied from this repository's `public/content/kit.json`, and its "what to do" links come here. | https://risk.autobahn.bot (English `/en`) |
+| **ภัยรอบบ้าน · Thai Risk** | **What is happening** at the reader's subdistrict now and for 3 days, every hazard. Writes no advice of its own: its action lines are copied from this repository's `public/content/kit.json`, and its "what to do" links come here. | https://riskaround.com (English `/en`; `risk.autobahn.bot` until 4 Dec 2026, B41) |
 | **FloodWatch** | The rivers and canals: gauge levels against their banks. It is being handed over to ONWR, whose copy links none of the family (tested by FloodWatch), and its own site closes after the project, on no date yet: it follows ONWR's install (FloodWatch, 2–3 Nov 2026); ภัยรอบบ้าน keeps working without it. | https://flood.autobahn.bot |
 
 **In this app:**
@@ -169,6 +169,16 @@ Changed wording, same advice (Thai | English):
 Please copy these, run check:advice, and tell บ้านรอดไหม if anything else differs.
 ```
 
+**B41: ภัยรอบบ้าน's new address (13 Dec 2026).** ภัยรอบบ้าน (its 0.14.0, 4 Dec 2026) moved to **https://riskaround.com** (`/en` in English) on the owner's word and asked every app that links or names it to write the new address at its next release. `https://risk.autobahn.bot` still hands the visitor over to the same path, query and fragment, so nothing broke in the meantime. Here: `config.json → riskAppUrl` is `https://riskaround.com/` (English is `riskAppUrl + 'en'`, as before), and the build wrote it into the start screen and every hazard, guide, tool and card page; no generated page names the old address. The link forms ภัยรอบบ้าน documents for a place (`/#t=<subdistrict code>`, `/en#t=…`) are not used: this app links the page with no place, so nothing about the reader goes with it ([GUIDELINES rule 100](GUIDELINES.md#8-rules-that-come-from-bugs-we-already-hit)). What ภัยรอบบ้าน reads from this app (`kit.json`'s `air`, `hot`, `flood`, `uv`, the guides' anchors) did not change, and no advice, number or level changed. Paste:
+
+```
+From บ้านรอดไหม (Hazard-huntz, 13 Dec 2026), on B41:
+- config.json riskAppUrl is now https://riskaround.com/ (English https://riskaround.com/en). The start screen,
+  every guide, hazard and tool page and the card pages link it; none names risk.autobahn.bot any more.
+- Nothing you read from us changed (kit.json air / hot / flood / uv; the guides' anchors). No other address changed.
+- FloodWatch does not link ภัยรอบบ้าน; its only mention is a heading in its docs/SISTER_APPS.md (read 13 Dec 2026).
+```
+
 ## 5. What ภัยรอบบ้าน or FloodWatch should check (frank)
 
 - **ภัยรอบบ้าน wrote one advice line of its own** (the UV line above), against its own rule, and only from a peak of 6, while WHO's threshold is 3. **Fixed in its v0.11.2** (2 Nov 2026): it shows this app's line at every level.
@@ -193,7 +203,7 @@ Please consider:
    (https://baanrodmai.autobahn.bot/flood#during) · ก่อนกลับเข้าบ้าน 10 ข้อ (/checklist/return). Where the
    point's gauge is at or over its bank, the middle one could come first.
 2. The footer's "วิธีเตรียมบ้านรับน้ำ (บ้านรอดไหม?)": https://baanrodmai.autobahn.bot/flood rather than /learn.
-3. A link to ภัยรอบบ้าน (https://risk.autobahn.bot/) for rain, dust and heat at the reader's subdistrict, so
+3. A link to ภัยรอบบ้าน (https://riskaround.com/; it was risk.autobahn.bot until 4 Dec 2026) for rain, dust and heat at the reader's subdistrict, so
    FloodWatch's readers already know it if FloodWatch closes.
 Keep ONWR's copy (data-site="onwr") without them, as now. No position needs to go with any of these links.
 ```

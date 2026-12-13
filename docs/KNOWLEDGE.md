@@ -2592,12 +2592,12 @@ Built 1–2 Nov 2026 from the owner's brief ([ROADMAP N30](ROADMAP.md#n30-fit-wi
 | App | Says | Address |
 |---|---|---|
 | บ้านรอดไหม (this app) | what to do | https://baanrodmai.autobahn.bot |
-| ภัยรอบบ้าน (Thai Risk) | what is happening at the reader's subdistrict, now and for 3 days | https://risk.autobahn.bot (`/en`) |
+| ภัยรอบบ้าน (Thai Risk) | what is happening at the reader's subdistrict, now and for 3 days | https://riskaround.com (`/en`; `risk.autobahn.bot` until 4 Dec 2026) |
 | FloodWatch | rivers and canals against their banks | https://flood.autobahn.bot |
 
 ### 37.2 What changed here
 
-- **`config.json`:** `rainWarningActive` and `rainWarningUntil` removed (the build fails if they return); `riskAppUrl` added (`https://risk.autobahn.bot/`; English is `riskAppUrl + 'en'`); the expired alert cleared, and an alert now needs `source` (an https link); `keepTogether` gains "ภัยรอบบ้าน".
+- **`config.json`:** `rainWarningActive` and `rainWarningUntil` removed (the build fails if they return); `riskAppUrl` added (`https://risk.autobahn.bot/`, since 13 Dec 2026 `https://riskaround.com/`, B41; English is `riskAppUrl + 'en'`); the expired alert cleared, and an alert now needs `source` (an https link); `keepTogether` gains "ภัยรอบบ้าน".
 - **`modes.js`:** `seasonalMode()` takes the first mode whose `months` include the month, flood modes included (ก่อนน้ำมา May–November); `recommend()` puts ก่อนน้ำมา first early only on a live answer (`forecastStatusUrl`, not set) and never on a switch; `why` is `link`, `live` or `season`.
 - **The links:** `riskUrl()` in `content.js` (the reader's language); `#risk-link` on the start screen (static in `index.html`, its address written by the build for both languages and set again by `renderStart()` on a language switch); `#cl-risk` in every guide sheet, before `#cl-forecast` (FloodWatch, now a secondary button); `#btn-risk` on the result screen; `#help-risk` in the help sheet; `riskLine()` in the build on the eight hazard pages and on `/air`, `/hot` and `/mask`. None carries a place, a position or an event. Style `.risk-link`: the hub's teal (`#BFE0DD` / `#EAF6F5`), at least 52 px tall.
 - **The gecko's lines** (`heroPrepare`, `heroReturn`, `heroDust`) claim nothing about this week ([KNOWN_ISSUES #98](KNOWN_ISSUES.md#98-the-geckos-lines-and-the-ภัยรอบบ้าน-link-are-drafts-in-the-owners-name)); FloodWatch's labels say "rivers and canals" (`forecastLong`, `forecastIcon` 🌊).

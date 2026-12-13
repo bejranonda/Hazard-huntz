@@ -653,7 +653,7 @@ Don't wire this app to live conditions: since v1.14.0 what is happening now is �
 
 ### A regional posting calendar (v1.17.1)
 
-The months are when past seasons hit, from the audience research's sources ([07-audience §8, point 9](07-audience.md#8-design-and-content-implications-in-priority-order): S30, S31, S33, S41, S42, S43), not a forecast. Beside every post, link ภัยรอบบ้าน (https://risk.autobahn.bot) for what is happening at the reader's subdistrict now. The start screen's own calendar is national and editorial (`config.json → modes[].months`: ก่อนน้ำมา May–November, dust December–March, fire April; [KNOWN_ISSUES #47](KNOWN_ISSUES.md#47-the-season-calendar-is-editorial)), so a regional post links its page directly.
+The months are when past seasons hit, from the audience research's sources ([07-audience §8, point 9](07-audience.md#8-design-and-content-implications-in-priority-order): S30, S31, S33, S41, S42, S43), not a forecast. Beside every post, link ภัยรอบบ้าน (https://riskaround.com) for what is happening at the reader's subdistrict now. The start screen's own calendar is national and editorial (`config.json → modes[].months`: ก่อนน้ำมา May–November, dust December–March, fire April; [KNOWN_ISSUES #47](KNOWN_ISSUES.md#47-the-season-calendar-is-editorial)), so a regional post links its page directly.
 
 | Months | Where | What to post | Link | Number to put first (helplines.json) |
 |---|---|---|---|---|

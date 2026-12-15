@@ -669,3 +669,10 @@ The owner asked to "suggest, then validate and make it finish" the Thai read of 
 5. **Measuring finds more:** the room check, once written for all sheets, showed seven older ones 4–9 px from scrolling (F245).
 6. **Make a check name what it measured:** CI reported "en 24 px", exactly the threshold, on a sheet that had 31 px or more here, so there was nothing to shorten without guessing. One small push taught the check to print its three tightest sheets; the next CI run named `w-play`, and one shortened English heading gave it a line (F250). A push to learn the name cost less than shortening several sheets at random.
 
+## 54. Make a slow check faster without checking less (v1.22.1)
+
+1. **Measure where the time goes first.** One date of the smoke test alone took 346 s; three at once took 366 s on 4 cores. The test waits far more than it computes, so the dates could share the machine.
+2. **Prefer the change that keeps every check.** The earlier idea, a "season only" run for the second and third date, needed each of 246 checks tagged as date-bound or not, and a wrong tag would drop a check without a sound. Running the dates at once keeps all of them.
+3. **Read the output, not only the exit code.** The first two runs at once "passed", and one report had lost its last lines (F251). A runner that counts passes must count a missing summary as a failure, and the fix belongs in the test, where the output is written.
+4. **Keep the slow way available:** `--serial` for a smaller machine, and the plain `npm run smoke` with `SMOKE_DATE` for one date.
+

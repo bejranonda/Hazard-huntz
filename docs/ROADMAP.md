@@ -706,12 +706,19 @@ What to do next, as task cards. Each card says who can do it, why it matters, th
 - **Not done then:** #104 (English choice sheets at 125 %, "go-bag" in the lessons, the gas lesson's carousel "why"): done in v1.18.2 ([N41](#n41-what-visitor-audit-6-left-v1182)).
 - **Done when:** the checks pass, it is live, and row 98 (the print pack from LINE, heat today at the phone's largest text) is filled ([L6](#l6-real-phone-test-matrix)).
 
+### N50. The sister app's new address, and three dates at once (v1.22.1)
+
+- **Who:** AI-ready (ภัยรอบบ้าน's B41, pasted by the owner, 13 Dec 2026; "Continue all for me", 15 Dec 2026) · **Status:** Done (15 Dec 2026, v1.22.1) · **Issues:** F251
+- **What:** (1) ภัยรอบบ้าน moved to https://riskaround.com on 4 Dec 2026 and asked for the new address at the next release: `config.json → riskAppUrl` changed, the build rewrote every page that links it, and [docs/10](10-family.md) records it with a paste for ภัยรอบบ้าน. FloodWatch recorded B41 in its own repository the same day (its `docs/SISTER_APPS.md`, commit 6f05305); nothing there links the page. (2) `npm run smoke:seasons` runs the smoke test on its three dates at once, in place of N49's "season only" idea: every check still runs on every date. (3) The smoke report no longer loses its end when read through a slow pipe (F251).
+- **How it was checked:** the build clean; 61 unit tests; the smoke test on three dates, one after another (244, 246, 246) and then at once three times (the third with the F251 fix: every report whole); one date alone timed at 346 s against 366 s for all three at once; live: the start screen's link in Thai and English, and no page naming the old address.
+- **Done when:** the checks pass and it is live; row 91 of the phone matrix (arriving from ภัยรอบบ้าน) is run on the new address.
+
 ### N49. Five improvements and a pause on new modes (v1.22.0)
 
 - **Who:** AI-ready ("Anything to improve?" and "Continue all what will you suggest", 9 Dec 2026) · **Status:** Done (9 Dec 2026, v1.22.0) · **Issues:** F245–F250, #104 closed
 - **What:** (1) [docs/11-owner-hour.md](11-owner-hour.md): the owner's next hour on one page. (2) Hand checks made permanent: `npm run houses` with `tests/houses.json`, and the room of every choice sheet in the smoke test. (3) The start screen shows the season's game and one row that opens the other seven; **no new game mode without the owner's word**. (4) The history moved out of AGENTS and HANDOFF into [HISTORY.md](../HISTORY.md), word for word. (5) The start screen loads an index of the lessons; the full lessons come in the background and before a round (241 KB, was 301 KB).
 - **How it was checked:** the build clean; 61 unit tests; `npm run houses` unchanged; smoke on three dates; all 113 choice sheets measured in both languages at 100 % and 125 %; probes of a slow and a failed lesson load; screenshots of the row closed and open at 320 px in Thai and English at 100 %, 125 % and 150 % text. After the push, CI found two English sheets tighter on its machine than here (`h-stroke` and `w-play`, F249 and F250); both were shortened, and the room check now names its three tightest sheets in each language. CI's least room is now the same as here (31 px in English at 125 %).
-- **Not done, on purpose:** the smoke test still runs every check on each of its three dates (about 5 minutes each); only a dozen checks depend on the date, so a "season only" run for the second and third date would save ten minutes a release. Left for a quiet day.
+- **Not done, on purpose:** the smoke test still runs every check on each of its three dates (about 5 minutes each); only a dozen checks depend on the date, so a "season only" run for the second and third date would save ten minutes a release. Left for a quiet day. **Done another way in v1.22.1** ([N50](#n50-the-sister-apps-new-address-and-three-dates-at-once-v1221)): the three dates run at once, every check on every date, in about 6 minutes.
 - **Done when:** the checks pass, it is live, row 107 is filled, and the owner has had the hour.
 
 ### N48. A game mode for earthquakes (v1.21.0)

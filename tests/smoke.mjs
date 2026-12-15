@@ -1841,10 +1841,8 @@ try {
   server.close();
 }
 
-let failed = 0;
-for (const r of results) {
-  if (!r.ok) failed++;
-  console.log(`${r.ok ? '✓' : '✗'} ${r.name}${r.detail ? `  (${r.detail})` : ''}`);
-}
-console.log(`\n${results.length - failed} passed, ${failed} failed`);
-process.exit(failed ? 1 : 0);
+const failed = results.filter((r) => !r.ok).length;
+const report = results.map((r) => `${r.ok ? '✓' : '✗'} ${r.name}${r.detail ? `  (${r.detail})` : ''}`).join('\n');
+// One write, and exit once it is flushed: process.exit() straight after console.log dropped the end of the
+// report when stdout was a pipe that its reader drained slowly (three runs at once, v1.22.1).
+process.stdout.write(`${report}\n\n${results.length - failed} passed, ${failed} failed\n`, () => process.exit(failed ? 1 : 0));

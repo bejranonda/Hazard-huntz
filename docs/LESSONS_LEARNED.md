@@ -904,3 +904,9 @@ These are the lessons. The rules themselves live in [GUIDELINES.md](GUIDELINES.m
 - *Do this:* a check that measures a margin prints the item with the least margin, and the next few, beside the number. When another machine disagrees with yours, act on the item it names.
 - *Encoded in:* the smoke check's "closest at 125 %" list; it named `w-play` on its first CI run (F250). [GUIDELINES rule 111](GUIDELINES.md#8-rules-that-come-from-bugs-we-already-hit).
 
+**D44. `process.exit()` straight after printing can cut the output short.**
+
+- *What happened:* the smoke test printed a line per check and then called `process.exit()`. Read by a terminal or by CI that was fine; read through a pipe by a runner that had three tests feeding it at once, one test's report stopped partway, without its "passed, failed" line, while its exit code said all was well (F251).
+- *Do this:* in a script whose output something else reads, write the report in one go and exit in the write's callback (or set `process.exitCode` and let the process end). In the reader, treat a missing summary as a failure, never as a pass.
+- *Encoded in:* the end of `tests/smoke.mjs`; `tools/smoke-seasons.mjs` (a date with no count fails); [GUIDELINES §6](GUIDELINES.md#6-testing).
+

@@ -1197,6 +1197,12 @@ Visitor audit 4 (21 Oct 2026) found, and a headless check confirmed, that the fi
 
 ## Fixed
 
+### In v1.22.1 (15 Dec 2026)
+
+| # | Problem | Fix |
+|---|---|---|
+| F251 | **The smoke test's report could end early when read through a slow pipe.** `tests/smoke.mjs` printed one line per check and then called `process.exit()`; with the three dates running at once into one reader (`npm run smoke:seasons`), the 18 Oct run exited with code 0 but its output stopped after the mask checks, with no "244 passed, 0 failed". Found on the runner's first two tries, never seen on CI or in a terminal; it never hid a failure, since the exit code was right | The report is one `process.stdout.write`, and the test exits in its callback, once the text is flushed. The runner counts a date with no summary as failed. Three runs at once since: 244, 246 and 246 passed, every report whole |
+
 ### In v1.22.0 (9 Dec 2026)
 
 | # | Problem | Fix |

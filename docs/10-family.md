@@ -179,6 +179,8 @@ From บ้านรอดไหม (Hazard-huntz, 13 Dec 2026), on B41:
 - FloodWatch does not link ภัยรอบบ้าน; its only mention is a heading in its docs/SISTER_APPS.md (read 13 Dec 2026).
 ```
 
+FloodWatch recorded B41 in its own repository on 13 Dec 2026 (commit 6f05305): the heading of its `docs/SISTER_APPS.md` names riskaround.com, and it found nothing else to change. Its note on B42 (ภัยรอบบ้าน's own floor at เตรียมตัว beside a river over its bank) asks nothing of this app.
+
 ## 5. What ภัยรอบบ้าน or FloodWatch should check (frank)
 
 - **ภัยรอบบ้าน wrote one advice line of its own** (the UV line above), against its own rule, and only from a peak of 6, while WHO's threshold is 3. **Fixed in its v0.11.2** (2 Nov 2026): it shows this app's line at every level.

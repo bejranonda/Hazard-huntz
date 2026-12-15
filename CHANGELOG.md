@@ -4,9 +4,25 @@ This project uses [semantic versioning](https://semver.org/). Each release is ta
 
 ## [Unreleased]
 
+## [1.22.1] — 2026-12-15
+
+**A new address for the sister app, and a release checked on its three dates in six minutes.** No advice, number, level or lesson changed, and no daily house moved. ([ROADMAP N50](docs/ROADMAP.md#n50-the-sister-apps-new-address-and-three-dates-at-once-v1221), [KNOWN_ISSUES F251](docs/KNOWN_ISSUES.md#in-v1221-15-dec-2026))
+
 ### Changed
 
 - **ภัยรอบบ้าน's address is now https://riskaround.com** (`/en` in English; B41, [docs/10](docs/10-family.md)). ภัยรอบบ้าน moved on 4 Dec 2026 and asked for the new address at the next release; the old one, `risk.autobahn.bot`, still hands over to the same path, query and fragment. `config.json → riskAppUrl` changed and the build rewrote the start screen and every hazard, guide, tool and card page (nothing generated names the old address now). The smoke test's network stub for that link covers both hosts. No advice, number, level or lesson changed, no house moves, and no new request or script was added.
+
+### Added
+
+- **`npm run smoke:seasons`** (`tools/smoke-seasons.mjs`): the smoke test on the three dates a release is checked on (18 Oct 2026, 5 Dec 2026, 10 Apr 2027) at once, each with its own server and browser, and one summary: each date's count and failed checks, exit 1 if any date failed or ended without its count. On the cloud machine (4 cores) one date alone takes 346 s and all three at once 366 s, so the three-date check went from about 17 minutes to about 6. `-- --serial` runs them one after another; `-- --dates a,b` picks the dates.
+
+### Fixed
+
+- **The smoke test could lose the end of its report** when its output went to a pipe that was read slowly: `process.exit()` came straight after the last `console.log`, and with three runs feeding one reader, one run's report stopped partway through, without its "passed, failed" line (F251). It never hid a failure (the exit code was right, and CI shows the full report), but a runner that reads the count saw none. The report is now one write, and the test exits when it has been flushed.
+
+### Docs
+
+- KNOWN_ISSUES F251; GUIDELINES §6 (the counts, the three-date command, the release checklist); ROADMAP N50, N49's note; KNOWLEDGE §55; APPROACH §54; LESSONS D44; docs/10 (B41, FloodWatch's own record); AGENTS, README, HANDOFF.
 
 ## [1.22.0] — 2026-12-09
 

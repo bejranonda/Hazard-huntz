@@ -118,6 +118,7 @@ node tools/build.mjs
 npx wrangler@latest pages dev public    # serves the site + /api/e on http://localhost:8788
 npm test                                # game-rule unit tests (no browser)
 npm run smoke                           # browser test in headless Chromium
+npm run smoke:seasons                   # the same on the three season dates at once (before a push to main)
 ```
 
 Any static server also works (`npx serve public`), apart from the `/c/p8` pretty URLs, which Pages resolves to `/c/p8.html`.

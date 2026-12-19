@@ -233,8 +233,8 @@ public/            static site (Cloudflare Pages output directory)
   404.html         generated "not found" page (Thai + English, v1.9.1)
   en/              generated English app shell, lessons, hazard and link-preview pages
 functions/api/e.js anonymous event counter → Workers Analytics Engine
-tools/             build.mjs (validate + generate), render-images.mjs, sw.template.js, probe.mjs, check-docs.mjs, links.mjs (v1.12.0)
-tests/             run.mjs (rules), smoke.mjs (headless browser)
+tools/             build.mjs (validate + generate), render-images.mjs, sw.template.js, probe.mjs, check-docs.mjs, links.mjs (v1.12.0), houses.mjs (v1.22.0), smoke-seasons.mjs (v1.22.1)
+tests/             run.mjs (rules), smoke.mjs (headless browser), houses.json (every mode's daily houses, v1.22.0)
 docs/              everything above + screens/
 AGENTS.md CLAUDE.md  guidance for AI assistants
 ```

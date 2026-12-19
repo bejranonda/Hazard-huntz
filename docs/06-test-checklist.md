@@ -4,14 +4,15 @@
 
 ```bash
 node tools/build.mjs     # validates all content JSON; fails on any error
-npm test                 # rule tests (40 since v1.11.0): a year of daily houses in every mode, flooding, the power cut's fridge at 4 hours, scoring, bonus, challenge links, midnight reset, safety book, share texts, switch end dates, what the start screen recommends, the home check's amounts, card lines that never start with closing punctuation, the alert switch, the guides with no game, the flood's pace, kept Thai words on the cards, the keepTogether list, the answers' lengths, the guides' props, the security headers, the structured data, the fridge's hours, the pills' arithmetic, the dust bands to the decimal
-npm run smoke            # browser checks (163 in v1.11.0) in headless Chromium (needs CHROME_PATH or `npx playwright@1.63.0 install chromium`)
+npm test                 # rule tests (61 in v1.22.1): a year of daily houses in every mode, flooding, the power cut's fridge at 4 hours, scoring, bonus, challenge links, midnight reset, safety book, share texts, switch end dates, what the start screen recommends, the home check's amounts, card lines that never start with closing punctuation, the alert switch, the guides with no game, the flood's pace, kept Thai words on the cards, the keepTogether list, the answers' lengths, the guides' props, the security headers, the structured data, the fridge's hours, the pills' arithmetic, the dust bands to the decimal
+npm run smoke            # browser checks (244 in v1.22.1 on the pinned day) in headless Chromium (needs CHROME_PATH or `npx playwright@1.63.0 install chromium`)
 SMOKE_DATE=2026-12-05 npm run smoke   # the same, on another Bangkok day (here: dust season)
+npm run smoke:seasons    # the three season dates at once, one summary (v1.22.1): before every push to main
 npm run probe            # tap-area overlaps + flood timings, when slots, sizes or the water curve change
 npm run check:docs       # every relative link and anchor in the Markdown resolves
 ```
 
-Each run ends with its own count (`40 passed, 0 failed` and `163 passed, 0 failed` in v1.11.0, the smoke test on the pinned day, as 5 Dec 2026 and as 10 Apr 2027); the number the run prints is the reference, not the one written here. Read it after adding checks: a file that doesn't parse runs nothing ([LESSONS D20](LESSONS_LEARNED.md#d-testing-and-verification)).
+Each run ends with its own count (`61 passed, 0 failed` and `244 passed, 0 failed` in v1.22.1, the smoke test on the pinned day, 246 as 5 Dec 2026 and as 10 Apr 2027; `smoke:seasons` prints the three and fails a date that printed none, F251); the number the run prints is the reference, not the one written here. Read it after adding checks: a file that doesn't parse runs nothing ([LESSONS D20](LESSONS_LEARNED.md#d-testing-and-verification)).
 
 The smoke test plays on a pinned Bangkok day: `SMOKE_DATE`, 18 Oct 2026 by default. Only `Date` is moved; time keeps running. What the start screen should show that day comes from `recommend()` in `modes.js`, so the test never reads the real calendar ([KNOWN_ISSUES #53](KNOWN_ISSUES.md#53-the-smoke-test-runs-on-a-pinned-date)). It covers:
 

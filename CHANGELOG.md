@@ -4,6 +4,10 @@ This project uses [semantic versioning](https://semver.org/). Each release is ta
 
 ## [Unreleased]
 
+### Docs
+
+- **A doc pass after v1.22.1** (19 Dec 2026, no code or content change): [docs/11](docs/11-owner-hour.md)'s check 7 also taps the guide's 📍 link, which should open riskaround.com (the v1.22.1 report had said row 91 was among the ten checks; it was not, LESSONS E16). HANDOFF's and the test checklist's command blocks carry today's counts (61 tests, 244–246 checks) and `smoke:seasons`, as does docs/03; HANDOFF's tag list says only `v1.0.0` is tagged. AGENTS' browser note records Chrome for Testing 158 at `/opt/pw-browsers/chromium` (it said Chromium 141), and the definition of done names `smoke:seasons`. README's layout lists `houses.mjs`, `smoke-seasons.mjs` and `houses.json`. New: KNOWN_ISSUES #109 (CI runs one date), GUIDELINES rule 117 (a report is whole before the test exits), KNOWLEDGE §55 (the browser, CI), APPROACH §55, LESSONS E16, ROADMAP N50's open suggestion.
+
 ## [1.22.1] — 2026-12-15
 
 **A new address for the sister app, and a release checked on its three dates in six minutes.** No advice, number, level or lesson changed, and no daily house moved. ([ROADMAP N50](docs/ROADMAP.md#n50-the-sister-apps-new-address-and-three-dates-at-once-v1221), [KNOWN_ISSUES F251](docs/KNOWN_ISSUES.md#in-v1221-15-dec-2026))

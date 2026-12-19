@@ -255,6 +255,12 @@ These are the lessons. The rules themselves live in [GUIDELINES.md](GUIDELINES.m
 - *Do this:* name any deviation, say why, and say where the reasoning is documented.
 - *Encoded in:* [03-deploy.md](03-deploy.md#why-the-link-preview-images-are-pre-rendered), [APPROACH §6](APPROACH_AND_METHOD.md#6-designing-for-sharing).
 
+**E16. A pointer you give the owner is a claim: open it before you write it.**
+
+- *What happened:* the v1.22.1 report told the owner that row 91 of the phone checklist (arriving from ภัยรอบบ้าน) "is one of the phone checks in docs/11". docs/11's ten checks did not include it; the doc pass four days later found it.
+- *Do this:* before writing "it's in X" or "see X", open X and find the line; name the row or quote it. If it isn't there, add it or say so.
+- *Encoded in:* docs/11 check 7 (the 📍 link to riskaround.com); [APPROACH §55](APPROACH_AND_METHOD.md#55-a-doc-pass-after-a-release-v1221-19-dec-2026).
+
 ## F. Working in an AI sandbox
 
 **F1. Point the tests at the installed Chromium.**

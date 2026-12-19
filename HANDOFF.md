@@ -124,7 +124,7 @@ Work through these in order. Each links to the details. Done items are ticked.
 - [ ] **Before any push, account or LINE Official Account:** a Thai lawyer reads the plan against the PDPA and the 2021 traffic-data notification ([#96](docs/KNOWN_ISSUES.md#96-the-pdpa-and-the-traffic-data-rule-apply-once-a-server-keeps-anything-about-a-person)). A LINE OA is also a budget line: 300 free messages a month, then 1,280–1,780 baht a month plus per-message costs, and it targets only 8 regions.
 - [ ] **Soft launch** to 20–30 people, then follow the phases in [docs/04-launch-kit.md](docs/04-launch-kit.md) (Thai posts first; English posts for international channels).
 - [ ] **Post the carousels:** open https://baanrodmai.autobahn.bot/posts on your phone, save a set in order and paste its caption. Start with the dust set (`pm25`) in early December, the fire set in March ([04-launch-kit](docs/04-launch-kit.md#posting-the-carousels-v161)).
-- [ ] *(Optional)* **Tag the releases:** `v1.11.0` on `main`, and `v1.10.1`, `v1.10.0`, `v1.9.2`, `v1.9.1`, `v1.9.0`, `v1.8.1` and `v1.8.0` (and `v1.7.0` and `v1.6.1` if they were never tagged). The session's git connection refuses tag pushes, so create it in the GitHub Releases page.
+- [ ] *(Optional)* **Tag the releases:** only `v1.0.0` is tagged (checked 19 Dec 2026). The newest release is `v1.22.1` on `main` (commit 223bae9); tag it, and any earlier ones you want, in the GitHub Releases page, because the session's git connection refuses tag pushes.
 - [ ] *(Optional)* **Confirm the license.** It is MIT, the same as your other repository; change it in `LICENSE` and `package.json` if you prefer.
 
 ## 3. How to run it
@@ -134,10 +134,12 @@ Requirements: Node 18 or later (Cloudflare uses 22). For `npm run images` and `n
 ```bash
 node tools/build.mjs                    # validate content + generate pages (Thai and English), SEO files and the service worker
 npx wrangler@latest pages dev public    # local site + /api/e at http://localhost:8788
-npm test                                # 40 rule tests (Node only, well under a second)
+npm test                                # 61 rule tests (Node only, about a second)
 npm install                             # once: playwright-core for the next three
-npm run smoke                           # 163 browser checks on a pinned day (18 Oct 2026); add  -- --screens docs/screens  to refresh screenshots
+npm run smoke                           # 244 browser checks on a pinned day (18 Oct 2026; 246 on the other two); add  -- --screens docs/screens  to refresh screenshots
 SMOKE_DATE=2026-12-05 npm run smoke     # the same checks on another Bangkok day (another season)
+npm run smoke:seasons                   # the three season dates at once, about 6 minutes: run it before every push to main
+npm run houses                          # has any daily house moved? (after a change to lessons, decoys or slots)
 npm run images                          # re-render previews (Thai + English), checklists, sample cards, icons (set SITE_URL); -- --only a,b for some paths
 npm run probe                           # tap-area overlaps + flood timings (Node only)
 npm run docs                            # regenerate the safety table in docs/01 from items.json

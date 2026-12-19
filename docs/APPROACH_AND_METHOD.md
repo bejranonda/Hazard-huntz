@@ -676,3 +676,10 @@ The owner asked to "suggest, then validate and make it finish" the Thai read of 
 3. **Read the output, not only the exit code.** The first two runs at once "passed", and one report had lost its last lines (F251). A runner that counts passes must count a missing summary as a failure, and the fix belongs in the test, where the output is written.
 4. **Keep the slow way available:** `--serial` for a smaller machine, and the plain `npm run smoke` with `SMOKE_DATE` for one date.
 
+## 55. A doc pass after a release (v1.22.1, 19 Dec 2026)
+
+1. **Search every document for what a release changes, not only the ones it names:** test and check counts, commands, the version, tool lists, browser versions. HANDOFF's and the test checklist's command blocks still said 40 tests and 163 checks from v1.11.0, and three command lists lacked `smoke:seasons`.
+2. **Open every pointer the last report gave the owner.** The v1.22.1 report said row 91 "is one of the phone checks in docs/11"; it was not. The check was added (check 7, the way out) and the report corrected.
+3. **Record the environment as found, with the date:** the cloud browser had changed from Chromium 141 to Chrome for Testing 158 without notice.
+4. **An open suggestion becomes a known issue with an owner:** "CI runs one date" is #109, so it is not lost when the session ends.
+5. **The counts the runs print stay the reference;** a number written in a document is the one from the release it names.

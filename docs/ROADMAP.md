@@ -711,7 +711,8 @@ What to do next, as task cards. Each card says who can do it, why it matters, th
 - **Who:** AI-ready (ภัยรอบบ้าน's B41, pasted by the owner, 13 Dec 2026; "Continue all for me", 15 Dec 2026) · **Status:** Done (15 Dec 2026, v1.22.1) · **Issues:** F251
 - **What:** (1) ภัยรอบบ้าน moved to https://riskaround.com on 4 Dec 2026 and asked for the new address at the next release: `config.json → riskAppUrl` changed, the build rewrote every page that links it, and [docs/10](10-family.md) records it with a paste for ภัยรอบบ้าน. FloodWatch recorded B41 in its own repository the same day (its `docs/SISTER_APPS.md`, commit 6f05305); nothing there links the page. (2) `npm run smoke:seasons` runs the smoke test on its three dates at once, in place of N49's "season only" idea: every check still runs on every date. (3) The smoke report no longer loses its end when read through a slow pipe (F251).
 - **How it was checked:** the build clean; 61 unit tests; the smoke test on three dates, one after another (244, 246, 246) and then at once three times (the third with the F251 fix: every report whole); one date alone timed at 346 s against 366 s for all three at once; live: the start screen's link in Thai and English, and no page naming the old address.
-- **Done when:** the checks pass and it is live; row 91 of the phone matrix (arriving from ภัยรอบบ้าน) is run on the new address.
+- **Not done, on purpose:** CI still runs the smoke test on one date ([#109](KNOWN_ISSUES.md#109-ci-runs-the-smoke-test-on-one-date)); switching its job to `npm run smoke:seasons` should cost about a minute a push and waits for the owner's word.
+- **Done when:** the checks pass and it is live; row 91 of the phone matrix (arriving from ภัยรอบบ้าน) is run on the new address, and check 7 of [docs/11](11-owner-hour.md) (the way out) since 19 Dec 2026.
 
 ### N49. Five improvements and a pause on new modes (v1.22.0)
 

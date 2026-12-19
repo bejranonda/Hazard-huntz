@@ -16,12 +16,12 @@ Use the phone and the apps your family uses. Open https://baanrodmai.autobahn.bo
 | 4 | Back on the start screen, tap "🎮 ดูเกมอื่นอีก 7 เกม". | Seven cards appear, every name sits inside its card, and the row says "ซ่อนเกมอื่น". Close LINE, open the link again: the cards are still out. |  |
 | 5 | Play one of the new games (ร้อนจัด, พายุ ฟ้าผ่า or แผ่นดินไหว). | The round starts without a long wait, the room changes colour towards the end, and everything stays readable. |  |
 | 6 | In the phone's settings, make the text one or two steps larger. Open the app again and tap a question in a round. | The text is larger, nothing is cut off at the side, and the three answers still fit (or it is clear that there is more below). |  |
-| 7 | Tap "📋 ต้องทำอะไร เมื่อเกิดภัย", open one guide, and tap a helpline number. | The phone offers to call it. Then share the guide's picture to LINE: it arrives. |  |
+| 7 | Tap "📋 ต้องทำอะไร เมื่อเกิดภัย", open one guide, and tap a helpline number. Then tap "📍 ดูภัยที่ตำบลของคุณตอนนี้" in the guide. | The phone offers to call it, and the 📍 link opens ภัยรอบบ้าน at its new address, riskaround.com (since v1.22.1). Then share the guide's picture to LINE: it arrives. |  |
 | 8 | Open "🎒 เช็กของจำเป็น", answer the questions and tick a few things. Close LINE completely and open the link again. | Your answers and ticks are still there. |  |
 | 9 | Open the fridge tool from "🧰 เครื่องมือทั้งหมด" and tap "3 ชม.". Close and reopen. | It still counts from the time you tapped. |  |
 | 10 | If anyone near you has an iPhone: open the link from LINE there, play a round and share the card. | The same as checks 1 to 3. If no iPhone is at hand, skip this and say so. |  |
 
-These ten are the heart of the [test checklist](06-test-checklist.md) (its newest rows, 99 and 103–107, are among them); only 8 of its rows have a result so far ([KNOWN_ISSUES #3](KNOWN_ISSUES.md#3-not-yet-tested-on-real-phones-or-real-in-app-browsers)).
+These ten are the heart of the [test checklist](06-test-checklist.md) (its newest rows, 99 and 103–107, are among them; the ภัยรอบบ้าน link both ways, rows 88 and 91, is there in full, and check 7 covers the way out); only 8 of its rows have a result so far ([KNOWN_ISSUES #3](KNOWN_ISSUES.md#3-not-yet-tested-on-real-phones-or-real-in-app-browsers)).
 
 ## 2. One post to send (about 10 minutes)
 

@@ -57,7 +57,7 @@ This file is for any AI coding assistant working on this repository. Claude Code
 A change is done when **all** of these are true:
 
 1. `node tools/build.mjs` passes with no new warnings you can't explain.
-2. `npm test` passes. UI work also passes `npm run smoke`. New items, slot or water changes also get `npm run probe`, with its numbers compared to [KNOWN_ISSUES](docs/KNOWN_ISSUES.md).
+2. `npm test` passes. UI work also passes `npm run smoke`, and before a push to `main` `npm run smoke:seasons` (all three dates, each with its count). New items, slot or water changes also get `npm run probe`, with its numbers compared to [KNOWN_ISSUES](docs/KNOWN_ISSUES.md).
 3. The docs are updated **in the same commit**:
    - `CHANGELOG.md` (under *Unreleased*)
    - the item's status in `docs/ROADMAP.md`
@@ -122,7 +122,7 @@ These were learned in Claude Code cloud sessions and similar sandboxes.
 
 - **Chromium.**
   - `package-lock.json` pins `playwright-core` **1.63.0**, which expects its own Chromium build (1243).
-  - The cloud image instead ships **Chromium 141 at `/opt/pw-browsers/chromium`**. Always run `CHROME_PATH=/opt/pw-browsers/chromium npm run smoke` (and the same for `images`).
+  - The cloud image ships its own browser at **`/opt/pw-browsers/chromium`**: Chromium 141 until November 2026; on 13–19 Dec 2026 it was Chrome for Testing 158, in a folder named for build 1243. Always run `CHROME_PATH=/opt/pw-browsers/chromium npm run smoke` (and the same for `smoke:seasons` and `images`), and read the version when a layout number moves.
   - Don't download browsers in that sandbox. Elsewhere, `npx playwright@1.63.0 install chromium` works.
 - **Network.**
   - The npm registry works. Downloads from GitHub's raw file host were refused (HTTP 403), so get assets from npm packages instead; the Kanit fonts came from `@fontsource/kanit`.

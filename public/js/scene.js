@@ -39,6 +39,29 @@ export function prefetchHouse(rooms) {
   for (const r of rooms) if (r.art) loadRoomArt(r.art).catch(() => {});
 }
 
+// A strip of a house for the season's card on the start screen (v1.23.0): the 360 x `height` window of one
+// room that holds the most things, drawn with the round's own art, a "?" on each. Returns an SVG string.
+// The room's ids get a prefix, so its gradients never clash with the round's (one of the two is hidden).
+export async function housePreview(house, height = 170) {
+  let best = null;
+  for (const room of house.rooms) {
+    for (let top = 0; top <= 600 - height; top += 10) {
+      const inside = room.placements.filter((p) => p.y >= top + 14 && p.y + p.h <= top + height - 6 && p.x >= 4 && p.x + p.w <= 356);
+      // the most things; then the window with the same room above and below them
+      const off = inside.reduce((a, p) => a + Math.abs(p.cy - (top + height / 2)), 0);
+      if (inside.length && (!best || inside.length > best.inside.length || (inside.length === best.inside.length && off < best.off))) best = { room, top, inside, off };
+    }
+  }
+  if (!best) return '';
+  const [art] = await Promise.all([loadRoomArt(best.room.art), loadSprites()]);
+  const things = best.room.placements.map((p) => `<use href="#s-${p.ref.sprite}" x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}"/>`).join('');
+  const marks = best.inside.map((p, i) => `<g class="pv-mark" style="--i:${i}"><circle cx="${p.x + p.w}" cy="${p.y + 4}" r="11" fill="#FFC83D" stroke="#3E2A1E" stroke-width="2.2"/><text x="${p.x + p.w}" y="${p.y + 9.5}" text-anchor="middle" font-size="15" font-weight="600" fill="#3E2A1E">?</text></g>`).join('');
+  return art
+    .replace(/\bid="([^"]+)"/g, 'id="pv-$1"').replace(/url\(#([^)]+)\)/g, 'url(#pv-$1)')
+    .replace(/viewBox="[^"]+"/, `viewBox="0 ${best.top} 360 ${height}" preserveAspectRatio="xMidYMid slice" focusable="false"`)
+    .replace(/<g class="items"\s*\/>/, `<g>${things}${marks}</g>`);
+}
+
 const BADGE = {
   correct: { fill: '#1F6FEB', glyph: 'M-5 0 L-1.5 4 L5.5 -4' },
   learned: { fill: '#C4610A', glyph: 'M0 -5 V1.5 M0 5 V5.2' },

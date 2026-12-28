@@ -14,7 +14,7 @@ import { guessLang, langPath, pathLang, isBot } from '../public/js/content.js';
 import { setModes, setGuides, propFor, modeList, codeOf, idOfCode, seasonalMode, mk, switchOn, recommend, modeLink, activeAlert } from '../public/js/modes.js';
 import { bookPool, correctIds, mergeLearned, topicProgress, completedTopics } from '../public/js/collection.js';
 import { kitPlan, kitScore, kitMissing, fridgePlan, fridgeFoods, medDays, airLevel, airAdvice, airCheck, readNumber, maskAdvice, hotAdvice, waterDays, tankDose, bagList, safeMessage } from '../public/js/kitplan.js';
-import { wrapText } from '../public/js/cards.js';
+import { wrapText, resultLayout, MARKS_Y, MARKS_R, RANK_H } from '../public/js/cards.js';
 import { houseFingerprints, houseChanges, HOUSES_FILE } from '../tools/houses.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -1104,6 +1104,33 @@ test('the right answer is not given away by its length (KNOWN_ISSUES #66)', () =
       }
     }
     assert.ok(longest / sets <= 0.33 && longest / sets >= 0.1, `${lang}: the right answer is the longest in ${longest} of ${sets}`);
+  }
+});
+
+test('the result card: score, rank and marks never touch, whatever the ending\'s height (v1.23.0)', () => {
+  // one line at 52 px, two at 52, three at 38 (cards.js → endingBubble), and no ending at all
+  for (const h of [0, 52 * 1.3 + 52, 2 * 52 * 1.3 + 52, 3 * 38 * 1.3 + 52]) {
+    const l = resultLayout(h);
+    assert.ok(l.gap >= 12, `bubble ${Math.round(h)}: gap ${l.gap.toFixed(1)}`);
+    assert.ok(l.scoreY - l.size * 0.7 - 8 >= 672 + h, `bubble ${Math.round(h)}: the score covers the ending`);
+    assert.ok(l.rankY + RANK_H <= MARKS_Y - MARKS_R - 12, `bubble ${Math.round(h)}: the rank covers the marks`);
+  }
+});
+
+test('CI plays the same three dates as npm run smoke:seasons (v1.23.0)', () => {
+  const dates = (s) => [...new Set(s.match(/20\d{2}-\d{2}-\d{2}/g) || [])].sort();
+  const seasons = /const SEASONS = \[([^\]]*)\]/.exec(fs.readFileSync(path.join(ROOT, 'tools/smoke-seasons.mjs'), 'utf8'))[1];
+  const ci = /date: \[([^\]]*)\]/.exec(fs.readFileSync(path.join(ROOT, '.github/workflows/ci.yml'), 'utf8'))[1];
+  assert.deepEqual(dates(ci), dates(seasons));
+  assert.equal(dates(ci).length, 3);
+});
+
+test('a page\'s numbered cards count 1 to 10 across the phases (v1.23.0)', () => {
+  for (const f of ['quake.html', 'en/quake.html', 'flood.html', 'pm25.html']) {
+    const html = fs.readFileSync(path.join(ROOT, 'public', f), 'utf8');
+    for (const [, start, reset] of html.matchAll(/<ol class="steps" role="list" start="(\d+)" style="counter-reset:c (\d+)"/g)) assert.equal(+start, +reset + 1, f);
+    assert.ok(html.includes('<header class="pg">') && html.includes('gecko-svg'), `${f}: the page header`);
+    assert.equal((html.match(/<h1/g) || []).length, 1, `${f}: one H1`);
   }
 });
 

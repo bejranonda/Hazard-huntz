@@ -392,6 +392,11 @@
   ],
   "alert": null,
   "keepTogether": [
+    "ก่อนน้ำมา",
+    "ใครไม่ควรใส่",
+    "มาเตรียมกัน",
+    "มาเช็กกัน",
+    "ได้ไหม",
     "ภัยรอบบ้าน",
     "น้ำท่วม",
     "น้ำลด",
@@ -645,7 +650,7 @@
     "บ้านรอดไหม"
   ],
   "siteUrl": "https://baanrodmai.autobahn.bot",
-  "version": "1.22.1",
+  "version": "1.23.0",
   "houseVersion": 1,
   "round": {
     "targetsMin": 5,

@@ -105,7 +105,7 @@ The planned fixes are scheduled as task cards in [ROADMAP.md](ROADMAP.md) (L-car
 | 105 | [The heat lessons rest on news reports quoting the agencies](#105-the-heat-lessons-rest-on-news-reports-quoting-the-agencies) | Owner (part of L10's review) | **Medium (review before the hot season's posts)** |
 | 106 | [The heat mode is never the start screen's choice](#106-the-heat-mode-is-never-the-start-screens-choice) | Fixed in v1.19.1 ([F237](#in-v1191-3-dec-2026)): April is heat's, fire year-round | — |
 | 107 | [The storm lessons rest on news reports quoting the agencies](#107-the-storm-lessons-rest-on-news-reports-quoting-the-agencies) | Owner (part of L10's review) | **Medium (review before the storm season's posts)** |
-| 109 | [CI runs the smoke test on one date](#109-ci-runs-the-smoke-test-on-one-date) | Owner (whether CI should run all three dates) | Low: the three dates are run before every push |
+| 109 | [CI runs the smoke test on one date](#109-ci-runs-the-smoke-test-on-one-date) | Fixed in v1.23.0: one CI job per season date | — |
 | 108 | [The quake lessons rest on news reports quoting the agencies; the coast and tall buildings wait](#108-the-quake-lessons-rest-on-news-reports-quoting-the-agencies-the-coast-and-tall-buildings-wait) | Owner (part of L10's review; the tsunami line's wording) | **Medium (review before the 26 December posts)** |
 
 Fixed issues are listed [at the end](#fixed); #67, #70 and #72 were fixed in v1.9.2 ([F85, F86, F89](#in-v192-19-oct-2026)). v1.10.0 fixed one bug found in its own testing, never live ([F92](#in-v1100-19-oct-2026)). v1.10.1 fixed two that the owner reported from the live v1.10.0: the fridge tool was hard to understand, and its times read a minute off ([F93, F94](#in-v1101-19-oct-2026)), and one found while checking them: nine buttons left one alone on a wider screen ([F95](#in-v1101-19-oct-2026)). v1.11.0 fixed 30 findings of visitor audit 3, an older relative in LINE and a parent preparing at the weekend, among them the only blocker of both audits, the fridge tool telling people to throw away cold medicine such as insulin ([F96–F125](#in-v1110-20-oct-2026)), and two of its own found before release ([F126, F127](#in-v1110-20-oct-2026)), and one found while documenting it: the game's cold-medicine lesson still told players to discard cold medicine after a day, as the tool had ([F128](#in-v1110-20-oct-2026)); what the audit left is [#83](#83-leftovers-of-visitor-audit-3). v1.11.1 fixed one found by the mask research: dust today told the parents of a baby to put a mask on it ([F129](#in-v1111-20-oct-2026)). v1.13.0 fixed one found by its own visitor walk, live since v1.8.0: the English tools said "1 people" ([F130](#in-v1130-21-oct-2026)). v1.13.1 fixed 33 findings of visitor audit 4, an older relative in LINE and an English reader checking consistency, among them four majors: the emergency card's English names ran under the gecko, the tank dropped decimals ("1.5" became 15 litres), installing from `/en/` gave a Thai app, and the privacy text promised no cookies while the host sets one ([F131–F163](#in-v1131-21-oct-2026), [#93](#93-cloudflares-bot-detection-sets-a-cookie)); what it left is [#94](#94-leftovers-of-visitor-audit-4). v1.14.0 fitted the app to the owner's other two apps and fixed six things found on the way: a start screen that said rain was coming from a hand-set switch, a season that told the whole country the water had gone, FloodWatch as the only route to "now", an expired alert, `/uv` 404 and no "during" on `/flood` ([F164–F169](#in-v1140-2-nov-2026)); what it left is #98–#101. (#85 was used for F128 while v1.11.0 was documented, so the next open issue is #86.)
@@ -437,11 +437,11 @@ The quake mode's 10 lessons (v1.21.0) teach only what the quake guide's verified
 
 ### 109. CI runs the smoke test on one date
 
-**Status:** Owner (whether CI should run all three dates) · **Severity:** Low: the three dates are run before every push (since v1.22.1, `npm run smoke:seasons`)
+**Status:** Fixed in v1.23.0 (29 Dec 2026): the CI job is a matrix of the three dates, one runner each, and a unit test holds CI's dates to `tools/smoke-seasons.mjs`' · **Severity:** —
 
-GitHub's CI job runs `npm run smoke` on its default day, 18 Oct 2026 (the flood season). About a dozen checks depend on the day: what the start screen recommends, the season's tiles, the alert card and the featured topic. A change that breaks only the dust season (5 Dec 2026) or the heat season (10 Apr 2027) passes CI and is caught only by the three-date run before the push, which depends on whoever pushes.
+Until v1.22.1, GitHub's CI job ran `npm run smoke` on its default day only, 18 Oct 2026 (the flood season). About a dozen checks depend on the day: what the start screen recommends, the season's tiles, the alert card and the featured topic. A change that broke only the dust season (5 Dec 2026) or the heat season (10 Apr 2027) passed CI and was caught only by the three-date run before the push. v1.23.0 showed why it matters: its first run failed one check on two of the dates and not on the third (F255).
 
-- **What would close it:** the CI job runs `npm run smoke:seasons` instead. On the cloud machine (4 cores) the three dates at once take about 6 minutes against about 5.8 for one; GitHub's standard runner also has 4 cores, so the cost should be about a minute a push (not measured there). It changes CI, so it waits for the owner's word ([ROADMAP N50](ROADMAP.md#n50-the-sister-apps-new-address-and-three-dates-at-once-v1221)).
+- **Why a runner per date and not `smoke:seasons` in one job:** the layout checks measure real boxes while animations run, and three browsers on one shared runner would make them slower and less steady. The repository is public, so GitHub charges nothing for the extra runners. `npm run smoke:seasons` stays the check before a push.
 
 ## Platform limits
 
@@ -1205,6 +1205,15 @@ Visitor audit 4 (21 Oct 2026) found, and a headless check confirmed, that the fi
 ---
 
 ## Fixed
+
+### In v1.23.0 (29 Dec 2026)
+
+| # | Problem | Fix |
+|---|---|---|
+| F252 | **The result card's rank covered its row of ✓ marks** when the ending ran to two lines: the score, the rank and the marks each had a fixed place, and the ending's bubble pushed only the first. The card is the picture people forward | `resultLayout(bubbleH)` in `cards.js` places the score and the rank in what the bubble leaves; a unit test holds the gaps for no, one, two and three lines |
+| F253 | **The result said one sentence twice:** on the card, and again in น้องจก's bubble under it | The bubble carries what the card can't: the tip of the first lesson that was not right, or an invitation when all were (`takeFirst`, `takeAll`) |
+| F254 | **Half a row was empty on the start screen** in seasons with no "check" link: the helplines button stayed in the left half | The only button left takes the whole row |
+| F255 | **Two season tiles carried an empty `id`** (`sub.id = ''` still writes the attribute), so the page had the same id twice in the dust and heat seasons | The attribute is removed; the smoke test looks for doubled ids |
 
 ### In v1.22.1 (15 Dec 2026)
 

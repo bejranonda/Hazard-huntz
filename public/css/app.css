@@ -155,9 +155,31 @@ p, li, h1, h2, h3, small, .bubble { text-wrap: pretty; }
 
 /* ---------- start ---------- */
 
-#screen-start { overflow-y: auto; padding: calc(var(--safe-t) + 8px) 16px calc(var(--safe-b) + 12px); gap: 14px; }
+#screen-start { overflow-y: auto; padding: 0 16px calc(var(--safe-b) + 12px); gap: 14px; }
 .topbar { display: flex; justify-content: flex-end; gap: 8px; }
 .hero { display: flex; flex-direction: column; align-items: center; text-align: center; }
+/* The picture on top (v1.23.0): the sky, a home and น้องจก in one frame, full width. The drawing sits on the
+   bottom edge at a fixed height; the words above it grow with the phone's text size and push the frame taller. */
+.sky { position: relative; align-self: stretch; display: flex; flex-direction: column; margin: 0 -16px; padding: calc(var(--safe-t) + 8px) 16px 10px; overflow: hidden; border-radius: 0 0 28px 28px; background: linear-gradient(#A9DCF5, #E3F5FC 78%); }
+.sky > * { position: relative; }
+.sky > .home-art { position: absolute; left: 0; bottom: 0; width: 100%; height: max(170px, min(100vw, 480px) * .4); }
+.sky .chip { border-color: transparent; background: rgba(255, 255, 255, .88); }
+.sky .logo { margin-top: 2px; text-shadow: 0 0 2px #fff, 2px 2px 0 #fff, -2px 2px 0 #fff, 2px -2px 0 #fff, -2px -2px 0 #fff, 3px 0 0 #fff, -3px 0 0 #fff, 0 3px 0 #fff, 0 -3px 0 #fff; }
+.sky .tagline { margin: 6px 0 8px; color: var(--ink); font-weight: 600; font-size: 1rem; }
+.home-done { margin: 8px 0 2px; color: var(--ink-2); font-size: 0.9375rem; font-weight: 600; }
+.home-art .ha-light { fill: #BFE6F5; }
+.has-play .ha-light { fill: #FFE07A; }
+.home-art .ha-flags { display: none; }
+.has-play .ha-flags { display: inline; }
+/* Not done yet: a white dashed outline of what will stand there, so the picture says there is more to come. */
+.home-art .ha-guide, .home-art .ha-kit, .home-art .ha-plan { transform-box: fill-box; transform-origin: 50% 100%; }
+.sky:not(.has-guide) .ha-guide *, .sky:not(.has-kit) .ha-kit *, .sky:not(.has-plan) .ha-plan * { fill: rgba(255, 255, 255, .28); stroke: #fff; stroke-width: 1.6; stroke-dasharray: 3 3.4; }
+.sky:not(.has-guide) .ha-guide path + path, .sky:not(.has-kit) .ha-kit path:nth-of-type(n+3):not(:nth-of-type(4)), .sky:not(.has-plan) .ha-plan circle, .sky:not(.has-plan) .ha-plan path:nth-of-type(3) { display: none; }
+.new-guide .ha-guide, .new-kit .ha-kit, .new-plan .ha-plan, .new-play .ha-flags { animation: pop .6s cubic-bezier(.3, 1.6, .5, 1) .25s backwards; }
+@keyframes pop { from { transform: scale(0); } }
+.ha-cloud { animation: drift 26s ease-in-out infinite alternate; }
+.ha-cloud-b { animation-duration: 34s; animation-direction: alternate-reverse; }
+@keyframes drift { from { transform: translateX(-10px); } to { transform: translateX(16px); } }
 .logo {
   margin: 0;
   font-size: clamp(2.75rem, 13vw, 3.625rem);
@@ -165,15 +187,25 @@ p, li, h1, h2, h3, small, .bubble { text-wrap: pretty; }
   font-weight: 600;
   letter-spacing: -.5px;
 }
+.lang-en .logo { font-size: clamp(2.125rem, 11.4vw, 3.375rem); } /* "Baan Rod Mai?" on one line at 320 px */
 .logo-a { color: var(--teal); }
 .logo-b { color: var(--coral); -webkit-text-stroke: 0; }
 .tagline { margin: 4px 0 6px; color: var(--ink-2); font-size: 1.0625rem; }
 .trust-line { margin: 8px 0 0; color: var(--ink-2); font-size: 0.9375rem; text-align: center; }
-.hero-mascot { display: flex; align-items: flex-end; gap: 6px; }
-.bubble-hero { max-width: 210px; margin-bottom: 70px; text-align: left; }
-.has-challenge .hero-mascot { display: none; }
+.hero-mascot { display: flex; flex-direction: column; align-items: flex-end; justify-content: flex-end; min-height: max(142px, min(100vw, 480px) * .35); padding-left: max(146px, min(100vw, 480px) * .385); }
+.bubble-hero { margin: 0 0 9px; padding: 8px 12px; font-size: 0.9375rem; line-height: 1.35; text-align: left; }
+.sky .gecko-big { width: 92px; height: 100px; margin-right: 6px; }
+/* Short screens: the three main tools stay on the first screen, so น้องจก waits without words and the home is smaller. */
+@media (max-height: 36em) { .bubble-hero { display: none; } .sky .tagline { margin: 4px 0 0; } .sky > .home-art { height: calc(min(100vw, 480px) * .39); } .ha-cloud { display: none; } .hero-mascot { min-height: calc(min(100vw, 480px) * .35); } .sky .gecko-big { width: 78px; height: 85px; } }
+@media (max-height: 30em) { .home-done { display: none; } }
+/* Narrow for the text size: the words take the full width, above the roof. */
+@media (max-width: 19.99em) and (min-height: 36.01em) { .hero-mascot { padding-left: 0; } .bubble-hero { margin-bottom: max(50px, min(100vw, 480px) * .35 - 84px); } .sky .gecko-big { margin-top: -8px; } }
+/* A friend's challenge is why they came: a low sky with only the hills, so its card is on the first screen. */
+.has-challenge .hero-mascot, .has-challenge .home-done, .has-challenge .ha-home, .has-challenge .ha-cloud { display: none; }
+.has-challenge .sky { padding-bottom: 30px; }
+.has-challenge .sky > .home-art { height: 60px; }
 @media (max-height: 32.5em) { .has-challenge .tagline { display: none; } }
-.bubble-hero::after { left: auto; right: -11px; bottom: 18px; transform: rotate(-45deg) skew(8deg, 8deg); }
+.bubble-hero::after { left: auto; right: 44px; }
 
 /* The small cards wrap in rows of --cols and a short last row sits in the middle (v1.21.0: eight modes,
    3 + 3 + 1; four columns were too narrow for "Earthquake" and "แผ่นดินไหว"). */
@@ -182,7 +214,7 @@ p, li, h1, h2, h3, small, .bubble { text-wrap: pretty; }
 .modes > .mode-btn.is-default { flex-basis: 100%; }
 /* Tools first (v1.22.0): the season's game is the one card; the others wait behind a row that opens them.
    The space of the card and the row is kept before the script marks the season's card. */
-.modes { min-height: calc(86px + 12px + 2.75rem); flex-shrink: 0; } /* never shrunk under its cards by the screen's column */
+.modes { min-height: calc(236px + 12px + 2.75rem); flex-shrink: 0; } /* never shrunk under its cards by the screen's column */
 .modes:not(.is-open) > .mode-btn:not(.is-default) { display: none; }
 .modes-more { flex: 0 0 100%; display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 2.75rem; padding: 6px 16px; border: 2px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); font: inherit; font-size: 0.9375rem; font-weight: 600; cursor: pointer; }
 .modes-more .chev::before { content: '▾'; }
@@ -212,9 +244,24 @@ p, li, h1, h2, h3, small, .bubble { text-wrap: pretty; }
 .mode-btn.mode-heat { background: #FFE7CC; }
 .mode-btn.mode-storm { background: #D6E0EE; }
 .mode-btn.mode-quake { background: #EADFD2; }
-.mode-btn.is-default { order: -1; padding-right: 64px; }
+.mode-btn.is-default { order: -1; flex-wrap: wrap; padding: 0 64px 14px 16px; }
+.mode-btn.is-default .mode-text { flex: 1; min-width: 0; }
+/* Today's house on the card: full bleed on top, its colour until the picture is ready (no jump). */
+.mode-pic { display: none; }
+.mode-btn.is-default .mode-pic { display: block; flex: 0 0 calc(100% + 80px); position: relative; aspect-ratio: 360 / 170; margin: 0 -64px 0 -16px; border-bottom: 3px solid var(--ink); border-radius: 18px 18px 0 0; background: #CFEAFB; overflow: hidden; }
+.mode-pic > svg { display: block; width: 100%; height: 100%; animation: fade .4s ease; }
+@keyframes fade { from { opacity: 0; } }
+.mode-pic::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
+.mode-pic.is-dust::after { background: rgba(196, 170, 120, .26); }
+.mode-pic.is-fire::after { background: linear-gradient(rgba(90, 80, 76, .5), rgba(90, 80, 76, 0) 62%); }
+.mode-pic.is-stock::after { background: rgba(28, 32, 74, .42); }
+.mode-pic.is-heat::after { background: rgba(255, 150, 50, .18); }
+.mode-pic.is-storm::after { background: rgba(60, 76, 104, .3); }
+.mode-pic.is-prepare::after { background: linear-gradient(0deg, rgba(46, 155, 219, .5) 14%, transparent 14%); }
+.pv-mark { transform-box: fill-box; transform-origin: 50% 50%; animation: mark 2.6s ease-in-out infinite; animation-delay: calc(var(--i) * .35s); }
+@keyframes mark { 50% { transform: translateY(-3px) scale(1.08); } }
 /* A play mark so the big card reads as "tap to play", not as a label. */
-.mode-btn.is-default::after { content: '▶'; position: absolute; right: 14px; top: 50%; width: 40px; height: 40px; margin-top: -20px; border-radius: 50%; background: var(--sun); box-shadow: 0 3px 0 var(--ink); display: flex; align-items: center; justify-content: center; padding-left: 3px; font-size: 1.0625rem; line-height: 1; color: var(--ink); }
+.mode-btn.is-default::after { content: '▶'; position: absolute; right: 14px; bottom: 20px; width: 40px; height: 40px; border-radius: 50%; background: var(--sun); box-shadow: 0 3px 0 var(--ink); display: flex; align-items: center; justify-content: center; padding-left: 3px; font-size: 1.0625rem; line-height: 1; color: var(--ink); }
 .mode-icon { font-size: 2.375rem; line-height: 1; }
 .mode-text { display: flex; flex-direction: column; }
 .mode-name { font-size: 1.4375rem; font-weight: 600; line-height: 1.2; }
@@ -239,6 +286,7 @@ p, li, h1, h2, h3, small, .bubble { text-wrap: pretty; }
 .daily b { color: var(--ink); }
 /* the safety book chip (start and result screens) */
 .book-chip {
+  flex-shrink: 0;
   align-self: center;
   min-height: 44px;
   padding: 6px 16px;
@@ -298,9 +346,10 @@ p, li, h1, h2, h3, small, .bubble { text-wrap: pretty; }
   line-height: 1.25;
   cursor: pointer;
 }
+/* The only one shown (no "check" link for this season): the full row, not half of it. */
+.quick-btn:has(+ [hidden]) { grid-column: 1 / -1; justify-content: center; }
 .quick-btn > span:first-child { font-size: 1.375rem; flex: 0 0 auto; }
 .quick-btn > span:last-child { text-align: left; }
-.rooms-soon { margin: 0; text-align: center; font-size: 0.8125rem; color: var(--ink-2); opacity: .85; }
 .footer { margin-top: auto; text-align: center; font-size: 0.8125rem; color: var(--ink-2); }
 .footer p { margin: 0; }
 .app-version { display: inline-block; margin-top: 10px; padding: 2px 10px; border: 1px solid var(--line); border-radius: 999px; font-size: 0.8125rem; color: var(--ink-2); font-family: ui-monospace, monospace; letter-spacing: .5px; }
@@ -1051,6 +1100,15 @@ a.hub-btn { text-decoration: none; }
 .hub-text b { font-size: clamp(0.9375rem, 4.4vw, 1.125rem); line-height: 1.25; }
 .hub-text small { color: var(--ink-2); font-size: 0.875rem; line-height: 1.3; }
 .hub-main .hub-text { flex: 1; }
+/* A soft colour of its own for each tile, and a tick on the three main ones once done (v1.23.0). */
+.hub-btn { position: relative; }
+.hub-btn[data-open="kit"] { background: #FFEBD9; border-color: #F3CDA9; box-shadow: 0 3px 0 #F3CDA9; }
+.hub-btn[data-open="plan"] { background: #E2F0FA; border-color: #B9D9EC; box-shadow: 0 3px 0 #B9D9EC; }
+.hub-btn[data-slot="1"] { background: #EAF5DF; border-color: #C9E0B0; box-shadow: 0 3px 0 #C9E0B0; }
+.hub-btn[data-slot="2"] { background: #F1EAF8; border-color: #D8C8E8; box-shadow: 0 3px 0 #D8C8E8; }
+.hub-btn:active { box-shadow: none; }
+.hub-ico { position: relative; }
+.hub-btn.is-done .hub-ico::after { content: "✓"; position: absolute; left: -7px; bottom: -7px; /* on the outer side: never against the words */ width: 22px; height: 22px; border: 2px solid #fff; border-radius: 50%; background: var(--ok); color: #fff; font: 600 13px/18px Kanit, sans-serif; text-align: center; }
 .hub-main .hub-text small { color: var(--ink); }
 .hub-go { font-size: 1.625rem; font-weight: 600; }
 .game-label { align-self: stretch; margin: 10px 0 0; color: var(--ink-2); font-size: 0.9375rem; font-weight: 600; text-align: left; }
@@ -1074,6 +1132,13 @@ a.hub-btn { text-decoration: none; }
 .guide-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0 14px; }
 @media (max-width: 20.9375em) { .guide-grid { grid-template-columns: repeat(2, 1fr); } }
 .guide-tile { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 84px; padding: 8px 6px; border: 2px solid var(--line); border-radius: 16px; background: var(--paper); color: var(--ink); font: inherit; font-size: 0.9375rem; font-weight: 600; line-height: 1.25; text-align: center; cursor: pointer; }
+.guide-tile[data-guide="prepare"], .guide-tile[data-guide="return"] { background: #E2F0FA; border-color: #B9D9EC; }
+.guide-tile[data-guide="landslide"], .guide-tile[data-guide="quake"] { background: #F3EADF; border-color: #DDC9B2; }
+.guide-tile[data-guide="storm"] { background: #E6ECF5; border-color: #C2CFE2; }
+.guide-tile[data-guide="fire"] { background: #FFE6DB; border-color: #F5C4AE; }
+.guide-tile[data-guide="stock"] { background: #E8EAF8; border-color: #C8CDEB; }
+.guide-tile[data-guide="heat"] { background: #FFEDD6; border-color: #F3CF9F; }
+.guide-tile[data-guide="dust"] { background: #EFEBE3; border-color: #D8CFBF; }
 .guide-tile.is-now { border-color: var(--warn); background: var(--warn-bg); }
 .guide-ico { font-size: 1.875rem; line-height: 1; }
 .guide-now { position: absolute; top: -9px; right: 6px; padding: 1px 8px; border-radius: 999px; background: var(--warn); color: #fff; font-size: 0.75rem; }

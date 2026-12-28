@@ -916,3 +916,15 @@ These are the lessons. The rules themselves live in [GUIDELINES.md](GUIDELINES.m
 - *Do this:* in a script whose output something else reads, write the report in one go and exit in the write's callback (or set `process.exitCode` and let the process end). In the reader, treat a missing summary as a failure, never as a pass.
 - *Encoded in:* the end of `tests/smoke.mjs`; `tools/smoke-seasons.mjs` (a date with no count fails); [GUIDELINES §6](GUIDELINES.md#6-testing).
 
+**D45. A redesign isn't seen until every way into the screen is.**
+
+- *What happened:* the new start screen (v1.23.0) was shot at five widths, three text sizes and two languages, all as a newcomer opening `/`. A challenge link hides the gecko and the bubble, which had given the scene its height, so the logo and the tagline sat on top of the house, on the page most shared links open. It was found only by a last look at "what else shows this screen".
+- *Do this:* before the first screenshot, list the states a screen can be in (new, returning, everything done, a challenge link, an alert, a link to one mode, "ก+", each season) and shoot them all; then hold the ones that matter with a check.
+- *Encoded in:* the smoke check "the start picture…", which also opens a challenge link on two screens; [GUIDELINES rule 118](GUIDELINES.md#8-rules-that-come-from-bugs-we-already-hit).
+
+**D46. Setting the root font size by script is not the reader's text size.**
+
+- *What happened:* the first screenshots at "150 %" set `html { font-size: 24px }` from the test. Rem sizes grew, but media queries in `em` read the browser's own setting, so the layout for large text never came on and the tiles looked broken when they weren't.
+- *Do this:* change the browser's default font size (`Page.setFontSizes` over the DevTools protocol), as the smoke test does. A picture that contradicts a passing check may be the picture's fault: compare how each sets the state.
+- *Encoded in:* the smoke test's text-size checks; [KNOWLEDGE §41](KNOWLEDGE.md#41-text-that-follows-the-phone-v1160) names the call.
+

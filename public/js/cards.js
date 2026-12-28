@@ -244,6 +244,19 @@ function statusDot(ctx, cx, cy, r, status) {
 
 // ---------------- result card 1080x1350 ----------------
 
+// Where the score and the rank sit between the ending's bubble and the row of marks (v1.23.0). With a
+// two-line ending the rank's pill used to cover the tops of the marks: the score gives way instead,
+// and the three gaps are equal. Pure, so a unit test holds it for every bubble height.
+export const MARKS_Y = 1158, MARKS_R = 30, RANK_H = 80;
+export function resultLayout(bubbleH) {
+  const top = 672 + bubbleH;
+  const size = bubbleH > 150 ? 172 : 200;
+  const cap = size * 0.7 + 16; // the digits' height with their outline
+  const gap = (MARKS_Y - MARKS_R - top - cap - RANK_H) / 3;
+  const scoreY = top + gap + cap - 8; // baseline
+  return { size, gap, scoreY, rankY: scoreY + 8 + gap };
+}
+
 export function drawResultCard(canvas, d, assets) {
   const W = 1080, H = 1350;
   canvas.width = W;
@@ -266,8 +279,8 @@ export function drawResultCard(canvas, d, assets) {
 
   ctx.textAlign = 'center';
   ctx.textBaseline = 'alphabetic';
-  const scoreY = Math.max(980, 672 + bubbleH + 178);
-  font(ctx, 200);
+  const { size: scoreSize, scoreY, rankY } = resultLayout(bubbleH);
+  font(ctx, scoreSize);
   ctx.lineJoin = 'round';
   ctx.lineWidth = 16;
   ctx.strokeStyle = INK;
@@ -275,15 +288,15 @@ export function drawResultCard(canvas, d, assets) {
   ctx.fillStyle = CORAL;
   ctx.fillText(d.scoreText, W / 2, scoreY);
 
-  pill(ctx, W / 2, scoreY + 34, d.rankTitle, { size: 50, fill: SUN });
+  pill(ctx, W / 2, rankY, d.rankTitle, { size: 50, h: RANK_H, fill: SUN });
 
   // result dots, Wordle-style, with shapes as well as colours
   const n = d.grid.length;
-  const r = 30, gap = 22;
+  const r = MARKS_R, gap = 22;
   const total = n * (r * 2) + (n - 1) * gap;
   let x = W / 2 - total / 2 + r;
   for (const st of d.grid) {
-    statusDot(ctx, x, 1158, r, st);
+    statusDot(ctx, x, MARKS_Y, r, st);
     x += r * 2 + gap;
   }
 

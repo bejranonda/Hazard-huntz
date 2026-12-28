@@ -3005,5 +3005,25 @@ Records: [KNOWN_ISSUES F251](KNOWN_ISSUES.md#in-v1221-15-dec-2026), [ROADMAP N50
 - **Timings** (the cloud machine, 4 cores, 15 GB, Chromium 1243 at `/opt/pw-browsers/chromium`): one date alone 346 s; the three at once 357–366 s over three runs. The smoke test mostly waits (animations, timers, a pinned clock, network idle), so three share the cores with little loss.
 - **The report:** since v1.22.1 `tests/smoke.mjs` prints every check and the count in one `process.stdout.write` and calls `process.exit()` in its callback (F251).
 - **The browser on the cloud machine:** `/opt/pw-browsers/chromium` links to `chromium-1243/chrome-linux64/chrome`, which reported "Google Chrome for Testing 158.0.8127.88" on 19 Dec 2026 (it was Chromium 141 until November). The layout numbers above (room on a sheet, timings) were measured with it; CI installs its own Chromium for `playwright-core` 1.63.0.
-- **CI:** the GitHub job runs `npm run smoke` on 18 Oct 2026 only ([KNOWN_ISSUES #109](KNOWN_ISSUES.md#109-ci-runs-the-smoke-test-on-one-date)); the three dates are run before a push with `npm run smoke:seasons`.
+- **CI:** until v1.23.0 the GitHub job ran `npm run smoke` on 18 Oct 2026 only ([KNOWN_ISSUES #109](KNOWN_ISSUES.md#109-ci-runs-the-smoke-test-on-one-date)); now one runner per date ([§56](#56-a-home-that-fills-in-and-the-look-of-the-pages-v1230)). `npm run smoke:seasons` stays the check before a push.
 
+## 56. A home that fills in, and the look of the pages (v1.23.0)
+
+Records: [KNOWN_ISSUES F252–F255](KNOWN_ISSUES.md#in-v1230-29-dec-2026), [ROADMAP N51](ROADMAP.md#n51-an-app-people-want-to-open-v1230), [GUIDELINES rules 118–119](GUIDELINES.md#8-rules-that-come-from-bugs-we-already-hit).
+
+- **The scene:** `index.html`'s `<header class="hero">` holds `.sky` (`#home-scene`) with one inline SVG, `.home-art` (viewBox 390 × 170, drawn by hand, no download). Its height follows the screen's width, so the roof is never cut: `max(170px, min(100vw, 480px) × .4)`, and `× .39` on screens under 36em tall, where the bubble and the clouds go. Under 30em tall the count line goes too, so that the three main tools stay on the first screen at 320 × 460. On screens narrower than 20em (large text on a small phone) the bubble sits above the roof.
+- **What fills it in** (`homeDone()` in `main.js`):
+
+| Part of the picture | Filled in when | Read from |
+|---|---|---|
+| A list on the wall (`.ha-guide`) | a guide has been opened | `brm:guides-read`, the guides' ids (new in v1.23.0) |
+| An emergency bag and a bottle (`.ha-kit`) | the home check has been answered | `brm:kit` |
+| A signpost (`.ha-plan`) | the plan has any entry besides its date | `brm:plan` |
+| Lit windows and flags (`.ha-light`, `.ha-flags`) | a round has been finished | `brm:plays` |
+
+  `renderHome()` puts `has-*` on the scene (and `new-*` once, for the small pop), `is-done` on the tile, and writes the count (`homeStart`, `homeSome`, `homeAll`) and the bubble (`homeNextGuide`, `homeNextKit`, `homeNextPlan`; the season's own line for a newcomer and when all three are done). It runs with the start screen and whenever a sheet closes (`brm:sheet-closed`, sent by `ui.js`). It counts opening a guide, not reading it: the app can't know. The parents' home (`brm:kit2`) is not counted. No event is sent.
+- **The season's card:** `housePreview(house)` in `scene.js` takes the 360 × 170 window of today's rooms with the most things in it and returns it as SVG with its own `pv-` ids and a "?" on each thing (lessons and decoys alike, so it gives nothing away). `paintHousePic()` runs after `loadLessons()`, when the browser is idle, so the start screen doesn't wait for it; the card keeps its height before. `renderStart()` calls it too, and it paints again only when the Bangkok day has turned.
+- **The result:** `resultLayout(bubbleH)` returns the score's size and the places of the score and the rank between the ending and the marks (`MARKS_Y` 1158, `MARKS_R` 30, `RANK_H` 80 on the 1350-px card). The bubble under the card shows `takeFirst` with the tip of the first lesson not answered right (the wet version when it got wet) or `takeAll`.
+- **The pages:** `pageHead(main, prop)` in the build wraps the brand line and the H1 of every generated page in `<header class="pg">` with น้องจก from `mascot.js` in the hazard's prop. Steps are `<ol class="steps">`; a list that goes on after a heading carries `start` and a matching `counter-reset`. Links that are actions are block-level buttons.
+- **Weight:** start screen 247 KB (was 241), first game screen 337 KB (was 331), of 500 KB.
+- **CI:** the `smoke` job is a matrix over the three dates with `fail-fast: false`, so one date's failure doesn't hide another's.

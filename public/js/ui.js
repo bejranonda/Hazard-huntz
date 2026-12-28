@@ -98,6 +98,8 @@ export function openSheet(html, { dismissible = true, onClose, label } = {}) {
     cleanup(true);
     cb?.();
     settleHistory();
+    // The start screen shows what the household has just done (main.js → renderHome).
+    document.dispatchEvent(new CustomEvent('brm:sheet-closed'));
   };
   sheetState = { close, cleanup, onClose };
   settleHistory();

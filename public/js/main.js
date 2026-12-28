@@ -11,7 +11,7 @@ import { APP_VERSION } from './version.js';
 import { generateHouse, playableRooms } from './house.js';
 import { Round, STATUS } from './round.js';
 import { Run } from './run.js';
-import { Scene, prefetchHouse, loadSprites } from './scene.js';
+import { Scene, prefetchHouse, loadSprites, housePreview } from './scene.js';
 import { Gecko } from './mascot.js';
 import { unlockAudio, play, haptic, isMuted, setMuted } from './audio.js';
 import { sparkle, floatText, confetti } from './fx.js';
@@ -93,7 +93,10 @@ async function boot() {
   bindGlobal();
 
   const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 600));
-  idle(() => { prefetchHouse(playableRooms(C)); loadLessons().catch(() => { /* tried again when a round starts */ }); });
+  idle(() => {
+    prefetchHouse(playableRooms(C));
+    loadLessons().then(paintHousePic).catch(() => { /* tried again when a round starts */ });
+  });
 
   // Deep links: /checklist/prepare, ?open=help, etc.
   const open = new URLSearchParams(location.search).get('open') || '';
@@ -173,6 +176,7 @@ function renderModes() {
   box.classList.toggle('is-open', !!store.get(MODES_OPEN_KEY, false));
   box.innerHTML = `<button class="modes-more" id="modes-more" type="button" aria-controls="modes"><span id="modes-more-text"></span><span class="chev" aria-hidden="true"></span></button>` + list.map((m) => `
       <button class="mode-btn mode-${esc(m.id)}" type="button" data-mode="${esc(m.id)}">
+        <span class="mode-pic is-${esc(m.id)}" aria-hidden="true"></span>
         <span class="mode-icon" aria-hidden="true">${esc(m.icon || m.emoji || '')}</span>
         <span class="mode-text">
           <span class="mode-name" data-i18n="${esc(mk('mode', m.id))}">${esc(t(mk('mode', m.id)))}</span>
@@ -194,6 +198,58 @@ function syncModesMore() {
   $('#modes-more-text').textContent = open ? t('modesLess') : t('modesMore', { n: others });
 }
 
+// The picture on the season's card (v1.23.0): a strip of today's real house in that mode, where most of
+// its things are, each with a "?" (danger or not is for the round to say). It uses the room art and
+// sprites the start screen already warms up, so it adds nothing to the download.
+async function paintHousePic() {
+  const mode = state.start.mode;
+  const el = $(`.mode-btn[data-mode="${mode}"] .mode-pic`);
+  const day = bangkokDateKey();
+  if (!el || !content().lessonsLoaded || el.dataset.day === day) return; // painted again only when the day turns
+  try {
+    const svg = await housePreview(generateHouse(content(), mode, day));
+    if (svg) { el.innerHTML = svg; el.dataset.day = day; }
+  } catch (e) { console.warn('house preview failed', e); /* the card stays as its colour */ }
+}
+
+// The home on the start screen (v1.23.0): the list on the wall, the bag by the door and the meeting sign
+// appear once this household has read a guide, checked its supplies and written its plan; the flags and the
+// lights come with the first round. Read from this phone only, never sent (rule 56).
+const HOME_STEPS = ['guide', 'kit', 'plan'];
+const GUIDES_READ_KEY = 'guides-read';
+const guidesRead = () => (store.get(GUIDES_READ_KEY, []) || []).filter((id) => guideIds().includes(id));
+function homeDone() {
+  const plan = store.get('plan', null) || {};
+  return {
+    guide: guidesRead().length > 0,
+    kit: !!store.get('kit', null)?.answered,
+    plan: Object.entries(plan).some(([k, v]) => k !== 'date' && !!v),
+    play: store.get('plays', 0) > 0,
+  };
+}
+let homeWas = null;
+function renderHome() {
+  const done = homeDone();
+  const scene = $('#home-scene');
+  const fresh = homeWas ? Object.keys(done).filter((k) => done[k] && !homeWas[k]) : [];
+  homeWas = done;
+  for (const k of Object.keys(done)) {
+    scene.classList.toggle(`has-${k}`, done[k]);
+    scene.classList.toggle(`new-${k}`, fresh.includes(k));
+  }
+  for (const id of HOME_STEPS) $(`#hub .hub-btn[data-open="${id}"]`)?.classList.toggle('is-done', done[id]);
+  const kit = store.get('kit', null);
+  $('#kit-chip').textContent = kit?.pct > 0 ? t('hubKitScore', { pct: kit.pct }) : t('hubKitSub');
+  $('#guide-chip').textContent = done.guide ? t('hubGuideRead', { n: guidesRead().length, total: guideIds().length }) : t('hubGuideSub');
+  $('#plan-chip').textContent = done.plan ? t('hubPlanDone') : t('hubPlanSub');
+  const n = HOME_STEPS.filter((id) => done[id]).length;
+  $('#home-done').textContent = !n ? t('homeStart') : n < HOME_STEPS.length ? t('homeSome', { n, total: HOME_STEPS.length }) : t('homeAll', { total: HOME_STEPS.length });
+  // A newcomer hears the season's question; once started, น้องจก names what comes next.
+  const next = HOME_STEPS.find((id) => !done[id]);
+  $('#hero-bubble').textContent = n && next ? t(mk('homeNext', next)) : t(mk('hero', state.start.mode));
+  if (fresh.length) heroGecko?.set('cheer', { hold: 2400, anim: 'hop' });
+}
+
 function renderStart() {
   const defaultMode = state.start.mode;
   state.defaultMode = defaultMode;
@@ -203,7 +259,6 @@ function renderStart() {
     btn.classList.toggle('is-default', isDefault);
     btn.querySelector('.mode-badge').hidden = !isDefault;
   }
-  $('#hero-bubble').textContent = t(mk('hero', defaultMode));
   heroGecko?.setProp(modeOf(defaultMode)?.prop || 'none');
 
   const today = bangkokDateKey();
@@ -228,14 +283,15 @@ function renderStart() {
       <p class="featured-topic">${esc(t(`topic_${feat}`))}</p>
       <div class="featured-actions">
         <a class="btn small" id="featured-read" href="${esc(learnUrl(`#t-${feat}`))}">${esc(t('featuredRead', { total: allInTopic }))}</a>
-        <button class="btn secondary small" type="button" id="featured-book">${esc(t('featuredBook', { n: ft.n, total: ft.total }))}</button>
+        <button class="btn secondary small" type="button" id="featured-book">${esc(ft.n ? t('featuredBook', { n: ft.n, total: ft.total }) : t('featuredBookNew'))}</button>
       </div>`;
     featEl.hidden = false;
     $('#featured-book').addEventListener('click', () => openBook(feat));
     $('#featured-read').addEventListener('click', () => track('learn_open', { label: feat }));
   } else featEl.hidden = true;
   const bookBtn = $('#btn-book');
-  bookBtn.textContent = t('bookChip', { n: book.n, total: book.total });
+  // "0/110" is no welcome: a newcomer reads what the book is (v1.23.0).
+  bookBtn.textContent = book.n ? t('bookChip', { n: book.n, total: book.total }) : t('bookChipNew', { total: book.total });
   bookBtn.hidden = false;
 
   // ภัยรอบบ้าน (v1.14.0): what is happening now at the reader's subdistrict is the
@@ -256,10 +312,8 @@ function renderStart() {
   }
   fl.hidden = !fUrl;
 
-  // The home check: "บ้านเราพร้อม 70%" once this household has checked (stored on the device).
-  const kitSaved = store.get('kit', null);
-  const kitChip = $('#kit-chip');
-  if (kitChip) kitChip.textContent = kitSaved?.pct > 0 ? t('hubKitScore', { pct: kitSaved.pct }) : t('hubKitSub');
+  renderHome(); // what this household has done, on the picture and the three main tiles
+  paintHousePic(); // once the lessons are here, and again after midnight
   renderHub(defaultMode);
 
   // The owner's alert (config.alert, until its end date): that guide, first; it says until when.
@@ -323,7 +377,7 @@ function renderHub(defaultMode = state.start.mode) {
     name.textContent = t(`hub${cap}`);
     const sub = b.querySelector('.hub-text small');
     sub.dataset.i18n = `hub${cap}Sub`;
-    sub.id = id === 'fridge' ? 'fridge-chip' : '';
+    if (id === 'fridge') sub.id = 'fridge-chip'; else sub.removeAttribute('id'); // never an empty id
     sub.textContent = t(`hub${cap}Sub`);
   });
   const fridgeChip = $('#fridge-chip');
@@ -358,6 +412,8 @@ function bindGlobal() {
   document.addEventListener('brm:guides', () => openGuides('tool'));
   // A tool changed what a tile should say (the fridge started or stopped counting).
   document.addEventListener('brm:hub', () => renderHub());
+  // A sheet closed over the start screen: the picture and the tiles show what was just done.
+  document.addEventListener('brm:sheet-closed', () => { if ($('#screen-start').classList.contains('active')) renderHome(); });
   for (const b of $$('[data-open]')) {
     b.addEventListener('click', () => {
       const what = b.dataset.open;
@@ -871,13 +927,19 @@ async function showResult(result) {
     })() : '';
   const perfect = me === 10;
   const cheerKey = perfect ? 'cheerPerfect' : ['cheerLow', 'cheerMid', 'cheerHigh'][result.tier] || 'cheerMid';
-  // The ending answers "บ้านรอดไหม?": the same line on the screen and on the card.
+  // The ending answers "บ้านรอดไหม?" on the card (and in its alt text).
   const ending = pickLineFor(cheerKey, mode);
 
   // What to learn first: wrong answers, then what was lost or missed, then the right ones.
   const order = { learned: 0, flooded: 1, missed: 2, correct: 3 };
   const statusOf = (p) => result.records.find((r) => r.pid === p.pid).status;
-  const lessons = [...state.house.targets].sort((a, b) => order[statusOf(a)] - order[statusOf(b)]).map((p) => {
+  const sorted = [...state.house.targets].sort((a, b) => order[statusOf(a)] - order[statusOf(b)]);
+  // น้องจก under the card names the one thing to take home: the first lesson that wasn't right
+  // (v1.23.0; it repeated the card's sentence word for word). All right: pass the house on.
+  const first = sorted.find((p) => statusOf(p) !== 'correct');
+  const firstTip = first && (result.records.find((r) => r.pid === first.pid).variant === 'wet' ? first.ref.wet : first.ref).tip;
+  const takeHome = first ? t('takeFirst', { tip: L(firstTip) }) : t('takeAll');
+  const lessons = sorted.map((p) => {
     const rec = result.records.find((r) => r.pid === p.pid);
     const data = rec.variant === 'wet' ? p.ref.wet : p.ref;
     const st = rec.status;
@@ -909,7 +971,7 @@ async function showResult(result) {
     </div>
     <div class="result-cheer">
       <div class="gecko-host" id="result-gecko"></div>
-      <p class="bubble">${esc(ending)}</p>
+      <p class="bubble">${esc(takeHome)}</p>
     </div>
     <h1 id="result-title" class="sr-only">${esc(t(headlineKey, { score: result.score10 }))}</h1>
     <div class="stats">
@@ -1161,6 +1223,7 @@ async function openChecklist(mode, from = '') {
   const list = C.checklists[mode];
   if (!list) return openGuides(from || 'link');
   track('checklist_open', { mode, label: from });
+  store.set(GUIDES_READ_KEY, [...new Set([...guidesRead(), mode])]);
   const g = guideOf(mode);
   const hz = g && C.config.hazards?.[g.hazard];
   const pre = getLang() === 'en' ? '/en' : '';

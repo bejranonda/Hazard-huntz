@@ -706,12 +706,21 @@ What to do next, as task cards. Each card says who can do it, why it matters, th
 - **Not done then:** #104 (English choice sheets at 125 %, "go-bag" in the lessons, the gas lesson's carousel "why"): done in v1.18.2 ([N41](#n41-what-visitor-audit-6-left-v1182)).
 - **Done when:** the checks pass, it is live, and row 98 (the print pack from LINE, heat today at the phone's largest text) is filled ([L6](#l6-real-phone-test-matrix)).
 
+### N51. An app people want to open (v1.23.0)
+
+- **Who:** AI-ready ("Continue all, Improve or revise to make the app attractive to use", 27 Dec 2026) · **Status:** Done (29 Dec 2026, v1.23.0) · **Issues:** F252–F255, #109 closed
+- **What:** (1) The start screen opens on a drawn home that fills in as the household reads a guide, checks its supplies and writes its plan; น้องจก names the next step. (2) The season's game shows a strip of today's real house. (3) The result gives one thing to remember instead of the card's sentence again, and the card's rank no longer covers its marks. (4) Every generated page has a header with น้องจก, numbered steps and real buttons. (5) CI plays the three season dates.
+- **How it was checked:** see [HANDOFF §1](../HANDOFF.md#1-in-one-minute) ("Checks (v1.23.0)"); screenshots before and after at 320, 360, 390, 480 and 768 px, 100, 125 and 150 % text, Thai and English; every generated page at 320 px and three text sizes (132 loads, none sideways).
+- **Not done, on purpose:** no points, streak badges, reminders or prizes for preparing (a household that stops at one thing has still done one thing); no new mode, tool or lesson; nothing measured about who finishes the home (it would be a new event about what people did).
+- **What would show that it worked:** ten people at [docs/11](11-owner-hour.md)'s phone test saying what the dashed outlines mean without being told; after launch, more `kit` and `plan` opens per start than before ([05-metrics](05-metrics.md)).
+- **Done when:** the checks pass, it is live, and row 108 of the phone matrix is filled.
+
 ### N50. The sister app's new address, and three dates at once (v1.22.1)
 
 - **Who:** AI-ready (ภัยรอบบ้าน's B41, pasted by the owner, 13 Dec 2026; "Continue all for me", 15 Dec 2026) · **Status:** Done (15 Dec 2026, v1.22.1) · **Issues:** F251
 - **What:** (1) ภัยรอบบ้าน moved to https://riskaround.com on 4 Dec 2026 and asked for the new address at the next release: `config.json → riskAppUrl` changed, the build rewrote every page that links it, and [docs/10](10-family.md) records it with a paste for ภัยรอบบ้าน. FloodWatch recorded B41 in its own repository the same day (its `docs/SISTER_APPS.md`, commit 6f05305); nothing there links the page. (2) `npm run smoke:seasons` runs the smoke test on its three dates at once, in place of N49's "season only" idea: every check still runs on every date. (3) The smoke report no longer loses its end when read through a slow pipe (F251).
 - **How it was checked:** the build clean; 61 unit tests; the smoke test on three dates, one after another (244, 246, 246) and then at once three times (the third with the F251 fix: every report whole); one date alone timed at 346 s against 366 s for all three at once; live: the start screen's link in Thai and English, and no page naming the old address.
-- **Not done, on purpose:** CI still runs the smoke test on one date ([#109](KNOWN_ISSUES.md#109-ci-runs-the-smoke-test-on-one-date)); switching its job to `npm run smoke:seasons` should cost about a minute a push and waits for the owner's word.
+- **Not done then:** CI ran the smoke test on one date ([#109](KNOWN_ISSUES.md#109-ci-runs-the-smoke-test-on-one-date)); done in v1.23.0 ([N51](#n51-an-app-people-want-to-open-v1230)), a runner per date.
 - **Done when:** the checks pass and it is live; row 91 of the phone matrix (arriving from ภัยรอบบ้าน) is run on the new address, and check 7 of [docs/11](11-owner-hour.md) (the way out) since 19 Dec 2026.
 
 ### N49. Five improvements and a pause on new modes (v1.22.0)

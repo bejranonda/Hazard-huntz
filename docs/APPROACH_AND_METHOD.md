@@ -683,3 +683,13 @@ The owner asked to "suggest, then validate and make it finish" the Thai read of 
 3. **Record the environment as found, with the date:** the cloud browser had changed from Chromium 141 to Chrome for Testing 158 without notice.
 4. **An open suggestion becomes a known issue with an owner:** "CI runs one date" is #109, so it is not lost when the session ends.
 5. **The counts the runs print stay the reference;** a number written in a document is the one from the release it names.
+
+## 56. "Make it attractive": find the reason to come back first (v1.23.0)
+
+1. **Look at the live app as a stranger, and write down what each screen gives you.** The start screen gave a list of buttons; the game card gave a word and an icon; the result gave the same sentence twice; the pages gave a wall of text. None was broken, so no check had ever complained.
+2. **Attractive means a reason, then a look.** Colour alone would have dressed the list. What was missing was something of the reader's own that changes when they do something useful, so the picture became their home and the three tools fill it in. The look followed from that.
+3. **Use what is already true.** The scene reads four things the phone already kept (one new list of ids); the game's picture is today's real house; the result's tip is one of the lessons. Nothing was invented, and no advice was touched, so nothing new needs a review.
+4. **Decide what it must not become** before building it: no points, streaks or reminders for getting ready for a disaster ([GUIDELINES rule 118](GUIDELINES.md#8-rules-that-come-from-bugs-we-already-hit)).
+5. **Keep the promises of the old screen:** the three tools on the first screen at 320 × 460, no sideways scroll at 150 % text, 44 px targets. Two old checks failed on the way (the three tools at 320 × 460, `/flood` at 150 % text) and were right; the design changed, not the checks. Only the checks of things moved on purpose were rewritten (the ending on the result, the safety book's "0/110").
+6. **Walk every way in, not only the front door.** The screen was polished for a newcomer; a friend's challenge, the way most people will arrive, still had the logo printed across the house until the last round of screenshots (LESSONS D45).
+7. **Whether people like it is not proven.** The checks prove that it fits and tells the truth. Ten people with a phone would say more ([docs/11](11-owner-hour.md)).

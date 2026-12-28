@@ -4,6 +4,30 @@ This project uses [semantic versioning](https://semver.org/). Each release is ta
 
 ## [Unreleased]
 
+## [1.23.0] — 2026-12-29
+
+**A start screen worth opening twice: a picture of a home that fills in as you prepare yours.** The owner asked to "improve or revise to make the app attractive to use". No advice, number, level, source or lesson changed, and no daily house moved. ([ROADMAP N51](docs/ROADMAP.md#n51-an-app-people-want-to-open-v1230), [KNOWLEDGE §56](docs/KNOWLEDGE.md#56-a-home-that-fills-in-and-the-look-of-the-pages-v1230), [KNOWN_ISSUES F252–F255](docs/KNOWN_ISSUES.md#in-v1230-29-dec-2026))
+
+### Added
+
+- **The home on the start screen.** A drawn scene (sky, hills, one house, น้องจก) replaces the plain header. Three dashed outlines wait beside the house: a list on its wall, an emergency bag with a bottle, a signpost. Each is filled in when this household opens a guide, answers the home check or writes its plan; a round played lights the windows and hangs flags. The line under it counts ("🏠 ทำแล้ว 1 จาก 3 อย่าง"), น้องจก names the next step, and the finished tile gets a ✓ and says what was done ("อ่านแล้ว 1 จาก 9 เรื่อง"). It is read from the phone; nothing about it is sent, and nothing is locked, scored or lost.
+- **The season's game shows today's house:** a strip of the real room, with a "?" on the things to look at; it turns with the date at midnight.
+- **A header on every page:** the hazard, guide-only and tool pages open with a green band and น้องจก in that hazard's gear, their steps are numbered cards that count on across before, during and after, and their links are full-width buttons.
+- **CI plays all three season dates,** each on a runner of its own (#109 closed).
+- **Tests:** 64 unit tests (+3) and 249–251 browser checks (+5): the home fills in step by step and tells nobody; the season's picture; the start picture on 9 screens in two languages; every generated page at 320 px with 150 % text; the result card's score, rank and marks never touch; CI's dates are `smoke:seasons`' own; the pages' numbering.
+
+### Changed
+
+- **The result says something new under the card:** the first lesson that was not right ("จำข้อนี้ไว้ก่อน: …"), or an invitation to play it with the family when all were. It used to repeat the card's own sentence (F253).
+- **Words a newcomer can use:** the tagline is "รู้ว่าต้องทำอะไร เตรียมอะไร ทุกภัย" / "Get ready at home for any disaster"; the safety book says what it is ("📖 สมุดบ้านรอด 110 เรื่อง") until the first lesson is in it, not "0/110"; the line about rooms that were "coming soon" is gone. Each tool's tile has its own soft colour.
+- **A friend's challenge** opens with the name over the hills and the challenge first; the home and its count wait for the next visit.
+- The privacy text names the guides opened among the things kept on the device.
+
+### Fixed
+
+- The rank on the result card covered the row of ✓ marks when the ending ran to two lines (F252).
+- The only quick button left on the start screen (in a season with no "check" link) took half the row (F254); two tiles carried an empty `id` (F255).
+
 ### Docs
 
 - **A doc pass after v1.22.1** (19 Dec 2026, no code or content change): [docs/11](docs/11-owner-hour.md)'s check 7 also taps the guide's 📍 link, which should open riskaround.com (the v1.22.1 report had said row 91 was among the ten checks; it was not, LESSONS E16). HANDOFF's and the test checklist's command blocks carry today's counts (61 tests, 244–246 checks) and `smoke:seasons`, as does docs/03; HANDOFF's tag list says only `v1.0.0` is tagged. AGENTS' browser note records Chrome for Testing 158 at `/opt/pw-browsers/chromium` (it said Chromium 141), and the definition of done names `smoke:seasons`. README's layout lists `houses.mjs`, `smoke-seasons.mjs` and `houses.json`. New: KNOWN_ISSUES #109 (CI runs one date), GUIDELINES rule 117 (a report is whole before the test exits), KNOWLEDGE §55 (the browser, CI), APPROACH §55, LESSONS E16, ROADMAP N50's open suggestion.

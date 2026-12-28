@@ -9,6 +9,7 @@
 // Usage: node tools/build.mjs [--docs]   (SITE_URL=https://example.org)
 
 import fs from 'node:fs';
+import { geckoSVG } from '../public/js/mascot.js';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import zlib from 'node:zlib';
@@ -1046,7 +1047,7 @@ const floodDuring = (lang) => {
   if (!F) return '';
   return `<h2 id="during">${esc(L2(F.title, lang))}</h2>
 <p>${esc(L2(F.intro, lang))}</p>
-<ol>
+<ol class="steps" role="list">
 ${F.during.map((x) => `<li>${kitText(x, lang)}<br>${kitSrcSpan([x], lang)}</li>`).join('\n')}
 </ol>
 <h3 id="levels">${esc(L2(F.levelsTitle, lang))}</h3>
@@ -1111,7 +1112,7 @@ if (FONT_FACES.length !== 4) err(`app.css: expected 4 Kanit @font-face rules for
 // One template for every plain page (/learn, the hazard pages, both languages).
 const SEO_CSS = `${FONT_FACES.join('\n')}
 body{margin:0;background:#FFF4E3;color:#2b2118;font:1.0625rem/1.65 Kanit,"Noto Sans Thai",Tahoma,sans-serif}
-main{max-width:720px;margin:0 auto;padding:20px 16px 48px}
+main{max-width:720px;margin:0 auto;padding:0 16px 48px}main>:first-child:not(.pg){margin-top:20px}
 .nw{white-space:nowrap}p,li,h1,h2,h3{text-wrap:pretty}
 h1{font-size:1.6em;line-height:1.3;margin:.3em 0}h2{margin-top:2em;border-bottom:3px solid #f2c48d}
 h3{margin:0 0 .2em;font-size:1.1em}article{background:#fff;border-radius:14px;padding:14px 16px;margin:14px 0}
@@ -1126,15 +1127,24 @@ article p{margin:.35em 0}.en{display:block;color:#6b5a4a;font-size:.86em}h3 .en{
 .top a,.check a,a.tool-a{display:inline-block;min-height:44px;padding:10px 0;line-height:1.5;box-sizing:border-box}.play{display:flex;flex-wrap:wrap;gap:10px}.tix a[aria-current]{background:#f2c48d;color:#3E2A1E}
 .jump{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.jump a{display:inline-block;min-height:44px;padding:9px 14px;line-height:1.4;border:2px solid #f2c48d;border-radius:999px;background:#fff;text-decoration:none;font-size:.92em;box-sizing:border-box}
 .tel{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0}.tel a{display:inline-grid;place-items:center;min-width:64px;min-height:44px;padding:2px 10px;border-radius:18px;background:#FDE3DA;color:#8A2E12;font-weight:600;text-decoration:none;box-sizing:border-box;line-height:1.2;text-align:center}.tel small{display:block;max-width:11em;font-size:.72em;font-weight:500;line-height:1.2}
+.pg{position:relative;margin:0 -16px 14px;padding:12px 16px 16px;border-radius:0 0 26px 26px;background:linear-gradient(#A9DCF5,#E3F5FC 62%,#BFE0A6 62.5%,#8CC45E);background:radial-gradient(130% 60px at 30% 100%,#8CC45E 98%,transparent),radial-gradient(110% 64px at 88% 100%,#BFE0A6 98%,transparent),linear-gradient(#A9DCF5,#E3F5FC)}
+.pg h1{margin:.2em 0 1.1em;padding-right:104px}.pg a{color:#7a3a00}.pg-gk{position:absolute;right:14px;bottom:8px;width:92px;height:100px}.pg-gk svg{display:block;width:100%;height:100%}
+.steps{counter-reset:c;margin:.6em 0;padding:0;list-style:none}.steps>li{position:relative;margin:8px 0;padding:9px 12px 9px 52px;border-radius:14px;background:#fff;box-shadow:0 2px 0 #EBD8BF;counter-increment:c}.steps>li::before{content:counter(c);position:absolute;left:10px;top:8px;width:30px;height:30px;border-radius:50%;background:#FFC83D;color:#3E2A1E;font-weight:600;line-height:30px;text-align:center}
+.check{margin:8px 0}.check>a:only-child{display:block;min-height:50px;padding:11px 14px;border:2px solid #EBD8BF;border-radius:14px;background:#fff;box-shadow:0 3px 0 #EBD8BF;color:#3E2A1E;font-weight:600;text-decoration:none}
 h2,h3,li{scroll-margin-top:8px}.ln{margin:.1em 0 .2em;padding-left:1.2em}.ln li{margin:.1em 0}li:target{list-style:none;background:#fff;border-radius:10px;box-shadow:0 0 0 6px #fff,0 0 0 9px #f2c48d}.top{font-size:.9em;margin:0}
 h2 .en{display:inline;margin-left:.4em;font-size:.7em}
-@media (max-width:380px){.tel .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}h1{font-size:1.3em;line-height:1.25;margin:.2em 0}h2{font-size:1.2em;margin-top:.9em}.tel a{min-width:56px}.jump,.tel{margin:4px 0}main{padding-top:8px}.top{font-size:.85em}}`;
+@media (max-width:380px){.tel .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}h1{font-size:1.3em;line-height:1.25;margin:.2em 0}h2{font-size:1.2em;margin-top:.9em}.tel a{min-width:56px}.jump,.tel{margin:4px 0}.top{font-size:.85em}.pg{margin-bottom:6px;padding:2px 16px 14px;border-radius:0 0 18px 18px;background:radial-gradient(130% 24px at 30% 100%,#8CC45E 98%,transparent),radial-gradient(110% 28px at 88% 100%,#BFE0A6 98%,transparent),linear-gradient(#A9DCF5,#E3F5FC)}.pg h1{margin:0 0 .55em;padding-right:0}.pg-gk{display:none}.steps>li{margin:6px 0;padding:7px 10px 7px 46px}.steps>li::before{left:8px;top:6px}}`;
 // Thai words in config.json → keepTogether never break across lines (the
 // same <span class="nw"> the app adds, util.js → keepWordsIn): text only,
 // never inside a tag or an attribute.
 const KEEP_RE = (config.keepTogether || []).length ? new RegExp([...config.keepTogether].sort((a, b) => b.length - a.length).join('|'), 'g') : null;
 const keepHtml = (html) => (KEEP_RE ? html.split(/(<[^>]*>)/).map((part, i) => (i % 2 ? part : part.replace(KEEP_RE, '<span class="nw">$&</span>'))).join('') : html);
-const seoPage = ({ lang, title, desc, url, thPath, enPath, image, ld, main }) => `<!doctype html>
+// The top of every plain page (v1.23.0): the way home and the H1 on the start screen's sky, with น้องจก
+// dressed for the hazard. On a small phone น้องจก steps aside, so the first line stays on the first screen.
+const pageHead = (main, prop = 'none') => main.replace(/^<main>\n(<p class="top">[\s\S]*?<\/p>\n<h1[^>]*>[\s\S]*?<\/h1>)/,
+  (m, top) => `<main>\n<header class="pg">\n<div class="pg-gk">${geckoSVG({ prop })}</div>\n${top}\n</header>`);
+const propOfHazard = (h) => MODES.find((m) => m.id === h.modes[0])?.prop || GUIDES.find((g) => g.id === h.guides[0])?.prop || 'none';
+const seoPage = ({ lang, title, desc, url, thPath, enPath, image, ld, main, prop }) => `<!doctype html>
 <html lang="${lang}">
 <head>
 <meta charset="utf-8">
@@ -1164,7 +1174,7 @@ ${SEO_CSS}
 </style>
 </head>
 <body>
-${lang === 'th' ? keepHtml(main) : main}
+${lang === 'th' ? keepHtml(pageHead(main, prop)) : pageHead(main, prop)}
 </body>
 </html>
 `;
@@ -1188,7 +1198,7 @@ const clSrc = (c, lang) => (c.sources?.length ? `<br><span class="src">${esc((la
 const checklistsTh = (ids, level = 3, title = true) => ids.filter((m) => checklists[m]).map((m) => {
   let n = 0;
   const hp = title ? level + 1 : level;
-  return `${title ? `<h${level} id="cl-${m}">${T(checklists[m].title)} ${En(checklists[m].title)}</h${level}>\n` : ''}${phaseGroups(checklists[m]).map((g) => `${g.p ? `<h${hp} id="${m}-${g.p}">${esc(phaseName(checklists[m], g.p, 'th'))}</h${hp}>\n` : ''}<ol start="${n + 1}">${g.items.map((c) => (n++, `<li>${esc(c.th)}${clSrc(c, 'th')}</li>`)).join('')}</ol>`).join('\n')}`;
+  return `${title ? `<h${level} id="cl-${m}">${T(checklists[m].title)} ${En(checklists[m].title)}</h${level}>\n` : ''}${phaseGroups(checklists[m]).map((g) => `${g.p ? `<h${hp} id="${m}-${g.p}">${esc(phaseName(checklists[m], g.p, 'th'))}</h${hp}>\n` : ''}<ol class="steps" role="list" start="${n + 1}" style="counter-reset:c ${n}">${g.items.map((c) => (n++, `<li>${esc(c.th)}${clSrc(c, 'th')}</li>`)).join('')}</ol>`).join('\n')}`;
 }).join('\n');
 const helplineHtml = `<ul class="help">${helplines.helplines.map((h) => `<li><a href="tel:${h.number}"><b>${h.number}</b></a> ${T(h.who)}: ${T(h.what)}</li>`).join('')}</ul>`;
 
@@ -1289,7 +1299,7 @@ ${lessonsBy[id].map(enLesson).join('\n')}`).join('\n');
 const checklistsEn = (ids, level = 3, title = true) => ids.filter((m) => checklists[m]).map((m) => {
   let n = 0;
   const hp = title ? level + 1 : level;
-  return `${title ? `<h${level} id="cl-${m}">${esc(checklists[m].title.en)}</h${level}>\n` : ''}${phaseGroups(checklists[m]).map((g) => `${g.p ? `<h${hp} id="${m}-${g.p}">${esc(phaseName(checklists[m], g.p, 'en'))}</h${hp}>\n` : ''}<ol start="${n + 1}">${g.items.map((c) => (n++, `<li>${esc(c.en)}${clSrc(c, 'en')}</li>`)).join('')}</ol>`).join('\n')}`;
+  return `${title ? `<h${level} id="cl-${m}">${esc(checklists[m].title.en)}</h${level}>\n` : ''}${phaseGroups(checklists[m]).map((g) => `${g.p ? `<h${hp} id="${m}-${g.p}">${esc(phaseName(checklists[m], g.p, 'en'))}</h${hp}>\n` : ''}<ol class="steps" role="list" start="${n + 1}" style="counter-reset:c ${n}">${g.items.map((c) => (n++, `<li>${esc(c.en)}${clSrc(c, 'en')}</li>`)).join('')}</ol>`).join('\n')}`;
 }).join('\n');
 const helplineEn = `<ul class="help">${helplines.helplines.map((h) => `<li><a href="tel:${h.number}"><b>${h.number}</b></a> ${esc(h.who.en)}: ${esc(h.what.en)}</li>`).join('')}</ul>`;
 const learnTitleEn = fill(E.learnTitle, { n: nLessons });
@@ -1345,7 +1355,7 @@ for (const h of hazardList) {
   const titleTh = fill(S[`hazard${H}Title`], { n });
   writeSeo(`${h.slug}.html`, seoPage({
     lang: 'th', title: titleTh, desc: S[`hazard${H}Desc`], url: thUrl, thPath: `/${h.slug}`, enPath: `${EN}/${h.slug}`,
-    image: `/og/checklist-${h.modes[0] || h.guides[0]}.png`, ld: ld('th', thUrl, titleTh),
+    image: `/og/checklist-${h.modes[0] || h.guides[0]}.png`, ld: ld('th', thUrl, titleTh), prop: propOfHazard(h),
     main: `<main>
 <p class="top"><a href="/">${esc(og.siteName)}</a> · <a href="/learn">${esc(fill(S.allLessons, { n: nLessons }))}</a><span class="nw"> · <a href="${EN}/${h.slug}" lang="en" hreflang="en">English</a></span></p>
 <h1>${esc(S[`hazard${H}H1`])}</h1>
@@ -1380,7 +1390,7 @@ ${hazardChips('th', h.id)}
   const titleEn = fill(E[`hazard${H}Title`], { n });
   const enHtml = seoPage({
     lang: 'en', title: titleEn, desc: E[`hazard${H}Desc`], url: enUrl, thPath: `/${h.slug}`, enPath: `${EN}/${h.slug}`,
-    image: `/og/en/checklist-${h.modes[0] || h.guides[0]}.png`, ld: ld('en', enUrl, titleEn),
+    image: `/og/en/checklist-${h.modes[0] || h.guides[0]}.png`, ld: ld('en', enUrl, titleEn), prop: propOfHazard(h),
     main: `<main>
 <p class="top"><a href="${EN}/">${esc(ogEn.siteName)}</a> · <a href="${EN}/learn">${esc(fill(E.allLessons, { n: nLessons }))}</a><span class="nw"> · <a href="/${h.slug}" lang="th" hreflang="th">ภาษาไทย</a></span></p>
 <h1>${esc(E[`hazard${H}H1`])}</h1>
@@ -1602,7 +1612,7 @@ ${hazardChips(lang)}
 <p class="tip">🔒 ${esc(L2({ th: kitFile.ui.th[privacyKey[tool]], en: kitFile.ui.en[privacyKey[tool]] }, lang))}</p>
 ${['air', 'hot', 'mask'].includes(tool) ? riskLine(lang) : ''}
 <h2>${esc(X[`${tool}PageList`])}</h2>
-<ol>
+<ol class="steps" role="list">
 ${rows}
 </ol>
 <p class="play"><a class="cta" href="${pre}/?open=${tool}">${esc(X[`${tool}PageCta`])}</a></p>

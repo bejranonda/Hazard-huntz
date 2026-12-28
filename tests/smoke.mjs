@@ -238,10 +238,10 @@ try {
     await shot(page, '05-result');
     const card = await page.evaluate(() => document.querySelector('#card-img').naturalWidth);
     check('result card is 1080 px wide', card === 1080, String(card));
-    const ending = await page.evaluate(() => [document.querySelector('#result .bubble').textContent, document.querySelector('#card-img').alt]);
+    const ending = await page.evaluate(() => [document.querySelector('#result .bubble').textContent, document.querySelector('#card-img').alt, document.querySelector('.lesson:not(.correct) .tip')?.textContent]);
     const endings = ['cheerPerfectPrepare', 'cheerHighPrepare', 'cheerMidPrepare', 'cheerLowPrepare'].flatMap((k) => STR.th[k]);
-    const plain = ending[0].replace(/[\p{Extended_Pictographic}\u{FE0F}\u{200D}]/gu, '').replace(/\s+/g, ' ').trim();
-    check('the ending on the result screen is a prepare ending, and the shared card carries it (alt text)', endings.includes(ending[0]) && ending[1].endsWith(plain), ending.join(' | '));
+    const plain = (x) => x.replace(/[\p{Extended_Pictographic}\u{FE0F}\u{200D}]/gu, '').replace(/\s+/g, ' ').trim();
+    check('the shared card carries a prepare ending (alt text); under it น้องจก names the first lesson that was not right, not the same sentence again (v1.23.0)', endings.some((x) => ending[1].endsWith(plain(x))) && !!ending[2] && ending[0] === STR.th.takeFirst.replace('{tip}', ending[2]), ending.join(' | '));
     check('lessons list has every target', (await page.$$('.lesson')).length >= 5);
     check('help numbers listed', (await page.$$eval('.help-list .num', (n) => n.map((x) => x.textContent))).join() .includes('1784'));
     await page.click('#btn-share');
@@ -479,11 +479,11 @@ try {
     const { ctx, page } = await newPage();
     await page.goto(`${BASE}/`, { waitUntil: 'networkidle' });
     const chip = (await page.textContent('#btn-book')).trim();
-    check('start screen shows the safety book count', /0\/\d{2}/.test(chip), chip);
+    check('a newcomer reads what the safety book is, not "0/110" (v1.23.0)', /\d{2,}/.test(chip) && !/0\//.test(chip), chip);
     await page.click('#btn-book');
     await page.waitForSelector('.book-grid li');
     const rows = await page.$$eval('.book-list li, .book-grid li', (l) => l.length);
-    check('safety book lists every playable lesson', rows === Number(chip.match(/\/(\d+)/)[1]), String(rows));
+    check('safety book lists every playable lesson', rows === Number(chip.match(/(\d+)/)[1]), String(rows));
     const topicCount = await page.$$eval('.book-topic', (l) => l.length);
     const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, 'public/content/config.json'), 'utf8'));
     check('safety book is grouped by topic', topicCount === cfg.topics.length, String(topicCount));
@@ -1696,6 +1696,123 @@ try {
       [sized[16].th, sized[16].en, big.th, big.en].every((x) => x.n >= 80 && !x.tight.length), `least room: 100 % th ${sized[16].th.least} en ${sized[16].en.least}, 125 % th ${big.th.least} en ${big.en.least} px (closest at 125 %: th ${big.th.closest}; en ${big.en.closest})${[sized[16].th, sized[16].en, big.th, big.en].flatMap((x) => x.tight).length ? ` | tight: ${[sized[16].th, sized[16].en, big.th, big.en].flatMap((x) => x.tight).join(' ')}` : ''}`);
     check('text at 100 %: no choice sheet scrolls at 320 x 568, Thai or English, every answer 44 px or more (v1.18.5)',
       sized[16].th.n >= 80 && !sized[16].th.scroll.length && !sized[16].en.scroll.length && Object.values(sized[16]).every((x) => !x.small && x.x), JSON.stringify(sized[16]));
+  }
+
+  // v1.23.0: the home on the start screen fills in as this household reads a guide, checks its supplies
+  // and writes its plan; it is read from the device and nothing about it is sent.
+  {
+    const { ctx, page } = await newPage({ width: 390, height: 760 });
+    await page.goto(`${BASE}/`, { waitUntil: 'networkidle' });
+    const see = () => page.evaluate(() => ({
+      has: ['guide', 'kit', 'plan', 'play'].filter((k) => document.querySelector('#home-scene').classList.contains(`has-${k}`)).join(),
+      ticks: [...document.querySelectorAll('.hub-btn.is-done')].map((b) => b.dataset.open).join(), // each ✓ inside its icon's width, so never on the words
+      onWords: [...document.querySelectorAll('.hub-btn.is-done .hub-ico')].filter((i) => parseFloat(getComputedStyle(i, '::after').right) < 0).length,
+      line: document.querySelector('#home-done').textContent, says: document.querySelector('#hero-bubble').textContent, guide: document.querySelector('#guide-chip').textContent,
+    }));
+    const T = STR.th;
+    const some = (n) => T.homeSome.replace('{n}', n).replace('{total}', 3);
+    const s0 = await see();
+    const from = sent.length;
+    await page.click('[data-open="guide"]');
+    await page.click('[data-guide="quake"]');
+    await page.waitForSelector('.check-list');
+    await page.click('#sheet-x');
+    await page.waitForTimeout(500);
+    const s1 = await see();
+    await page.click('[data-open="plan"]');
+    await page.fill('.plan-form input[name="meet"]', 'secret-place');
+    await page.click('#sheet-x');
+    await page.waitForTimeout(500);
+    const s2 = await see();
+    await page.evaluate(() => { localStorage.setItem('brm:kit', JSON.stringify({ people: 3, flags: [], have: ['water'], answered: true, pct: 8 })); localStorage.setItem('brm:plays', '1'); });
+    await page.reload({ waitUntil: 'networkidle' });
+    const s3 = await see();
+    await page.evaluate(() => window.dispatchEvent(new Event('pagehide')));
+    await page.waitForTimeout(300);
+    const leak = sent.slice(from).join('').match(/secret-place|guides-read|homeSome|has-plan/);
+    check('the home on the start screen fills in: nothing at first; a guide read; then the plan; then the supplies and a round (v1.23.0)',
+      !s1.onWords && !s3.onWords && s0.has === '' && s0.ticks === '' && s0.line === T.homeStart && s0.says === T[`hero${capM(START.mode)}`]
+      && s1.has === 'guide' && s1.ticks === 'guide' && s1.line === some(1) && s1.says === T.homeNextKit && s1.guide === T.hubGuideRead.replace('{n}', 1).replace('{total}', CFG.guides.length)
+      && s2.has === 'guide,plan' && s2.line === some(2) && s2.says === T.homeNextKit
+      && s3.has === 'guide,kit,plan,play' && s3.ticks === 'guide,kit,plan' && s3.line === T.homeAll.replace('{total}', 3), JSON.stringify([s0, s1, s2, s3]));
+    check('what fills the home in stays on the device (v1.23.0)', !leak && !page.errors.length, String(leak || page.errors.join(' | ')));
+    const pic = await page.evaluate(() => {
+      const svg = document.querySelector('.mode-btn.is-default .mode-pic svg');
+      const ids = [...document.querySelectorAll('[id]')].map((e) => e.id);
+      const r = svg?.getBoundingClientRect();
+      return { marks: svg?.querySelectorAll('.pv-mark').length || 0, things: svg?.querySelectorAll('use').length || 0, lost: [...(svg?.querySelectorAll('use') || [])].filter((u) => !document.querySelector(u.getAttribute('href'))).length, dup: ids.filter((x, i) => ids.indexOf(x) !== i), h: Math.round(r?.height || 0), others: document.querySelectorAll('.mode-btn:not(.is-default) .mode-pic svg').length };
+    });
+    // left open past midnight: the date under the cards and the picture turn together
+    const turned = await page.evaluate(async () => {
+      const el = document.querySelector('.mode-btn.is-default .mode-pic');
+      const day = el.dataset.day;
+      const now = Date.now;
+      Date.now = () => now() + 86400000;
+      const Was = Date;
+      globalThis.Date = new Proxy(Was, { construct: (T, a) => (a.length ? new T(...a) : new T(now() + 86400000)) });
+      document.querySelector('#btn-lang').click(); document.querySelector('#btn-lang').click(); // draws the start screen again
+      await new Promise((r) => { setTimeout(r, 400); });
+      return { day, next: el.dataset.day, svg: !!el.querySelector('svg .pv-mark'), ids: el.querySelectorAll('svg').length };
+    });
+    check("the season's card shows a strip of today's house with a \"?\" on its things, no id twice on the page, and tomorrow's after midnight (v1.23.0)", turned.day !== turned.next && turned.svg && turned.ids === 1 && pic.marks >= 1 && pic.things >= pic.marks && !pic.lost && !pic.dup.length && pic.h >= 100 && !pic.others, JSON.stringify([pic, turned]));
+    await ctx.close();
+  }
+
+  // v1.23.0: the picture's words never cover the house or run off the screen, at every size and text setting.
+  {
+    const bad = [];
+    let seen = 0;
+    for (const [lang, pre] of [['th', ''], ['en', '/en']]) for (const [w, h, px] of [[320, 460, 16], [320, 568, 16], [320, 640, 20], [320, 640, 24], [360, 640, 16], [360, 640, 20], [390, 844, 16], [430, 932, 24], [768, 1024, 16]]) {
+      const c5 = await newPage({ width: w, height: h, locale: lang === 'en' ? 'en-GB' : 'th-TH' });
+      if (px !== 16) await (await c5.ctx.newCDPSession(c5.page)).send('Page.setFontSizes', { fontSizes: { standard: px, fixed: 13 } });
+      await c5.page.goto(`${BASE}${pre}/`, { waitUntil: 'networkidle' });
+      const r = await c5.page.evaluate(() => {
+        const box = (s) => { const e = document.querySelector(s); return e && e.getClientRects().length ? e.getBoundingClientRect() : null; };
+        const parts = [...document.querySelectorAll('.ha-house')].map((e) => e.getBoundingClientRect());
+        const house = { left: Math.min(...parts.map((p) => p.left)), right: Math.max(...parts.map((p) => p.right)), top: Math.min(...parts.map((p) => p.top)), bottom: Math.max(...parts.map((p) => p.bottom)) };
+        const over = (a) => !!a && a.left < house.right - 1 && a.right > house.left + 1 && a.top < house.bottom - 1 && a.bottom > house.top + 2;
+        const textBox = (s) => { const e = document.querySelector(s); const g = document.createRange(); g.selectNodeContents(e); return g.getBoundingClientRect(); };
+        const app = document.querySelector('#app').getBoundingClientRect();
+        const inside = ['.bubble-hero', '#hero-gecko', '.logo', '.tagline'].map(box).filter(Boolean).every((b) => b.left >= app.left - 0.5 && b.right <= app.right + 0.5);
+        const lines = Math.round(textBox('.logo').height / parseFloat(getComputedStyle(document.querySelector('.logo')).lineHeight));
+        const clip = [...document.querySelectorAll('#screen-start .hub-btn, #btn-book, #modes-more')].filter((e) => e.scrollHeight > e.clientHeight + 1 || e.scrollWidth > e.clientWidth + 1).map((e) => e.dataset.open || e.id);
+        const art = document.querySelector('.home-art').getBoundingClientRect();
+        return { cut: house.top < art.top + 1, words: [['bubble', box('.bubble-hero')], ['gecko', box('#hero-gecko')], ['tagline', textBox('.tagline')], ['logo', textBox('.logo')]].filter(([, b]) => over(b)).map(([n]) => n), inside, lines, clip, sw: document.querySelector('#screen-start').scrollWidth - document.querySelector('#screen-start').clientWidth };
+      });
+      seen++;
+      if (r.cut || r.words.length || !r.inside || r.sw > 0 || r.clip.length || (px === 16 && r.lines !== 1)) bad.push(`${lang} ${w}x${h} ${px}px: ${JSON.stringify(r)}`);
+      await c5.ctx.close();
+    }
+    // A friend's challenge, the page most shared links open: no house behind the name, and its button on the first screen.
+    for (const [w, h] of [[320, 568], [390, 760]]) {
+      const c7 = await newPage({ width: w, height: h });
+      await c7.page.goto(`${BASE}/c/p8?h=20261018`, { waitUntil: 'networkidle' });
+      const r = await c7.page.evaluate(() => ({ house: [...document.querySelectorAll('.ha-home, .hero-mascot, .home-done')].some((e) => e.getClientRects().length), go: document.querySelector('#btn-accept').getBoundingClientRect().bottom, art: document.querySelector('.home-art').getBoundingClientRect().height }));
+      if (r.house || r.go > h || r.art < 40) bad.push(`challenge ${w}x${h}: ${JSON.stringify(r)}`);
+      await c7.ctx.close();
+    }
+    check('the start picture: words and น้องจก clear of the house, its roof whole, nothing off the side or cut, the name on one line at normal text, 9 screens in two languages; a friend\'s challenge has only the hills, its button on the first screen (v1.23.0)', seen === 18 && !bad.length, bad.join(' | ') || `${seen} screens`);
+  }
+
+  // v1.23.0: every generated page has its header, and at 150 % text on a 320 px phone none scrolls sideways
+  // (the new buttons did on /flood: a flex box splits a kept Thai word into items of its own).
+  {
+    const bad = [];
+    let n = 0;
+    const names = fs.readdirSync(PUB).filter((f) => f.endsWith('.html') && !['index.html', '404.html', 'posts.html', 'print.html'].includes(f)).map((f) => f.slice(0, -5));
+    await Promise.all(['', '/en'].map(async (pre) => {
+      const c6 = await newPage({ width: 320, height: 640, locale: pre ? 'en-GB' : 'th-TH' });
+      await (await c6.ctx.newCDPSession(c6.page)).send('Page.setFontSizes', { fontSizes: { standard: 24, fixed: 13 } });
+      for (const g of names) {
+        await c6.page.goto(`${BASE}${pre}/${g}`, { waitUntil: 'load' });
+        await c6.page.evaluate(() => document.fonts.ready);
+        const r = await c6.page.evaluate(() => ({ sw: document.documentElement.scrollWidth, head: !!document.querySelector('header.pg h1') }));
+        n++;
+        if (r.sw > 320 || !r.head) bad.push(`${pre}/${g} ${JSON.stringify(r)}`);
+      }
+      await c6.ctx.close();
+    }));
+    check('every generated page has its header and never scrolls sideways at 320 px with 150 % text, Thai and English (v1.23.0)', n === names.length * 2 && n >= 40 && !bad.length, bad.join(' | ') || `${n} pages`);
   }
 
   // v1.22.0: a first-time visitor sees the season's game and one row for the others; a tap brings the

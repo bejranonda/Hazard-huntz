@@ -10,6 +10,8 @@
 >
 > **Since v1.10.0 three calculators** work out what to do from the household's answers: how long the fridge keeps in a power cut, what today's dust reading means for everyone at home, and how many days the pills last ([below](#calculators-the-fridge-dust-today-and-the-pills-v1100)). Since v1.10.1 they ask one question at a time and answer with a word first, in plain words.
 
+> **Since v1.23.0 the start screen draws the reader's home** and fills it in as they use the tools ([below](#the-home-that-fills-in-v1230)); the season's game shows a strip of today's real house.
+
 ## Design pillars
 
 1. **Useful first.** Since v1.9.0 that starts on the start screen: what to do, what to keep and who does what come before the game, and no advice is behind a round. Every target is a real action with an official source behind it (see [01-safety-content.md](01-safety-content.md)); the few that rest on a foreign agency only are flagged ⚠️ and say so. Every player leaves with the full lesson, including the items they missed.
@@ -209,6 +211,19 @@
 | **Guide picker** | The nine guides as tiles, in `config.json → guides` order (since v1.9.1: 🌊 น้ำท่วม: ก่อนน้ำมา, 🧹 น้ำท่วม: หลังน้ำลด, ⛰️ น้ำป่า ดินถล่ม, ⛈️ พายุ ฟ้าผ่า, 🏚️ แผ่นดินไหว, 🔥 ไฟไหม้, 🔦 ไฟดับ, 🌡️ อากาศร้อนจัด, 😷 ฝุ่น PM2.5), the alert's first with "ช่วงนี้" |
 | **A guide** (v1.9.1 layout) | The title; phase jump chips; "☎️ โทรฟรี" 1784 · 199 · 1669 (tap to dial; since v1.11.0 the guide's own numbers, each with whom it reaches under it, "1130 / ไฟดับ กทม. นนทบุรี สมุทรปราการ", and the power-cut guide first offers "🥛 ไฟดับอยู่ตอนนี้? ดูว่าของในตู้เย็นอะไรต้องทิ้ง"); 10 lines, grouped "ก่อนเกิด / ขณะเกิด / หลังเกิด" where they have phases (the heat guide names its own: เตรียมไว้ก่อน / วันที่ร้อนจัด / ถ้ามีคนเป็นลมแดด), ⚠️ on lines under review; the agencies, small, and one ⚠️ footnote; ▶ the game when there is one; 📖 the hazard page with every line's sources; "เตรียมบ้านต่อ": 🎒 เช็กของจำเป็น, 📝 แผนครอบครัว; "ส่งต่อให้คนที่บ้าน": four share buttons and the picture as a thumbnail; 🖨️ print; "← เรื่องอื่น" and "เสร็จแล้ว". ✕ at the top and the phone's back button close it ([KNOWLEDGE §30.2](KNOWLEDGE.md#302-sheets-the-back-button-and-sharing)) |
 | **A friend's challenge** | Hides the alert, the hub, the ภัยรอบบ้าน link and the game label: the challenge is why they came |
+
+### The home that fills in (v1.23.0)
+
+A list of tools is useful and gives no reason to come back. So the screen opens on one small home, the reader's own, with three things missing:
+
+| Dashed outline | What fills it in | What น้องจก says next |
+|---|---|---|
+| A list on the wall | opening any guide | "ต่อไป เช็กของจำเป็นกันไหม?" |
+| An emergency bag and a bottle | answering the home check | "ต่อไป ทำแผนครอบครัวกันไหม?" |
+| A signpost | writing anything in the plan | "ต่อไป อ่านสักเรื่อง ว่าต้องทำอะไรดีไหม?" when a guide is still to come |
+| (no outline) lit windows and flags | finishing a round: a bonus, never asked for | |
+
+Under it one line counts: "ทำทีละอย่าง แล้วดูบ้านหลังนี้ครบขึ้น" → "🏠 ทำแล้ว 1 จาก 3 อย่าง" → "🏠 ครบ 3 อย่างแล้ว ชวนอีกบ้านมาทำด้วยกันไหม?". Any order works. It never empties, scores, reminds or claims that a home is safe ([GUIDELINES rule 118](GUIDELINES.md#8-rules-that-come-from-bugs-we-already-hit)). The wireframe above is v1.9.0's; the hub in it now sits under the picture.
 
 - **Guides with a game and without.** Prepare, Return, dust, fire and the power cut keep their 10-item checklists as their guides, and ▶ starts the round. Flash floods and landslides, storms and lightning, earthquakes and extreme heat have guides only: every line carries its own sources and a phase, and their hazard pages lead with the guide.
 - **The result screen's "📋 เช็กลิสต์ 10 ข้อ"** opens that mode's guide; "← เรื่องอื่น" leads to the rest. The old checklist tabs are gone. Since v1.11.0 the button carries the guide's real title ("📋 เตรียมบ้านก่อนน้ำมา 10 ข้อ") in a "เตรียมบ้านต่อ" row right under share and challenge, with the hazard's tools and the check link ([KNOWLEDGE §33.12](KNOWLEDGE.md#3312-the-result-screens-next-steps)).

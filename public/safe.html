@@ -31,7 +31,7 @@
 @font-face { font-family: Kanit; font-weight: 400; font-display: swap; src: url(/fonts/kanit-latin-400.woff2) format("woff2"); unicode-range: U+0020-007E, U+00A0, U+00D7, U+2013-2014, U+2018-201D, U+2022, U+2026; }
 @font-face { font-family: Kanit; font-weight: 600; font-display: swap; src: url(/fonts/kanit-latin-600.woff2) format("woff2"); unicode-range: U+0020-007E, U+00A0, U+00D7, U+2013-2014, U+2018-201D, U+2022, U+2026; }
 body{margin:0;background:#FFF4E3;color:#2b2118;font:1.0625rem/1.65 Kanit,"Noto Sans Thai",Tahoma,sans-serif}
-main{max-width:720px;margin:0 auto;padding:20px 16px 48px}
+main{max-width:720px;margin:0 auto;padding:0 16px 48px}main>:first-child:not(.pg){margin-top:20px}
 .nw{white-space:nowrap}p,li,h1,h2,h3{text-wrap:pretty}
 h1{font-size:1.6em;line-height:1.3;margin:.3em 0}h2{margin-top:2em;border-bottom:3px solid #f2c48d}
 h3{margin:0 0 .2em;font-size:1.1em}article{background:#fff;border-radius:14px;padding:14px 16px;margin:14px 0}
@@ -46,21 +46,63 @@ article p{margin:.35em 0}.en{display:block;color:#6b5a4a;font-size:.86em}h3 .en{
 .top a,.check a,a.tool-a{display:inline-block;min-height:44px;padding:10px 0;line-height:1.5;box-sizing:border-box}.play{display:flex;flex-wrap:wrap;gap:10px}.tix a[aria-current]{background:#f2c48d;color:#3E2A1E}
 .jump{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.jump a{display:inline-block;min-height:44px;padding:9px 14px;line-height:1.4;border:2px solid #f2c48d;border-radius:999px;background:#fff;text-decoration:none;font-size:.92em;box-sizing:border-box}
 .tel{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0}.tel a{display:inline-grid;place-items:center;min-width:64px;min-height:44px;padding:2px 10px;border-radius:18px;background:#FDE3DA;color:#8A2E12;font-weight:600;text-decoration:none;box-sizing:border-box;line-height:1.2;text-align:center}.tel small{display:block;max-width:11em;font-size:.72em;font-weight:500;line-height:1.2}
+.pg{position:relative;margin:0 -16px 14px;padding:12px 16px 16px;border-radius:0 0 26px 26px;background:linear-gradient(#A9DCF5,#E3F5FC 62%,#BFE0A6 62.5%,#8CC45E);background:radial-gradient(130% 60px at 30% 100%,#8CC45E 98%,transparent),radial-gradient(110% 64px at 88% 100%,#BFE0A6 98%,transparent),linear-gradient(#A9DCF5,#E3F5FC)}
+.pg h1{margin:.2em 0 1.1em;padding-right:104px}.pg a{color:#7a3a00}.pg-gk{position:absolute;right:14px;bottom:8px;width:92px;height:100px}.pg-gk svg{display:block;width:100%;height:100%}
+.steps{counter-reset:c;margin:.6em 0;padding:0;list-style:none}.steps>li{position:relative;margin:8px 0;padding:9px 12px 9px 52px;border-radius:14px;background:#fff;box-shadow:0 2px 0 #EBD8BF;counter-increment:c}.steps>li::before{content:counter(c);position:absolute;left:10px;top:8px;width:30px;height:30px;border-radius:50%;background:#FFC83D;color:#3E2A1E;font-weight:600;line-height:30px;text-align:center}
+.check{margin:8px 0}.check>a:only-child{display:block;min-height:50px;padding:11px 14px;border:2px solid #EBD8BF;border-radius:14px;background:#fff;box-shadow:0 3px 0 #EBD8BF;color:#3E2A1E;font-weight:600;text-decoration:none}
 h2,h3,li{scroll-margin-top:8px}.ln{margin:.1em 0 .2em;padding-left:1.2em}.ln li{margin:.1em 0}li:target{list-style:none;background:#fff;border-radius:10px;box-shadow:0 0 0 6px #fff,0 0 0 9px #f2c48d}.top{font-size:.9em;margin:0}
 h2 .en{display:inline;margin-left:.4em;font-size:.7em}
-@media (max-width:380px){.tel .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}h1{font-size:1.3em;line-height:1.25;margin:.2em 0}h2{font-size:1.2em;margin-top:.9em}.tel a{min-width:56px}.jump,.tel{margin:4px 0}main{padding-top:8px}.top{font-size:.85em}}
+@media (max-width:380px){.tel .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}h1{font-size:1.3em;line-height:1.25;margin:.2em 0}h2{font-size:1.2em;margin-top:.9em}.tel a{min-width:56px}.jump,.tel{margin:4px 0}.top{font-size:.85em}.pg{margin-bottom:6px;padding:2px 16px 14px;border-radius:0 0 18px 18px;background:radial-gradient(130% 24px at 30% 100%,#8CC45E 98%,transparent),radial-gradient(110% 28px at 88% 100%,#BFE0A6 98%,transparent),linear-gradient(#A9DCF5,#E3F5FC)}.pg h1{margin:0 0 .55em;padding-right:0}.pg-gk{display:none}.steps>li{margin:6px 0;padding:7px 10px 7px 46px}.steps>li::before{left:8px;top:6px}}
 </style>
 </head>
 <body>
 <main>
+<header class="pg">
+<div class="pg-gk"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 130" class="gecko-svg" aria-hidden="true">
+  <path d="M74 101 C96 106 113 93 108 77 C105 67 94 69 97 78" fill="none" stroke="#3D2B1F" stroke-width="13" stroke-linecap="round"/>
+  <path d="M74 101 C96 106 113 93 108 77 C105 67 94 69 97 78" fill="none" stroke="#79C24A" stroke-width="8" stroke-linecap="round"/>
+  <ellipse cx="60" cy="93" rx="23" ry="20" fill="#79C24A" stroke="#3D2B1F" stroke-width="2.6"/>
+  <ellipse cx="60" cy="97" rx="14" ry="13" fill="#E7F6C5"/>
+  <circle cx="47" cy="84" r="2.2" fill="#A8DD72"/><circle cx="73" cy="83" r="1.8" fill="#A8DD72"/>
+  <g class="gk-boots">
+    <rect x="40" y="103" width="17" height="19" rx="5" fill="#FFC83D" stroke="#3D2B1F" stroke-width="2.4"/>
+    <rect x="63" y="103" width="17" height="19" rx="5" fill="#FFC83D" stroke="#3D2B1F" stroke-width="2.4"/>
+    <rect x="38" y="117" width="21" height="7" rx="3.5" fill="#D99A12" stroke="#3D2B1F" stroke-width="2.2"/>
+    <rect x="61" y="117" width="21" height="7" rx="3.5" fill="#D99A12" stroke="#3D2B1F" stroke-width="2.2"/>
+    <rect x="41" y="102" width="15" height="5" rx="2.5" fill="#FFE08A" stroke="#3D2B1F" stroke-width="1.8"/>
+    <rect x="64" y="102" width="15" height="5" rx="2.5" fill="#FFE08A" stroke="#3D2B1F" stroke-width="1.8"/>
+  </g>
+  <g class="gk-arms">
+    <ellipse cx="38" cy="93" rx="6" ry="10.5" transform="rotate(22 38 93)" fill="#79C24A" stroke="#3D2B1F" stroke-width="2.4"/>
+    <ellipse cx="82" cy="93" rx="6" ry="10.5" transform="rotate(-22 82 93)" fill="#79C24A" stroke="#3D2B1F" stroke-width="2.4"/>
+    <circle cx="33" cy="102" r="2.4" fill="#A8DD72" stroke="#3D2B1F" stroke-width="1.4"/>
+    <circle cx="87" cy="102" r="2.4" fill="#A8DD72" stroke="#3D2B1F" stroke-width="1.4"/></g>
+  <circle cx="43" cy="32" r="14" fill="#79C24A" stroke="#3D2B1F" stroke-width="2.6"/>
+  <circle cx="77" cy="32" r="14" fill="#79C24A" stroke="#3D2B1F" stroke-width="2.6"/>
+  <ellipse cx="60" cy="51" rx="38" ry="30" fill="#79C24A" stroke="#3D2B1F" stroke-width="2.6"/>
+  <path d="M30 38 Q60 27 90 38" fill="none" stroke="#79C24A" stroke-width="7"/>
+  <circle cx="60" cy="27" r="3.2" fill="#A8DD72"/><circle cx="51" cy="25" r="1.9" fill="#A8DD72"/><circle cx="69" cy="25" r="2.3" fill="#A8DD72"/>
+  <ellipse cx="33" cy="59" rx="6.5" ry="4" fill="#FF9F9F" opacity=".75"/>
+  <ellipse cx="87" cy="59" rx="6.5" ry="4" fill="#FF9F9F" opacity=".75"/>
+  <circle cx="55.5" cy="51" r="1.3" fill="#3D2B1F"/><circle cx="64.5" cy="51" r="1.3" fill="#3D2B1F"/>
+  <g class="gk-prop"></g>
+  <g class="gk-face">
+    <circle cx="43" cy="33" r="10.5" fill="#fff" stroke="#3D2B1F" stroke-width="2"/>
+    <circle cx="77" cy="33" r="10.5" fill="#fff" stroke="#3D2B1F" stroke-width="2"/>
+    <circle cx="45" cy="35" r="6" fill="#2B1D14"/><circle cx="79" cy="35" r="6" fill="#2B1D14"/>
+    <circle cx="43" cy="32.5" r="2.2" fill="#fff"/><circle cx="77" cy="32.5" r="2.2" fill="#fff"/>
+    <path d="M50 60 Q60 69 70 60" fill="none" stroke="#3D2B1F" stroke-width="2.6" stroke-linecap="round"/></g>
+  <g class="gk-front"></g>
+</svg></div>
 <p class="top"><a href="/"><span class="nw">บ้านรอดไหม</span>?</a> · <a href="/learn"><span class="nw">บทเรียน</span>ทั้งหมด 112 ข้อ</a><span class="nw"> · <a href="/en/safe" lang="en" hreflang="en">English</a></span></p>
 <h1>ส่งข่าวว่า<span class="nw">ปลอดภัย</span></h1>
+</header>
 <p class="play"><a class="cta" href="/?open=safe">💬 ส่งข่าวว่า<span class="nw">ปลอดภัย</span></a></p>
 <p>แตะว่าตอนนี้เป็นอย่างไร ใส่ว่าอยู่ที่ไหนถ้าต้องการ แล้วส่งทาง LINE หรือ SMS ไม่ส่งตำแหน่ง ไม่เก็บข้อความ</p>
 <p class="tip">🔒 ไม่ส่งตำแหน่ง ไม่เก็บข้อความ ส่งไปที่ห้องแชตที่เลือกเท่านั้น</p>
 
 <h2>มีอะไรบ้าง และ<span class="nw">ที่มา</span></h2>
-<ol>
+<ol class="steps" role="list">
 <li><b>ตอนนี้เป็นอย่างไร?</b><br>✅ <span class="nw">ปลอดภัย</span>ดี อยู่บ้าน<br>🏃 ย้ายไปที่<span class="nw">ปลอดภัย</span>แล้ว<br>🆘 ต้องการความ<span class="nw">ช่วยเหลือ</span> (ต้องการความ<span class="nw">ช่วยเหลือ</span> โทรหา<span class="nw">เจ้าหน้าที่</span>ก่อน: 1784, 1669)<br>ไม่ส่งตำแหน่ง ไม่เก็บข้อความ ส่งไปที่ห้องแชตที่เลือกเท่านั้น</li>
 <li>โทรไม่ติด ลองส่งข้อความ มักส่งถึงได้มากกว่า ⚠️<br><span class="src"><span class="nw">ที่มา</span>: สภากาชาดอเมริกัน (American Red Cross): <a href="https://www.redcross.org/get-help/disaster-relief-and-recovery-services/contact-and-locate-loved-ones.html">2026</a> <span class="flag"><span class="nw">· ⚠️</span> ข้อนี้ยังรอ<span class="nw">ตรวจทาน</span>กับ<span class="nw">หน่วยงาน</span></span></span></li>
 <li>ตกลงกันไว้ก่อนว่าจะติดต่อกันทางไหน และนัดเจอที่ไหน ⚠️<br><span class="src"><span class="nw">ที่มา</span>: Ready.gov (FEMA สหรัฐฯ): <a href="https://www.ready.gov/plan">2026</a> <span class="flag"><span class="nw">· ⚠️</span> ข้อนี้ยังรอ<span class="nw">ตรวจทาน</span>กับ<span class="nw">หน่วยงาน</span></span></span></li>

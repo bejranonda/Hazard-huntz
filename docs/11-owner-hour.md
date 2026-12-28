@@ -17,7 +17,7 @@ Use the phone and the apps your family uses. Open https://baanrodmai.autobahn.bo
 | 5 | Play one of the new games (ร้อนจัด, พายุ ฟ้าผ่า or แผ่นดินไหว). | The round starts without a long wait, the room changes colour towards the end, and everything stays readable. |  |
 | 6 | In the phone's settings, make the text one or two steps larger. Open the app again and tap a question in a round. | The text is larger, nothing is cut off at the side, and the three answers still fit (or it is clear that there is more below). |  |
 | 7 | Tap "📋 ต้องทำอะไร เมื่อเกิดภัย", open one guide, and tap a helpline number. Then tap "📍 ดูภัยที่ตำบลของคุณตอนนี้" in the guide. | The phone offers to call it, and the 📍 link opens ภัยรอบบ้าน at its new address, riskaround.com (since v1.22.1). Then share the guide's picture to LINE: it arrives. |  |
-| 8 | Open "🎒 เช็กของจำเป็น", answer the questions and tick a few things. Close LINE completely and open the link again. | Your answers and ticks are still there. |  |
+| 8 | Open "🎒 เช็กของจำเป็น", answer the questions and tick a few things. Close LINE completely and open the link again. | Your answers and ticks are still there, and since v1.23.0 the home drawn at the top has its bag filled in (a list on the wall after a guide, a signpost after the plan). Ask someone at home what the dashed shapes mean before you tell them. |  |
 | 9 | Open the fridge tool from "🧰 เครื่องมือทั้งหมด" and tap "3 ชม.". Close and reopen. | It still counts from the time you tapped. |  |
 | 10 | If anyone near you has an iPhone: open the link from LINE there, play a round and share the card. | The same as checks 1 to 3. If no iPhone is at hand, skip this and say so. |  |
 

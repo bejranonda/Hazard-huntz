@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Repository** | [bejranonda/Hazard-huntz](https://github.com/bejranonda/Hazard-huntz) (production branch `main`) |
-| **Version** | 1.23.0: the start screen opens on a drawn home that fills in as the household reads a guide, checks its supplies and writes its plan; the season's game shows today's house; the result gives one thing to remember; every page has a header, numbered steps and real buttons; CI plays the three season dates. No advice changed. 1.22.1: ภัยรอบบ้าน is linked at its new address, https://riskaround.com (B41), and `npm run smoke:seasons` checks the three season dates at once. 1.22.0: the start screen shows the season's game and keeps the other seven behind one row; the lessons load after the start screen (241 KB, was 301 KB); three hand checks became permanent tests; the docs were tidied and the owner got a one-hour sheet. Earlier versions: [CHANGELOG.md](CHANGELOG.md) and [HISTORY.md §2](HISTORY.md#2-handoffmd-the-version-line-up-to-v1210) |
+| **Version** | 1.23.1: the buttons work while a deploy spreads, when the old page can meet the new code (F256). 1.23.0: the start screen opens on a drawn home that fills in as the household reads a guide, checks its supplies and writes its plan; the season's game shows today's house; the result gives one thing to remember; every page has a header, numbered steps and real buttons; CI plays the three season dates. No advice changed. 1.22.1: ภัยรอบบ้าน is linked at its new address, https://riskaround.com (B41), and `npm run smoke:seasons` checks the three season dates at once. 1.22.0: the start screen shows the season's game and keeps the other seven behind one row; the lessons load after the start screen (241 KB, was 301 KB); three hand checks became permanent tests; the docs were tidied and the owner got a one-hour sheet. Earlier versions: [CHANGELOG.md](CHANGELOG.md) and [HISTORY.md §2](HISTORY.md#2-handoffmd-the-version-line-up-to-v1210) |
 | **Date** | 29 Dec 2026 |
 | **State** | Code complete and **live** at https://baanrodmai.autobahn.bot (Thai) and https://baanrodmai.autobahn.bot/en/ (English). CI is green. **Not yet launched; on real phones only the owner's Android screenshots so far (Chrome, 3–4 Nov 2026), not the matrix.** |
 | **Next** | **Start with [docs/11-owner-hour.md](docs/11-owner-hour.md):** one hour that moves the launch more than any new feature (ten checks on your own phone, the "UPDATE:" post ready to copy, four decisions). The full owner list is [§2](#2-before-launch-what-only-you-can-do); what an assistant can do next is in [docs/ROADMAP.md](docs/ROADMAP.md). No new game mode is planned: eight is enough until the reviews and the phone test are done. What "Next" said release by release: [HISTORY.md §3](HISTORY.md#3-handoffmd-next-up-to-v1210) |
@@ -36,6 +36,8 @@
 - **Platform:** live Cloudflare Pages deploy (pushes to `main` deploy by themselves), anonymous metrics, and GitHub Actions CI (build, rule tests, docs link check, browser checks).
 - **Review and optimisation:** live-site UI/UX evaluation and 3-loop refinement (9.74/10), tap overlaps at 0%, senior-friendly timer copy. Full audit in [review/](review/README.md).
 - **Docs:** the six deliverables plus the maintainer reference and the guidance for AI assistants.
+
+**Checks (v1.23.1).** `npm test` **64**; `npm run smoke:seasons` **250, 252 and 252** (+1 each: last release's page with this release's code, in both languages); the real v1.22.1 page with the new code opens its guides; the build clean (first game screen 338 KB).
 
 **Checks (v1.23.0).** `npm test` **64** (+3: the result card's score, rank and marks never touch; CI's dates are `smoke:seasons`' own; the pages' steps count on across the phases); `npm run smoke:seasons` **249, 251 and 251** on 18 Oct 2026, 5 Dec 2026 and 10 Apr 2027 (+5 each: the home fills in; nothing about it is sent; the season's picture; the start picture on nine screens in two languages and with a challenge link; every page at 320 px with 150 % text); `npm run houses` unchanged; the build clean (start screen 247 KB, first game screen 337 KB); `npm run check:docs` passes. Found on the way: F252–F255. Not run: real phones (#3), and nobody but the assistant has looked at the new screen yet.
 
@@ -126,7 +128,7 @@ Work through these in order. Each links to the details. Done items are ticked.
 - [ ] **Before any push, account or LINE Official Account:** a Thai lawyer reads the plan against the PDPA and the 2021 traffic-data notification ([#96](docs/KNOWN_ISSUES.md#96-the-pdpa-and-the-traffic-data-rule-apply-once-a-server-keeps-anything-about-a-person)). A LINE OA is also a budget line: 300 free messages a month, then 1,280–1,780 baht a month plus per-message costs, and it targets only 8 regions.
 - [ ] **Soft launch** to 20–30 people, then follow the phases in [docs/04-launch-kit.md](docs/04-launch-kit.md) (Thai posts first; English posts for international channels).
 - [ ] **Post the carousels:** open https://baanrodmai.autobahn.bot/posts on your phone, save a set in order and paste its caption. Start with the dust set (`pm25`) in early December, the fire set in March ([04-launch-kit](docs/04-launch-kit.md#posting-the-carousels-v161)).
-- [ ] *(Optional)* **Tag the releases:** only `v1.0.0` is tagged (checked 19 Dec 2026). The newest release is `v1.23.0` on `main` (its commit starts "feat: a start screen"; `v1.22.1` is 223bae9); tag it, and any earlier ones you want, in the GitHub Releases page, because the session's git connection refuses tag pushes.
+- [ ] *(Optional)* **Tag the releases:** only `v1.0.0` is tagged (checked 19 Dec 2026). The newest release is `v1.23.1` on `main` (its commit starts "fix: the buttons"; `v1.23.0` is 9b1f8d8 and `v1.22.1` 223bae9); tag it, and any earlier ones you want, in the GitHub Releases page, because the session's git connection refuses tag pushes.
 - [ ] *(Optional)* **Confirm the license.** It is MIT, the same as your other repository; change it in `LICENSE` and `package.json` if you prefer.
 
 ## 3. How to run it
@@ -138,7 +140,7 @@ node tools/build.mjs                    # validate content + generate pages (Tha
 npx wrangler@latest pages dev public    # local site + /api/e at http://localhost:8788
 npm test                                # 64 rule tests (Node only, about a second)
 npm install                             # once: playwright-core for the next three
-npm run smoke                           # 249 browser checks on a pinned day (18 Oct 2026; 251 on the other two); add  -- --screens docs/screens  to refresh screenshots
+npm run smoke                           # 250 browser checks on a pinned day (18 Oct 2026; 252 on the other two); add  -- --screens docs/screens  to refresh screenshots
 SMOKE_DATE=2026-12-05 npm run smoke     # the same checks on another Bangkok day (another season)
 npm run smoke:seasons                   # the three season dates at once, about 6 minutes: run it before every push to main
 npm run houses                          # has any daily house moved? (after a change to lessons, decoys or slots)

@@ -9,7 +9,7 @@
 // iOS in-app browsers (LINE, Facebook...) don't run service workers; the
 // game simply works online there.
 
-const VERSION = '7d9c9f2221';
+const VERSION = 'ae10010258';
 const PRECACHE = [
   "/",
   "/en/",

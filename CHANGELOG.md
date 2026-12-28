@@ -4,6 +4,18 @@ This project uses [semantic versioning](https://semver.org/). Each release is ta
 
 ## [Unreleased]
 
+## [1.23.1] — 2026-12-29
+
+**The buttons work while a deploy spreads.** Found while checking v1.23.0 live. No advice, text or picture changed. ([KNOWN_ISSUES F256](docs/KNOWN_ISSUES.md#in-v1231-29-dec-2026))
+
+### Fixed
+
+- **Last release's page with this release's code had dead buttons on the start screen** (F256). For a while after a deploy (about 45 seconds this time) Cloudflare serves both releases, file by file. The app now compares the page's version as well as the content's with the code's and reloads once; if the page is still the old one, what can't be drawn is logged and the buttons work. When the phone says it is offline, the app keeps its caches instead of clearing them.
+
+### Added
+
+- A browser check with an old page and the new code, in both languages (250–252 checks).
+
 ## [1.23.0] — 2026-12-29
 
 **A start screen worth opening twice: a picture of a home that fills in as you prepare yours.** The owner asked to "improve or revise to make the app attractive to use". No advice, number, level, source or lesson changed, and no daily house moved. ([ROADMAP N51](docs/ROADMAP.md#n51-an-app-people-want-to-open-v1230), [KNOWLEDGE §56](docs/KNOWLEDGE.md#56-a-home-that-fills-in-and-the-look-of-the-pages-v1230), [KNOWN_ISSUES F252–F255](docs/KNOWN_ISSUES.md#in-v1230-29-dec-2026))

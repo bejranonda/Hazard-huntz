@@ -928,3 +928,10 @@ These are the lessons. The rules themselves live in [GUIDELINES.md](GUIDELINES.m
 - *Do this:* change the browser's default font size (`Page.setFontSizes` over the DevTools protocol), as the smoke test does. A picture that contradicts a passing check may be the picture's fault: compare how each sets the state.
 - *Encoded in:* the smoke test's text-size checks; [KNOWLEDGE §41](KNOWLEDGE.md#41-text-that-follows-the-phone-v1160) names the call.
 
+**D47. "The new version is live" was true for one file.**
+
+- *What happened:* after the v1.23.0 push the check waited for the new `version.js` and then read seven pages; five were still old, and seconds later others were. The first thought was "propagation, wait". The better question was what a visitor gets in between: last release's page with this one's code, tested here, had no working button on the start screen (F256). Every release since the guard of v1.5.1 could have had a window like it.
+The first write-up said the window lasted "about five minutes"; the files' own times said 45 seconds.
+- *Do this:* when a check wobbles, ask who else sees the wobble, and measure it before writing its size down. Then reproduce that state on purpose (the old page, the new code) before calling it harmless.
+- *Encoded in:* the smoke check "last release's page with this release's code…"; [GUIDELINES rule 120](GUIDELINES.md#8-rules-that-come-from-bugs-we-already-hit).
+

@@ -1794,6 +1794,34 @@ try {
     check('the start picture: words and น้องจก clear of the house, its roof whole, nothing off the side or cut, the name on one line at normal text, 9 screens in two languages; a friend\'s challenge has only the hills, its button on the first screen (v1.23.0)', seen === 18 && !bad.length, bad.join(' | ') || `${seen} screens`);
   }
 
+  // v1.23.1: while a deploy spreads, the network can serve last release's page with this release's code.
+  // The app reloads once; if the page is still the old one, its buttons work all the same.
+  {
+    const got = [];
+    for (const pre of ['/', '/en/']) {
+      const { ctx, page } = await newPage({ width: 360, height: 640, locale: pre === '/' ? 'th-TH' : 'en-GB' });
+      let loads = 0;
+      let healed = false;
+      await page.route((u) => u.pathname === pre, async (route) => {
+        loads++;
+        const res = await route.fetch();
+        const body = await res.text();
+        // an old page: its version, no #home-scene, and one more element this code expects is missing
+        await route.fulfill({ response: res, body: healed ? body : body.replace(/(id="app-version">)v[^<]*/, '$1v1.22.1').replace('id="home-scene"', '').replace('id="btn-book"', '') });
+      });
+      await page.goto(`${BASE}${pre}`, { waitUntil: 'networkidle' });
+      await page.waitForTimeout(300);
+      const old = loads;
+      await page.click('[data-open="guide"]');
+      const works = await page.waitForSelector('.guide-tile', { timeout: 3000 }).then(() => true, () => false);
+      healed = true;
+      await page.goto(`${BASE}${pre}`, { waitUntil: 'networkidle' });
+      got.push({ pre, old, works, after: loads - old, home: await page.evaluate(() => !!document.querySelector('#home-done').textContent && !document.querySelector('#btn-book').hidden) });
+      await ctx.close();
+    }
+    check("last release's page with this release's code (while a deploy spreads): one reload, never a loop, and the buttons work (v1.23.1)", got.length === 2 && got.every((g) => g.old === 2 && g.works && g.after === 1 && g.home), JSON.stringify(got));
+  }
+
   // v1.23.0: every generated page has its header, and at 150 % text on a 320 px phone none scrolls sideways
   // (the new buttons did on /flood: a flex box splits a kept Thai word into items of its own).
   {

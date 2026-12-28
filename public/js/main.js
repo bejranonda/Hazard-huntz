@@ -77,7 +77,10 @@ async function boot() {
     return;
   }
   const C = content();
-  if (C.config.version && C.config.version !== APP_VERSION && await refreshStaleApp(C.config.version)) return;
+  // The page, the code and the content must come from one release. While a deploy spreads, Cloudflare
+  // serves both, file by file (v1.23.1: last release's page with this one's code had dead buttons).
+  const parts = [APP_VERSION, C.config.version, $('#app-version')?.textContent.replace(/^v/, '')].filter(Boolean);
+  if (new Set(parts).size > 1 && await refreshStaleApp(newestVersion(parts))) return;
   for (const x of C.config.tools || []) TOOLS[x.id] = x.icon;
   applyStaticStrings();
   observeKeptWords();
@@ -88,8 +91,9 @@ async function boot() {
   if (state.challenge && !isValidHouseKey(state.challenge.houseKey)) state.challenge.houseKey = bangkokDateKey();
 
   state.start = await pickStart(C);
-  renderModes();
-  renderStart();
+  // Still mixed after the reload, or something else is missing: what can't be drawn is logged, and the
+  // buttons work all the same.
+  try { renderModes(); renderStart(); } catch (e) { console.error(e); }
   bindGlobal();
 
   const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 600));
@@ -231,6 +235,7 @@ let homeWas = null;
 function renderHome() {
   const done = homeDone();
   const scene = $('#home-scene');
+  if (!scene) return; // a page from before v1.23.0 with this code
   const fresh = homeWas ? Object.keys(done).filter((k) => done[k] && !homeWas[k]) : [];
   homeWas = done;
   for (const k of Object.keys(done)) {
@@ -1460,10 +1465,13 @@ function syncLangPath() {
   }
 }
 
-// The code (APP_VERSION) and the content come from different releases: a
-// cache served last release's code next to this release's content. Clear the
+const newestVersion = (list) => [...list].sort((a, b) => a.localeCompare(b, 'en', { numeric: true })).pop();
+
+// The page, the code (APP_VERSION) and the content come from different releases: a
+// cache, or a deploy still spreading, served last release's file next to this one's. Clear the
 // caches and reload once per version; never loop (offline, blocked storage).
 async function refreshStaleApp(version) {
+  if (navigator.onLine === false) return false; // the caches are all there is
   try {
     if (sessionStorage.getItem('brm:refresh') === version) return false;
     sessionStorage.setItem('brm:refresh', version);

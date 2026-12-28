@@ -1206,6 +1206,12 @@ Visitor audit 4 (21 Oct 2026) found, and a headless check confirmed, that the fi
 
 ## Fixed
 
+### In v1.23.1 (29 Dec 2026)
+
+| # | Problem | Fix |
+|---|---|---|
+| F256 | **While a deploy spread, the start screen's buttons could be dead.** Cloudflare Pages switches file by file and server by server: after v1.23.0, 11 of 27 requests for nine pages still got the old release once the new `version.js` was live, and all were new about 45 seconds after the deploy finished (75 after the push). Last release's page with this one's code stopped at the first element it didn't have (`#home-scene`), before the buttons were connected. The guard of v1.5.1 compared only the code with the content. A reload healed it; the service worker fetches pages and code from the network first, so it kept no mix for long | `boot()` compares the page (`#app-version`), the code and the content, and reloads once per version; drawing the start screen can fail without stopping `bindGlobal()`; offline, the caches are kept. The smoke test plays an old page with the new code |
+
 ### In v1.23.0 (29 Dec 2026)
 
 | # | Problem | Fix |

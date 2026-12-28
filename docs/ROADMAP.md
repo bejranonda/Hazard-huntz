@@ -708,7 +708,7 @@ What to do next, as task cards. Each card says who can do it, why it matters, th
 
 ### N51. An app people want to open (v1.23.0)
 
-- **Who:** AI-ready ("Continue all, Improve or revise to make the app attractive to use", 27 Dec 2026) · **Status:** Done (29 Dec 2026, v1.23.0) · **Issues:** F252–F255, #109 closed
+- **Who:** AI-ready ("Continue all, Improve or revise to make the app attractive to use", 27 Dec 2026) · **Status:** Done (29 Dec 2026, v1.23.0; v1.23.1 the same day for F256) · **Issues:** F252–F256, #109 closed
 - **What:** (1) The start screen opens on a drawn home that fills in as the household reads a guide, checks its supplies and writes its plan; น้องจก names the next step. (2) The season's game shows a strip of today's real house. (3) The result gives one thing to remember instead of the card's sentence again, and the card's rank no longer covers its marks. (4) Every generated page has a header with น้องจก, numbered steps and real buttons. (5) CI plays the three season dates.
 - **How it was checked:** see [HANDOFF §1](../HANDOFF.md#1-in-one-minute) ("Checks (v1.23.0)"); screenshots before and after at 320, 360, 390, 480 and 768 px, 100, 125 and 150 % text, Thai and English; every generated page at 320 px and three text sizes (132 loads, none sideways).
 - **Not done, on purpose:** no points, streak badges, reminders or prizes for preparing (a household that stops at one thing has still done one thing); no new mode, tool or lesson; nothing measured about who finishes the home (it would be a new event about what people did).

@@ -37,7 +37,7 @@
 - **Review and optimisation:** live-site UI/UX evaluation and 3-loop refinement (9.74/10), tap overlaps at 0%, senior-friendly timer copy. Full audit in [review/](review/README.md).
 - **Docs:** the six deliverables plus the maintainer reference and the guidance for AI assistants.
 
-**Checks (v1.24.0).** `npm test` **65** (+1: each hazard page marks its own guides under the app's key; F257: two tests that could pass on nothing now demand a match); `npm run smoke:seasons` **251, 253 and 253** (+1 each: from `/storm`, `/flood#during` and `/en/quake#quake-during` to a home with its first shape filled in, nothing sent); `npm run houses` unchanged; the build clean (start screen 247 KB, first game screen 338 KB); `npm run check:docs` passes. Not run: real phones (#3).
+**Checks (v1.24.0).** `npm test` **65** (+1: each hazard page marks its own guides under the app's key; F257: two tests that could pass on nothing now demand a match); `npm run smoke:seasons` **251, 253 and 253** (+1 each: from `/storm`, `/flood#during` and `/en/quake#quake-during` to a home with its first shape filled in, nothing sent); `npm run houses` unchanged; the build clean (start screen 247 KB, first game screen 338 KB); `npm run check:docs` passes. CI green on all five jobs. Live (2 Jan 2027, 13:38 Bangkok, five rounds of requests agreeing): from `/flood#during`, `/storm#storm-during` and `/en/quake#quake-after` the home shows 1 of 3 done, and the page sent nothing. Not run: real phones (#3).
 
 **Checks (v1.23.1).** `npm test` **64**; `npm run smoke:seasons` **250, 252 and 252** (+1 each: last release's page with this release's code, in both languages); the real v1.22.1 page with the new code opens its guides; the build clean (first game screen 338 KB).
 

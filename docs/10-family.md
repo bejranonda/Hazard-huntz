@@ -181,6 +181,22 @@ From บ้านรอดไหม (Hazard-huntz, 13 Dec 2026), on B41:
 
 FloodWatch recorded B41 in its own repository on 13 Dec 2026 (commit 6f05305): the heading of its `docs/SISTER_APPS.md` names riskaround.com, and it found nothing else to change. Its note on B42 (ภัยรอบบ้าน's own floor at เตรียมตัว beside a river over its bank) asks nothing of this app.
 
+**A guide read here counts at home (2 Jan 2027, v1.24.0).** Nothing ภัยรอบบ้าน reads or links has changed, and nothing has to change there. The links it uses were read from its live script on 28 Dec 2026 (`assess.js`: `/flood`, `/flood#cl-prepare`, `/flood#during`, `/landslide`, `/landslide#landslide-during`, `/storm`, `/quake`, `/pm25`, and the tools `/hot`, `/air`, `/mask`, `/uv`).
+
+```
+From บ้านรอดไหม (Hazard-huntz, 2 Jan 2027), on v1.24.0:
+- Nothing to copy: kit.json (air / hot / flood / uv), every address and every anchor are unchanged.
+- New here: when someone you send to /flood, /storm, /quake, /landslide, /pm25, /heat, /fire or /ready reads the
+  guide on the page, the home drawn on our start screen has its first shape filled in. It is kept on their phone;
+  we don't learn of it, and neither do you. A line under the guide leads there. The tools (/hot, /air, /mask, /uv)
+  don't count, because they answer a question and aren't a guide.
+- An idea, yours to take or leave: you already link the "during" part for floods and flash floods. The same exists for
+  the others, in both languages, and stays: /storm#storm-during, /heat#heat-during, and for an earthquake that has
+  just been felt /quake#quake-after (don't go back in yet, the smell of gas, closed shoes). Worth using when your
+  level is เตรียมตัว or higher; below that the top of the page is right.
+- Please don't say "your home is ready" when someone has read a guide: we only say "1 of 3 done".
+```
+
 ## 5. What ภัยรอบบ้าน or FloodWatch should check (frank)
 
 - **ภัยรอบบ้าน wrote one advice line of its own** (the UV line above), against its own rule, and only from a peak of 6, while WHO's threshold is 3. **Fixed in its v0.11.2** (2 Nov 2026): it shows this app's line at every level.

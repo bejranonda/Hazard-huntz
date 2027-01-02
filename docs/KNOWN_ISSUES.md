@@ -1206,6 +1206,12 @@ Visitor audit 4 (21 Oct 2026) found, and a headless check confirmed, that the fi
 
 ## Fixed
 
+### In v1.24.0 (2 Jan 2027)
+
+| ID | Problem | Fix |
+|---|---|---|
+| F257 | **Two unit tests could pass without checking anything:** the pages' step numbering and the pages' font files looped over what a pattern found, and nothing asked whether it found any. A new attribute on the lists emptied the first one while v1.24.0 was being built; no release shipped with it empty | Both assert that the pattern matches before they loop ([LESSONS D48](LESSONS_LEARNED.md#d-testing-and-verification)) |
+
 ### In v1.23.1 (29 Dec 2026)
 
 | # | Problem | Fix |

@@ -694,3 +694,11 @@ The owner asked to "suggest, then validate and make it finish" the Thai read of 
 6. **Walk every way in, not only the front door.** The screen was polished for a newcomer; a friend's challenge, the way most people will arrive, still had the logo printed across the house until the last round of screenshots (LESSONS D45).
 7. **Check the live site as it changes, not only once it has:** the deploy's 45 mixed seconds hid a start screen with dead buttons (F256, fixed the same day in v1.23.1).
 8. **Whether people like it is not proven.** The checks prove that it fits and tells the truth. Ten people with a phone would say more ([docs/11](11-owner-hour.md)).
+
+## 57. Linking two apps without either learning about the reader (v1.24.0)
+
+1. **Look at the link from the side it arrives on.** ภัยรอบบ้าน's links were read from its live script, not from our notes: they go to the hazard pages and to parts of them (`/flood#during`), none to the app. The feature of v1.23.0 worked only in the app, so it missed the readers it suited best.
+2. **Join on the reader's own phone.** No parameter in the address, no event, no count of who came from where: the page writes one id to the list the start screen already reads.
+3. **Say the same thing in both places.** The app counts "opened", so the page counts "came on screen", not time spent or the end reached. One meaning, one key, and a test that compares the two names.
+4. **Give the sister app news, not work.** The hand-back says first that nothing has to change, then offers one idea and leaves it to its owner.
+5. **The other half of this round was stopped on purpose.** The review sheets for real readers were built and checked, then held back: a card of ours says to ask the owner before publishing one, and a push publishes. What the owner can use without that answer (five PDFs) was handed over.

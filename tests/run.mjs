@@ -516,7 +516,9 @@ test('the plain pages load the app\'s Kanit, from app.css; DDPM\'s app has one s
   for (const page of ['flood.html', 'en/flood.html', 'landslide.html', 'tools.html', 'learn.html', 'print.html', 'posts.html', '404.html']) {
     const html = fs.readFileSync(new URL(`../public/${page}`, import.meta.url), 'utf8');
     for (const f of css) assert.ok(html.includes(f), `${page}: ${f.slice(0, 60)}`);
-    for (const m of html.matchAll(/url\((\/fonts\/[^)]+)\)/g)) assert.ok(fs.existsSync(new URL(`../public${m[1]}`, import.meta.url)), m[1]);
+    const fonts = [...html.matchAll(/url\((\/fonts\/[^)]+)\)/g)];
+    assert.ok(fonts.length >= 4, `${page}: its font files are found`);
+    for (const m of fonts) assert.ok(fs.existsSync(new URL(`../public${m[1]}`, import.meta.url)), m[1]);
   }
   // Naewna wrote "THA DISASTER ALERT"; the app, its store listing and two English papers say THAI (sources.json → ddpm-app-2569)
   for (const f of ['checklists', 'kit', 'items', 'strings']) assert.ok(!/\bTHA DISASTER/.test(JSON.stringify(load(f))), `${f}.json`);
@@ -1128,9 +1130,34 @@ test('CI plays the same three dates as npm run smoke:seasons (v1.23.0)', () => {
 test('a page\'s numbered cards count 1 to 10 across the phases (v1.23.0)', () => {
   for (const f of ['quake.html', 'en/quake.html', 'flood.html', 'pm25.html']) {
     const html = fs.readFileSync(path.join(ROOT, 'public', f), 'utf8');
-    for (const [, start, reset] of html.matchAll(/<ol class="steps" role="list" start="(\d+)" style="counter-reset:c (\d+)"/g)) assert.equal(+start, +reset + 1, f);
+    const lists = [...html.matchAll(/<ol class="steps" role="list" data-guide="\w+" start="(\d+)" style="counter-reset:c (\d+)"/g)];
+    assert.ok(lists.length, `${f}: its numbered lists are found`); // v1.24.0: a new attribute once made this loop check nothing
+    for (const [, start, reset] of lists) assert.equal(+start, +reset + 1, f);
     assert.ok(html.includes('<header class="pg">') && html.includes('gecko-svg'), `${f}: the page header`);
     assert.equal((html.match(/<h1/g) || []).length, 1, `${f}: one H1`);
+  }
+});
+
+test('a guide read on a hazard page counts on the start screen\'s home, under the same key (v1.24.0)', () => {
+  const key = /const GUIDES_READ_KEY = '([\w-]+)'/.exec(fs.readFileSync(path.join(ROOT, 'public/js/main.js'), 'utf8'))[1];
+  const ids = C.config.guides.map((g) => g.id);
+  for (const [hazard, h] of Object.entries(C.config.hazards)) {
+    for (const pre of ['', 'en/']) {
+      const html = fs.readFileSync(path.join(ROOT, 'public', `${pre}${h.slug}.html`), 'utf8');
+      const marked = [...new Set([...html.matchAll(/ data-guide="(\w+)"/g)].map((m) => m[1]))];
+      assert.ok(marked.every((id) => ids.includes(id)), `${pre}${h.slug}: ${marked}`);
+      assert.deepEqual(marked.sort(), C.config.guides.filter((g) => g.hazard === hazard).map((g) => g.id).sort(), `${pre}${h.slug} marks its own guides`);
+      assert.ok(html.includes(`'brm:${key}'`), `${pre}${h.slug} writes the app's key`);
+      assert.ok(html.includes(`<a href="${pre ? '/en' : ''}/">🏡 `), `${pre}${h.slug} leads back to the home`);
+    }
+  }
+  // ภัยรอบบ้าน links straight to this part: reading it is reading the flood guide
+  for (const pre of ['', 'en/']) {
+    assert.match(fs.readFileSync(path.join(ROOT, 'public', `${pre}flood.html`), 'utf8'), /id="during"[^]*?<ol class="steps" role="list" data-guide="prepare">/);
+    // the parts a warning can link to while it happens (docs/10 §4)
+    for (const g of ['storm', 'quake', 'landslide', 'heat']) {
+      assert.match(fs.readFileSync(path.join(ROOT, 'public', `${pre}${C.config.hazards[C.config.guides.find((x) => x.id === g).hazard].slug}.html`), 'utf8'), new RegExp(`id="${g}-during"`));
+    }
   }
 });
 

@@ -104,8 +104,9 @@ h2 .en{display:inline;margin-left:.4em;font-size:.7em}
 
 <p class="tel"><span>☎️ <span class="lbl">Free calls</span></span><a href="tel:199"><b>199</b><small>fire</small></a><a href="tel:1669"><b>1669</b><small>ambulance</small></a><a href="tel:1784"><b>1784</b><small>disasters</small></a></p>
 <h2 id="cl-fire">10 things for a fire-safe home</h2>
-<ol class="steps" role="list" start="1" style="counter-reset:c 0"><li>Power strips with the TIS 2432 mark; never chain them</li><li>Cracked, hot or burning-smelling cord? Stop and unplug</li><li>Don't charge phones on beds or sofas</li><li>Stay with the pan; turn the stove off if you leave</li><li>After cooking, close the cylinder valve and the stove</li><li>Keep flammables away from the stove and heat</li><li>Keep an extinguisher in sight, ready to grab</li><li>No open burning, especially on windy days</li><li>In a fire, touch the door first; if hot, keep it shut</li><li>Wet cloth over nose and mouth, crawl low, get out, call 199</li></ol>
+<ol class="steps" role="list" data-guide="fire" start="1" style="counter-reset:c 0"><li>Power strips with the TIS 2432 mark; never chain them</li><li>Cracked, hot or burning-smelling cord? Stop and unplug</li><li>Don't charge phones on beds or sofas</li><li>Stay with the pan; turn the stove off if you leave</li><li>After cooking, close the cylinder valve and the stove</li><li>Keep flammables away from the stove and heat</li><li>Keep an extinguisher in sight, ready to grab</li><li>No open burning, especially on windy days</li><li>In a fire, touch the door first; if hot, keep it shut</li><li>Wet cloth over nose and mouth, crawl low, get out, call 199</li></ol>
 <p class="check"><a href="/en/checklist/fire">📲 Send it as a picture: 10 things for a fire-safe home</a></p>
+<p class="check"><a href="/en/">🏡 Read it? See what your home still needs</a></p>
 <p>The 10-step checklist for a fire-safe home comes first, to pass on to your family. Below it is the reason and the source for every step, and a 60-second game to practise.</p>
 <p class="tip">Most of this advice comes from Thai government agencies, and the helplines below are Thai numbers (199 is the Thai fire service). Most of it applies anywhere, but outside Thailand, follow your local authorities and call your local emergency number.</p>
 <p class="play"><a class="cta" href="/en/?mode=fire">▶ Play “House fire” free, 55 seconds</a></p>
@@ -240,5 +241,20 @@ h2 .en{display:inline;margin-left:.4em;font-size:.7em}
 <div class="tix" id="hazards"><p><b>By hazard</b></p><ul><li><a href="/en/flood">🌊 Floods</a></li><li><a href="/en/pm25">😷 PM2.5 dust</a></li><li><a href="/en/fire" aria-current="page">🔥 House fire</a></li><li><a href="/en/ready">🔦 Power cuts &amp; stock</a></li><li><a href="/en/landslide">⛰️ Flash floods, landslides</a></li><li><a href="/en/storm">⛈️ Storms, lightning</a></li><li><a href="/en/quake">🏚️ Earthquakes</a></li><li><a href="/en/heat">🌡️ Extreme heat</a></li></ul></div>
 <footer><p>For learning only. If unsure, ask a technician or the authorities.</p></footer>
 </main>
+<script>
+try {
+  const key = 'brm:guides-read';
+  const seen = new IntersectionObserver((all) => {
+    for (const x of all.filter((e) => e.isIntersecting)) {
+      seen.unobserve(x.target);
+      try {
+        const had = JSON.parse(localStorage.getItem(key) || '[]');
+        localStorage.setItem(key, JSON.stringify([...new Set([...(Array.isArray(had) ? had : []), x.target.dataset.guide])]));
+      } catch { /* storage is off */ }
+    }
+  });
+  for (const el of document.querySelectorAll('[data-guide]')) seen.observe(el);
+} catch { /* an old browser */ }
+</script>
 </body>
 </html>

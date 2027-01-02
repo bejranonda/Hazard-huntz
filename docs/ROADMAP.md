@@ -131,7 +131,7 @@ What to do next, as task cards. Each card says who can do it, why it matters, th
 
 - **Who:** Owner + AI · **Status:** Todo · **Issues:** #8, #9, #10, #55
 - **Steps:**
-  1. An assistant prepares a review sheet from [01-safety-content.md](01-safety-content.md#flags-please-review-these). Ask the owner before publishing it anywhere.
+  1. An assistant prepares a review sheet from [01-safety-content.md](01-safety-content.md#flags-please-review-these). Ask the owner before publishing it anywhere. **Prepared on 2 Jan 2027, not published:** five sheets, one per kind of reader, hold all 21 lessons and the 5 flagged guide lines, each with its question in plain Thai (see [L10](#l10-thai-review-of-the-dust-fire-and-power-cut-lessons) step 1). They wait for the owner's yes.
   2. The owner or an agency contact confirms or corrects each item.
   3. An assistant applies the answers in `items.json` and `sources.json`, sets `verify`, and runs `npm run docs`.
 - **Done when:** every playable item is `verified`, or the owner has knowingly accepted it as `partial`, and the table is regenerated.
@@ -193,7 +193,7 @@ What to do next, as task cards. Each card says who can do it, why it matters, th
 - **Who:** Owner + AI · **Status:** Todo (the quake mode's 10 lessons in v1.21.0, [#108](KNOWN_ISSUES.md#108-the-quake-lessons-rest-on-news-reports-quoting-the-agencies-the-coast-and-tall-buildings-wait); the storm mode's 10 lessons in v1.20.0, [#107](KNOWN_ISSUES.md#107-the-storm-lessons-rest-on-news-reports-quoting-the-agencies); the heat mode's 10 lessons in v1.19.0, [#105](KNOWN_ISSUES.md#105-the-heat-lessons-rest-on-news-reports-quoting-the-agencies); the power-cut lessons were added in v1.7.0, the home check and plan card in v1.8.0, the four guides with no game in v1.9.0, the calculators in v1.10.0, the fridge food by food, medicine and breast milk in v1.11.0, the mask lines in v1.11.1–v1.12.0, six more tools in v1.13.0) · **Issues:** #45, #46, #55, #57, #60, #74, #75, #76, #78, #79, #80, #87, #90, #91, #92; F128
 - **Why:** the 25 dust and fire lessons (v1.5.0) quote the Department of Health, DDPM and MEA through news reports, because the agency sites refuse automated access. A person should read the agency pages themselves before the dust season (December). The 13 power-cut lessons (v1.7.0) go further: 10 are ⚠️, and 7 of those rest on international guidance only (the US CDC, Ready.gov, the US Fire Administration). Their `verifyNote` points here.
 - **Steps:**
-  1. An assistant prints the dust, fire and power-cut rows of [01-safety-content.md](01-safety-content.md) with their source links as a review sheet.
+  1. An assistant prints the dust, fire and power-cut rows of [01-safety-content.md](01-safety-content.md) with their source links as a review sheet. **Ready since 2 Jan 2027, given to the owner as PDFs:** (1) a doctor or nurse: heat, first aid, masks, breast milk, 22 cards; (2) a pharmacist: medicine in a power cut, the emergency card, 7; (3) someone who knows ปภ.'s material: earthquake, storm, landslide, flood, 29; (4) someone who can look up Thai agency documents: power cuts, supplies and the lines with no Thai source yet, 28; (5) dust and fire, 28. The same sheets also exist as phone pages (tap correct / should change / not sure, then copy the answers into LINE), built but **not online**: a review sheet is published only on the owner's word ([L4](#l4-review-the-21-flagged-safety-items)). Their code is not in this repository, which is public; the owner holds it as one patch file (`review-pages-held-back.patch`, made on v1.23.1: `git apply --3way`, then a build).
   2. The owner (or a contact at กรมอนามัย / ปภ.) opens each source, checks the wording, and notes changes.
   3. For the power-cut lessons, look for the Thai statement that would replace or back the international one:
      - open the PRD 72-hour checklist page (`prd-72h`) in a normal browser and confirm "3 litres per person per day" (`s-water`) and the battery radio (`s-radio`); tools can't read it ([#55](KNOWN_ISSUES.md#55-the-power-cut-lessons-rest-largely-on-international-guidance))
@@ -705,6 +705,12 @@ What to do next, as task cards. Each card says who can do it, why it matters, th
 - **How it was checked:** a probe of 13 sheets × 2 languages × 2 widths × 3 text sizes (18 sheet and size cases off the side before, none after); smoke checks for 7 sheets at 150 %, the printed guide's caption and address, and `/print` with LINE's user agent; unit tests for a reading with its unit; the re-rendered carousel looked at.
 - **Not done then:** #104 (English choice sheets at 125 %, "go-bag" in the lessons, the gas lesson's carousel "why"): done in v1.18.2 ([N41](#n41-what-visitor-audit-6-left-v1182)).
 - **Done when:** the checks pass, it is live, and row 98 (the print pack from LINE, heat today at the phone's largest text) is filled ([L6](#l6-real-phone-test-matrix)).
+
+### N52. A guide read on its own page counts (v1.24.0)
+
+- **Who:** AI-ready ("Continue as you suggested", 29 Dec 2026; "Continue all", 2 Jan 2027) · **Status:** Done (2 Jan 2027, v1.24.0) · **Issues:** F257
+- **What:** the eight hazard pages note, on the phone, which guide came on screen, in the list the start screen's home reads, and a line under the guide leads there. ภัยรอบบ้าน's readers land on these pages, not in the app. The hand-back is in [docs/10 §4](10-family.md#4-hand-back-to-ภัยรอบบ้าน-paste-into-a-thai-risk-session) ([KNOWLEDGE §57](KNOWLEDGE.md#57-a-guide-read-on-its-own-page-v1240)).
+- **Left:** the owner pastes the hand-back into a Thai Risk session; whether ภัยรอบบ้าน links the "during" part for storms, heat and earthquakes is its own call.
 
 ### N51. An app people want to open (v1.23.0)
 

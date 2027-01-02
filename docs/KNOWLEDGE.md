@@ -3016,7 +3016,7 @@ Records: [KNOWN_ISSUES F252–F255](KNOWN_ISSUES.md#in-v1230-29-dec-2026), [ROAD
 
 | Part of the picture | Filled in when | Read from |
 |---|---|---|
-| A list on the wall (`.ha-guide`) | a guide has been opened | `brm:guides-read`, the guides' ids (new in v1.23.0) |
+| A list on the wall (`.ha-guide`) | a guide has been opened | `brm:guides-read`, the guides' ids (new in v1.23.0; since v1.24.0 the hazard pages write it too, [§57](#57-a-guide-read-on-its-own-page-v1240)) |
 | An emergency bag and a bottle (`.ha-kit`) | the home check has been answered | `brm:kit` |
 | A signpost (`.ha-plan`) | the plan has any entry besides its date | `brm:plan` |
 | Lit windows and flags (`.ha-light`, `.ha-flags`) | a round has been finished | `brm:plays` |
@@ -3028,3 +3028,14 @@ Records: [KNOWN_ISSUES F252–F255](KNOWN_ISSUES.md#in-v1230-29-dec-2026), [ROAD
 - **Weight:** start screen 247 KB (was 241), first game screen 337 KB (was 331), of 500 KB.
 - **CI:** the `smoke` job is a matrix over the three dates with `fail-fast: false`, so one date's failure doesn't hide another's.
 - **While a deploy spreads (v1.23.1, F256):** measured on 29 Dec 2026, about 45 seconds (the deploy finished at 17:25:03 UTC, the last old reply came at about 17:25:50) in which one request got the new release and the next the old. So any page can meet any code from the release before. `boot()` puts the page's `#app-version`, `APP_VERSION` and `config.version` side by side; if they differ it clears the caches and reloads once per version (`brm:refresh` in `sessionStorage`), and then goes on with what it has. Check the live site only once several requests in a row agree.
+
+## 57. A guide read on its own page (v1.24.0)
+
+Records: [ROADMAP N52](ROADMAP.md#n52-a-guide-read-on-its-own-page-counts-v1240), [KNOWN_ISSUES F257](KNOWN_ISSUES.md#in-v1240-2-jan-2027), [docs/10 §4](10-family.md#4-hand-back-to-ภัยรอบบ้าน-paste-into-a-thai-risk-session).
+
+- **Why:** until v1.23.1 only a guide opened in the app (`openChecklist()`) or through `/checklist/<id>` filled in the home's first shape. ภัยรอบบ้าน and search engines send people to the hazard pages, which had no script, so the people most likely to read a guide in an emergency started at "0 of 3".
+- **How:** every guide list on a hazard page carries `data-guide="<id>"` (`checklistsTh` and `checklistsEn` in the build), and so does the list of `/flood#during` (`prepare`, the flood guide before the water). `GUIDE_READ_JS`, a few lines at the end of the page, watches them with an `IntersectionObserver` and adds the id of each list that comes on screen to `brm:guides-read`. Opening a page whose list is on the first screen counts, as opening the guide in the app does: it means "opened", never "learned" ([GUIDELINES rule 118](GUIDELINES.md#8-rules-that-come-from-bugs-we-already-hit)).
+- **Privacy:** the page writes to the phone and sends nothing; the privacy text already names the guides opened.
+- **When it can't:** with storage off or an old browser the page reads as before, without an error.
+- **The tools don't count** (`/hot`, `/air`, `/mask`, `/uv` …): they answer a question for today. `/learn` carries the attribute but not the script, because its lists sit under 112 lessons.
+- **A limit:** storage belongs to the browser. A guide read in LINE's browser doesn't show in Chrome, as with everything the app keeps.

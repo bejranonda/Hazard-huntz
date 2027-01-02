@@ -104,8 +104,9 @@ h2 .en{display:inline;margin-left:.4em;font-size:.7em}
 
 <p class="tel"><span>☎️ <span class="lbl">Free calls</span></span><a href="tel:1130"><b>1130</b><small>power: Bangkok area</small></a><a href="tel:1129"><b>1129</b><small>power: other provinces</small></a><a href="tel:1669"><b>1669</b><small>ambulance</small></a></p>
 <h2 id="cl-stock">10 things for a 3-day power cut</h2>
-<ol class="steps" role="list" start="1" style="counter-reset:c 0"><li>Drinking water: 3 litres per person per day, for 3 days</li><li>Dry and tinned food for 3 days; eat it and restock</li><li>A manual can opener, kept with the food</li><li>A torch for everyone, with spare batteries</li><li>A battery radio for official news</li><li>Phones and power banks kept charged</li><li>7 days of daily medicine; a plan for cold medicine</li><li>Keep the fridge shut: about 4 hours for fresh food</li><li>Unplug appliances against surges</li><li>Generators outdoors only; torches, not candles</li></ol>
+<ol class="steps" role="list" data-guide="stock" start="1" style="counter-reset:c 0"><li>Drinking water: 3 litres per person per day, for 3 days</li><li>Dry and tinned food for 3 days; eat it and restock</li><li>A manual can opener, kept with the food</li><li>A torch for everyone, with spare batteries</li><li>A battery radio for official news</li><li>Phones and power banks kept charged</li><li>7 days of daily medicine; a plan for cold medicine</li><li>Keep the fridge shut: about 4 hours for fresh food</li><li>Unplug appliances against surges</li><li>Generators outdoors only; torches, not candles</li></ol>
 <p class="check"><a href="/en/checklist/stock">📲 Send it as a picture: 10 things for a 3-day power cut</a></p>
+<p class="check"><a href="/en/">🏡 Read it? See what your home still needs</a></p>
 <p>The 10-step checklist for a 3-day power cut comes first, to pass on to your family. Below it is the reason and the source for every step; several come from international guidance and are marked as such. There is also a 60-second game to practise.</p>
 <p class="tip">Most of this advice comes from Thai government agencies, and the helplines below are Thai numbers (199 is the Thai fire service). Most of it applies anywhere, but outside Thailand, follow your local authorities and call your local emergency number.</p>
 <p class="play"><a class="cta" href="/en/?mode=stock">▶ Play “Power cut” free, 55 seconds</a></p>
@@ -241,5 +242,20 @@ h2 .en{display:inline;margin-left:.4em;font-size:.7em}
 <div class="tix" id="hazards"><p><b>By hazard</b></p><ul><li><a href="/en/flood">🌊 Floods</a></li><li><a href="/en/pm25">😷 PM2.5 dust</a></li><li><a href="/en/fire">🔥 House fire</a></li><li><a href="/en/ready" aria-current="page">🔦 Power cuts &amp; stock</a></li><li><a href="/en/landslide">⛰️ Flash floods, landslides</a></li><li><a href="/en/storm">⛈️ Storms, lightning</a></li><li><a href="/en/quake">🏚️ Earthquakes</a></li><li><a href="/en/heat">🌡️ Extreme heat</a></li></ul></div>
 <footer><p>For learning only. If unsure, ask a technician or the authorities.</p></footer>
 </main>
+<script>
+try {
+  const key = 'brm:guides-read';
+  const seen = new IntersectionObserver((all) => {
+    for (const x of all.filter((e) => e.isIntersecting)) {
+      seen.unobserve(x.target);
+      try {
+        const had = JSON.parse(localStorage.getItem(key) || '[]');
+        localStorage.setItem(key, JSON.stringify([...new Set([...(Array.isArray(had) ? had : []), x.target.dataset.guide])]));
+      } catch { /* storage is off */ }
+    }
+  });
+  for (const el of document.querySelectorAll('[data-guide]')) seen.observe(el);
+} catch { /* an old browser */ }
+</script>
 </body>
 </html>

@@ -4,6 +4,20 @@ This project uses [semantic versioning](https://semver.org/). Each release is ta
 
 ## [Unreleased]
 
+## [1.24.0] — 2027-01-02
+
+**A guide read on its own page counts at home.** ภัยรอบบ้าน sends its readers to this app's hazard pages; what they read there now fills in the first shape of the home on the start screen, as it does in the app. No advice, text of a guide, source or lesson changed, and no daily house moved. ([ROADMAP N52](docs/ROADMAP.md#n52-a-guide-read-on-its-own-page-counts-v1240), [KNOWLEDGE §57](docs/KNOWLEDGE.md#57-a-guide-read-on-its-own-page-v1240))
+
+### Added
+
+- **The eight hazard pages (`/flood`, `/storm`, `/quake` …, Thai and English) remember a guide that came on screen,** on the phone only, in the list the app already keeps. `/flood#during`, where ภัยรอบบ้าน sends people while water is coming, counts as the flood guide. Nothing is sent.
+- **A way on after the guide:** "🏡 อ่านแล้วไปต่อ: ดูว่าบ้านเราเหลือเตรียมอะไรอีก" / "🏡 Read it? See what your home still needs" leads to the start screen.
+- **Tests:** 65 unit tests (+1) and 251–253 browser checks (+1): each page marks its own guides under the app's own key; a reader coming from ภัยรอบบ้าน finds the first shape filled in, and nothing about it is sent.
+
+### Fixed
+
+- Two unit tests looped over what a pattern found and would have passed on finding nothing; one did while this release was being built. Both now demand a match (F257).
+
 ## [1.23.1] — 2026-12-29
 
 **The buttons work while a deploy spreads.** Found while checking v1.23.0 live. No advice, text or picture changed. ([KNOWN_ISSUES F256](docs/KNOWN_ISSUES.md#in-v1231-29-dec-2026))

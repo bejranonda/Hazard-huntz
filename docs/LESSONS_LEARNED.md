@@ -935,3 +935,15 @@ The first write-up said the window lasted "about five minutes"; the files' own t
 - *Do this:* when a check wobbles, ask who else sees the wobble, and measure it before writing its size down. Then reproduce that state on purpose (the old page, the new code) before calling it harmless.
 - *Encoded in:* the smoke check "last release's page with this release's code…"; [GUIDELINES rule 120](GUIDELINES.md#8-rules-that-come-from-bugs-we-already-hit).
 
+**D48. A test that loops over what a pattern finds must demand that it finds something.**
+
+- *What happened:* v1.24.0 added one attribute to the pages' numbered lists. The test that checks their numbering looked for the old tag word for word, found no list, looped over nothing and passed. Reading the diff against the test's pattern showed it; the run never would have. A second test had the same hole.
+- *Do this:* after `matchAll`, assert the count before the loop. When you change markup, search the tests for the markup you changed.
+- *Encoded in:* both tests; [GUIDELINES rule 121](GUIDELINES.md#8-rules-that-come-from-bugs-we-already-hit).
+
+**E17. Read every card that touches a task before building, not only the one you picked.**
+
+- *What happened:* the review sheets were built as pages of the live site from L10's steps. L4, a card about the same review, says "Ask the owner before publishing it anywhere"; it turned up in a search for something else, after the pages were built and before anything was pushed. Pushing to `main` publishes twice: on the site and in the public repository.
+- *Do this:* before building, search ROADMAP and HANDOFF for the thing's name ("review sheet") and read every hit. If a card asks for the owner's word, keep the work on a local branch, show it to the owner as files, and ask in so many words; a general "continue" doesn't answer a question that hasn't been asked.
+- *Encoded in:* [ROADMAP L4 and L10](ROADMAP.md#l4-review-the-21-flagged-safety-items).
+

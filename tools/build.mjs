@@ -1042,12 +1042,13 @@ const kitText = (x, lang) => `${esc(L2(x, lang))}${x.verify !== 'verified' ? ' �
 // (arrival audit, v1.14.1).
 const kitLines = (xs, lang) => `<ul class="ln">${xs.map((x) => `<li>${kitText(x, lang)}</li>`).join('')}</ul>`;
 // /flood#during: while the water is rising, and what to do first at each of ภัยรอบบ้าน's levels.
+// data-guide: ภัยรอบบ้าน links straight to this part, so reading it counts as opening the flood guide (v1.24.0).
 const floodDuring = (lang) => {
   const F = kitFile.flood;
   if (!F) return '';
   return `<h2 id="during">${esc(L2(F.title, lang))}</h2>
 <p>${esc(L2(F.intro, lang))}</p>
-<ol class="steps" role="list">
+<ol class="steps" role="list" data-guide="prepare">
 ${F.during.map((x) => `<li>${kitText(x, lang)}<br>${kitSrcSpan([x], lang)}</li>`).join('\n')}
 </ol>
 <h3 id="levels">${esc(L2(F.levelsTitle, lang))}</h3>
@@ -1198,7 +1199,7 @@ const clSrc = (c, lang) => (c.sources?.length ? `<br><span class="src">${esc((la
 const checklistsTh = (ids, level = 3, title = true) => ids.filter((m) => checklists[m]).map((m) => {
   let n = 0;
   const hp = title ? level + 1 : level;
-  return `${title ? `<h${level} id="cl-${m}">${T(checklists[m].title)} ${En(checklists[m].title)}</h${level}>\n` : ''}${phaseGroups(checklists[m]).map((g) => `${g.p ? `<h${hp} id="${m}-${g.p}">${esc(phaseName(checklists[m], g.p, 'th'))}</h${hp}>\n` : ''}<ol class="steps" role="list" start="${n + 1}" style="counter-reset:c ${n}">${g.items.map((c) => (n++, `<li>${esc(c.th)}${clSrc(c, 'th')}</li>`)).join('')}</ol>`).join('\n')}`;
+  return `${title ? `<h${level} id="cl-${m}">${T(checklists[m].title)} ${En(checklists[m].title)}</h${level}>\n` : ''}${phaseGroups(checklists[m]).map((g) => `${g.p ? `<h${hp} id="${m}-${g.p}">${esc(phaseName(checklists[m], g.p, 'th'))}</h${hp}>\n` : ''}<ol class="steps" role="list" data-guide="${m}" start="${n + 1}" style="counter-reset:c ${n}">${g.items.map((c) => (n++, `<li>${esc(c.th)}${clSrc(c, 'th')}</li>`)).join('')}</ol>`).join('\n')}`;
 }).join('\n');
 const helplineHtml = `<ul class="help">${helplines.helplines.map((h) => `<li><a href="tel:${h.number}"><b>${h.number}</b></a> ${T(h.who)}: ${T(h.what)}</li>`).join('')}</ul>`;
 
@@ -1222,6 +1223,26 @@ const agencyLinks = (lang, h) => {
 const toolLinks = (lang, h) => h.tools.map((tool) => `<p class="check"><a href="${lang === 'en' ? EN : ''}/?open=${tool}">${esc((lang === 'en' ? E : S)[`tool${capM(tool)}`])}</a></p>`).join('\n');
 // ภัยรอบบ้าน (v1.14.0): what is happening now at the reader's subdistrict, in
 // the page's language; FloodWatch and Air4Thai follow as extra links.
+// v1.24.0: a guide read here counts on the start screen's home too, so the way on leads there.
+const homeLine = (lang) => `<p class="check"><a href="${lang === 'en' ? EN : ''}/">🏡 ${esc((lang === 'en' ? E : S).homeNext)}</a></p>`;
+// Most readers from ภัยรอบบ้าน land on these pages, not in the app: when a guide's lines come on screen, note its id on
+// this device, as opening it in the app does (main.js → GUIDES_READ_KEY). Nothing is sent, and a browser that
+// can't do it just shows the page.
+const GUIDE_READ_JS = `<script>
+try {
+  const key = 'brm:guides-read';
+  const seen = new IntersectionObserver((all) => {
+    for (const x of all.filter((e) => e.isIntersecting)) {
+      seen.unobserve(x.target);
+      try {
+        const had = JSON.parse(localStorage.getItem(key) || '[]');
+        localStorage.setItem(key, JSON.stringify([...new Set([...(Array.isArray(had) ? had : []), x.target.dataset.guide])]));
+      } catch { /* storage is off */ }
+    }
+  });
+  for (const el of document.querySelectorAll('[data-guide]')) seen.observe(el);
+} catch { /* an old browser */ }
+</script>`;
 const riskLine = (lang) => `<p class="check"><a href="${esc(riskUrl(lang))}" rel="noopener">📍 ${esc(strings[lang].riskLinkGuide)}</a></p>`;
 // "Check before you go" (FloodWatch, Air4Thai), once per address.
 const checkLinks = (lang, ids) => {
@@ -1299,7 +1320,7 @@ ${lessonsBy[id].map(enLesson).join('\n')}`).join('\n');
 const checklistsEn = (ids, level = 3, title = true) => ids.filter((m) => checklists[m]).map((m) => {
   let n = 0;
   const hp = title ? level + 1 : level;
-  return `${title ? `<h${level} id="cl-${m}">${esc(checklists[m].title.en)}</h${level}>\n` : ''}${phaseGroups(checklists[m]).map((g) => `${g.p ? `<h${hp} id="${m}-${g.p}">${esc(phaseName(checklists[m], g.p, 'en'))}</h${hp}>\n` : ''}<ol class="steps" role="list" start="${n + 1}" style="counter-reset:c ${n}">${g.items.map((c) => (n++, `<li>${esc(c.en)}${clSrc(c, 'en')}</li>`)).join('')}</ol>`).join('\n')}`;
+  return `${title ? `<h${level} id="cl-${m}">${esc(checklists[m].title.en)}</h${level}>\n` : ''}${phaseGroups(checklists[m]).map((g) => `${g.p ? `<h${hp} id="${m}-${g.p}">${esc(phaseName(checklists[m], g.p, 'en'))}</h${hp}>\n` : ''}<ol class="steps" role="list" data-guide="${m}" start="${n + 1}" style="counter-reset:c ${n}">${g.items.map((c) => (n++, `<li>${esc(c.en)}${clSrc(c, 'en')}</li>`)).join('')}</ol>`).join('\n')}`;
 }).join('\n');
 const helplineEn = `<ul class="help">${helplines.helplines.map((h) => `<li><a href="tel:${h.number}"><b>${h.number}</b></a> ${esc(h.who.en)}: ${esc(h.what.en)}</li>`).join('')}</ul>`;
 const learnTitleEn = fill(E.learnTitle, { n: nLessons });
@@ -1365,6 +1386,7 @@ ${h.modes.length ? `${h.id === 'flood' && kitFile.flood ? `${checklistsTh(lists.
 ${floodDuring('th')}
 ${checklistsTh(lists.slice(1), 2)}` : checklistsTh(lists, 2)}
 ${picture('th')}
+${homeLine('th')}
 <p>${esc(S[`hazard${H}Intro`])}</p>
 ${playLinks('th', h.modes)}
 ${riskLine('th')}
@@ -1374,6 +1396,7 @@ ${agencyLinks('th', h)}
 <p class="src">${esc(S.updated)}: ${updatedOn('th')}</p>
 ${sectionsTh(h.modes)}` : `${checklistsTh(lists, 2, false)}
 ${picture('th')}
+${homeLine('th')}
 <p>${esc(S[`hazard${H}Intro`])}</p>
 ${riskLine('th')}
 ${toolLinks('th', h)}
@@ -1384,7 +1407,8 @@ ${helplineHtml}
 ${playLinks('th', h.modes)}
 ${hazardChips('th', h.id)}
 <footer><p>${esc(strings.th.disclaimer)}</p></footer>
-</main>`,
+</main>
+${GUIDE_READ_JS}`,
   }));
   const enUrl = `${SITE}${EN}/${h.slug}`;
   const titleEn = fill(E[`hazard${H}Title`], { n });
@@ -1400,6 +1424,7 @@ ${h.modes.length ? `${h.id === 'flood' && kitFile.flood ? `${checklistsEn(lists.
 ${floodDuring('en')}
 ${checklistsEn(lists.slice(1), 2)}` : checklistsEn(lists, 2)}
 ${picture('en')}
+${homeLine('en')}
 <p>${esc(E[`hazard${H}Intro`])}</p>
 <p class="tip">${esc(E.intlNote)}</p>
 ${playLinks('en', h.modes)}
@@ -1410,6 +1435,7 @@ ${agencyLinks('en', h)}
 <p class="src">${esc(E.updated)}: ${updatedOn('en')}</p>
 ${sectionsEn(h.modes)}` : `${checklistsEn(lists, 2, false)}
 ${picture('en')}
+${homeLine('en')}
 <p>${esc(E[`hazard${H}Intro`])}</p>
 <p class="tip">${esc(E.intlNote)}</p>
 ${riskLine('en')}
@@ -1421,7 +1447,8 @@ ${helplineEn}
 ${playLinks('en', h.modes)}
 ${hazardChips('en', h.id)}
 <footer><p>${esc(strings.en.disclaimer)}</p></footer>
-</main>`,
+</main>
+${GUIDE_READ_JS}`,
   });
   writeSeo(`en/${h.slug}.html`, enHtml);
   if (thaiLeak(enHtml)) warn(`en/${h.slug}.html contains Thai text outside Thai-tagged spans`);

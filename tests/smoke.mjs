@@ -1698,6 +1698,26 @@ try {
       sized[16].th.n >= 80 && !sized[16].th.scroll.length && !sized[16].en.scroll.length && Object.values(sized[16]).every((x) => !x.small && x.x), JSON.stringify(sized[16]));
   }
 
+  // v1.24.0: someone sent here by ภัยรอบบ้าน reads a guide on its page; the home at the start already has its first shape.
+  {
+    const out = [];
+    for (const [from, guide, to] of [['/storm', 'storm', '/'], ['/flood#during', 'prepare', '/'], ['/en/quake#quake-during', 'quake', '/en/']]) {
+      const { ctx, page } = await newPage({ width: 360, height: 640 });
+      const before = sent.length;
+      await page.goto(`${BASE}${from}`, { waitUntil: 'networkidle' });
+      await page.waitForFunction(() => localStorage.getItem('brm:guides-read'), null, { timeout: 3000 }).catch(() => { /* reported below */ });
+      const read = await page.evaluate(() => JSON.parse(localStorage.getItem('brm:guides-read') || '[]'));
+      const quiet = sent.length === before;
+      await Promise.all([page.waitForURL(`${BASE}${to}`), page.click(`.check a[href="${to}"]`)]);
+      await page.waitForSelector('#home-scene.has-guide', { timeout: 5000 }).catch(() => { /* reported below */ });
+      const home = await page.evaluate(() => ({ guide: document.querySelector('#home-scene').classList.contains('has-guide'), line: document.querySelector('#home-done').textContent }));
+      const T = STR[to === '/' ? 'th' : 'en'];
+      out.push({ from, ok: read.includes(guide) && quiet && home.guide && home.line === T.homeSome.replace('{n}', 1).replace('{total}', 3) && !page.errors.length, read, home, errors: page.errors });
+      await ctx.close();
+    }
+    check('a guide read on its own page (from ภัยรอบบ้าน) fills in the home\'s first shape, and nothing about it is sent (v1.24.0)', out.every((x) => x.ok), JSON.stringify(out));
+  }
+
   // v1.23.0: the home on the start screen fills in as this household reads a guide, checks its supplies
   // and writes its plan; it is read from the device and nothing about it is sent.
   {
